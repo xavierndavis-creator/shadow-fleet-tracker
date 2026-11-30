@@ -76,9 +76,11 @@ footer{color:var(--muted);font-size:13px}
     <span>Dashed line: more than 24 hours of silence between two points</span>
     <span><i class="dot" style="background:transparent;border:2px solid var(--bad)"></i>Possible ship-to-ship transfer (unreviewed)</span>
     <label style="cursor:pointer"><input type="checkbox" id="show-others" checked> Show other sanctioned vessels</label>
+    <span><i class="dot" style="background:#5b6470;border-radius:2px;width:8px;height:8px"></i>Radar-detected ship with no AIS broadcast (Global Fishing Watch, about 5 days behind)</span>
     <label style="cursor:pointer"><input type="checkbox" id="show-enc" checked> Show possible transfers</label>
+    <label style="cursor:pointer"><input type="checkbox" id="show-dark"> Show dark-ship radar detections</label>
   </div>
-  <p class="muted" style="margin-top:8px">Silence is not proof of anything. The free feed relies on shore stations, so a ship far from land is not heard even with its transponder on, and positions are what the ship chose to broadcast.</p>
+  <p class="muted" style="margin-top:8px">Silence is not proof of anything. The free feeds rely mostly on shore stations, so a ship far from land is not heard even with its transponder on, and positions are what the ship chose to broadcast.</p>
 </section>
 
 <section class="charts" aria-label="Breakdowns">
@@ -121,8 +123,9 @@ footer{color:var(--muted);font-size:13px}
   <h2 id="m-h">Method</h2>
   <ul class="plain">
     <li>The watchlist is transcribed from U.S. Treasury and State Department releases. Every IMO number was checked against its check digit.</li>
-    <li>A listener connects to the free aisstream.io AIS feed for about 25 minutes every two hours. It recognises a watchlist vessel by the IMO number in its broadcast or by radio IDs found in public records, then follows that vessel's position reports.</li>
+    <li>A listener connects to three free AIS feeds for about 25 minutes every two hours: aisstream.io (volunteer stations worldwide), Finland's Digitraffic service (Baltic Sea and Gulf of Finland) and the Norwegian Coastal Administration's open feed (Norwegian coast, Svalbard, offshore stations and satellites). It recognises a watchlist vessel by the IMO number in its broadcast or by radio IDs found in public records, then follows that vessel's position reports.</li>
     <li>It also recognises any of the roughly 2,000 vessels on official sanctions lists (from the weekly OpenSanctions check) by the IMO number in their own broadcast. Those appear as small purple dots. Their radio IDs are trusted only after the ship itself has broadcast its IMO number, so a reused or stale radio ID cannot put a sanctions label on the wrong ship.</li>
+    <li>Weekly, the site pulls satellite radar (Sentinel-1) detections from Global Fishing Watch for four transfer areas off Oman and Malaysia, keeping only detections that matched no AIS broadcast. Radar cannot read a ship's name, so these are leads about where dark activity happens, not identifications.</li>
     <li>Because the listener runs about a fifth of the time, short gaps in a track belong to the listener. Only silences longer than 24 hours are drawn as dashed lines.</li>
     <li>Signs worth logging by hand: a deeper draught after a silent stretch (loaded), two tankers side by side at sea, a new name or flag, and a radio identity whose country prefix does not match the claimed flag.</li>
   </ul>
@@ -133,7 +136,7 @@ footer{color:var(--muted);font-size:13px}
   <ul class="plain" id="sources"></ul>
 </section>
 
-<footer>Built by Xavier Davis. Vessel positions from aisstream.io. Map data from OpenStreetMap contributors. <span id="built"></span></footer>
+<footer>Built by Xavier Davis. Vessel positions from aisstream.io; Source: Fintraffic / <a href="https://www.digitraffic.fi/">digitraffic.fi</a>, license <a href="https://creativecommons.org/licenses/by/4.0/">CC 4.0 BY</a> (positions filtered and merged with other feeds); AIS data from the Norwegian Coastal Administration (Kystverket) under the <a href="https://data.norge.no/nlod/en/2.0">Norwegian Licence for Open Government Data</a>. Dark-ship radar detections from <a href="https://globalfishingwatch.org/">Global Fishing Watch</a>, non-commercial use. Map data from OpenStreetMap contributors. <span id="built"></span></footer>
 </main>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -319,6 +322,21 @@ footer{color:var(--muted);font-size:13px}
   } catch (err) { /* no encounters file yet */ }
   encLayer.addTo(map);
   $('show-enc').addEventListener('change', (ev) => { if (ev.target.checked) encLayer.addTo(map); else map.removeLayer(encLayer); });
+  // Satellite radar detections with no AIS match (Global Fishing Watch). Off by default.
+  const darkLayer = L.layerGroup();
+  try {
+    const dk = await get('data/dark_detections.json');
+    for (const z of Object.values(dk.zones || {})) {
+      const [w, s0, e0, n] = z.bbox;
+      L.rectangle([[s0, w], [n, e0]], {color: '#5b6470', weight: 1, dashArray: '4 4', fill: false})
+        .bindPopup(z.name + ': ' + z.detections + ' unmatched radar detections, ' + dk.window.start + ' to ' + dk.window.end).addTo(darkLayer);
+      for (const c of z.cells || []) {
+        L.circleMarker([c.lat, c.lon], {radius: 2 + Math.min(4, c.detections), color: '#5b6470', weight: 0, fillOpacity: 0.6})
+          .bindPopup('Radar detection, no AIS match<br>' + c.date + (c.detections > 1 ? ' (' + c.detections + ' in this cell)' : '')).addTo(darkLayer);
+      }
+    }
+  } catch (err) { /* radar pull not set up yet */ }
+  $('show-dark').addEventListener('change', (ev) => { if (ev.target.checked) darkLayer.addTo(map); else map.removeLayer(darkLayer); });
   if (bounds.length) map.fitBounds(bounds, {padding: [40, 40], maxZoom: 6});
 })();
 </script>

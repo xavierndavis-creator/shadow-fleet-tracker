@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Listen to aisstream.io for the watchlist vessels and record what is heard.
+"""Listen to aisstream.io (plus Finland's and Norway's open AIS feeds) for the
+watchlist vessels and record what is heard.
 
 How it works
 - Connection A subscribes to ShipStaticData for the whole world. Those messages
@@ -38,6 +39,7 @@ DISCOVERY = ROOT / "data" / "discovery.json"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import encounters as enc  # noqa: E402
+import regional  # noqa: E402
 MAX_RUNS = 120           # run-log entries kept
 MAX_MMSI_FILTER = 50     # aisstream's per-subscription MMSI filter limit
 RESUBSCRIBE_MIN_S = 300  # minimum seconds between position-feed reconnects
@@ -184,7 +186,7 @@ def handle(msg, state, watch, mmsi_to_imo, t=None, detector=None):
             rec["draught_m"] = round(float(draught), 1)
         rec["static_heard"] = iso(t)
         if pos:
-            add_point(rec, t, pos, None, "static")
+            add_point(rec, t, pos, None, msg.get("_feed") or "static")
         return imo
     if kind != "ShipStaticData" and "_pos_sample" not in state:
         # Diagnostic: keep one raw message from the position feed (public AIS data only).
@@ -198,7 +200,7 @@ def handle(msg, state, watch, mmsi_to_imo, t=None, detector=None):
         if detector is not None:
             detector.update(mmsi, t, pos[0], pos[1], imo=imo)
         rec = state["vessels"].setdefault(str(imo), {})
-        add_point(rec, t, pos, pick(body, "Sog"), "position")
+        add_point(rec, t, pos, pick(body, "Sog"), msg.get("_feed") or "position")
         return imo
     return None
 
@@ -331,8 +333,17 @@ async def main():
                    "FilterMessageTypes": ["PositionReport", "StandardClassBPositionReport"]}
             await asyncio.gather(stream(sub, on_msg, deadline, c_pos, stop), watch_for_new())
 
+    c_fi = {"messages": 0, "errors": 0}
+    c_no = {"messages": 0, "errors": 0}
+    sink = regional.Sink(handle, state, watch, mmsi_to_imo, detector, heard)
+    extra = []
+    if os.environ.get("FEED_FINLAND", "1") == "1":
+        extra.append(regional.finland(sink, deadline, c_fi, now))
+    if os.environ.get("FEED_NORWAY", "1") == "1":
+        extra.append(regional.norway(sink, deadline, c_no, now))
+
     static_sub = {"APIKey": key, "BoundingBoxes": WORLD, "FilterMessageTypes": ["ShipStaticData"]}
-    await asyncio.gather(stream(static_sub, on_msg, deadline, c_static), positions())
+    await asyncio.gather(stream(static_sub, on_msg, deadline, c_static), positions(), *extra)
 
     prune_others(state, now())
     qualified = save_encounters(detector, now())
@@ -343,14 +354,18 @@ async def main():
                           "static_with_imo": state.pop("_imo_seen", 0),
                           "position_sample": state.pop("_pos_sample", None),
                           "position_messages": c_pos["messages"],
+                          "finland_messages": c_fi["messages"],
+                          "norway_messages": c_no["messages"],
                           "vessels_heard": watch_heard,
                           "sanctioned_heard": len(heard) - watch_heard,
                           "encounter_observations": detector.new_obs,
                           "qualified_encounters_total": qualified,
-                          "errors": c_static["errors"] + c_pos["errors"]})
+                          "errors": c_static["errors"] + c_pos["errors"],
+                          "regional_errors": c_fi["errors"] + c_no["errors"]})
     del state["runs"][:-MAX_RUNS]
     POSITIONS.write_text(json.dumps(state, indent=1) + "\n")
-    print(f"listened {seconds}s: {c_static['messages']} static, {c_pos['messages']} position messages, "
+    print(f"listened {seconds}s: {c_static['messages']} static, {c_pos['messages']} position, "
+          f"{c_fi['messages']} Finland, {c_no['messages']} Norway messages, "
           f"{watch_heard} watchlist and {len(heard) - watch_heard} other sanctioned vessels heard")
     # A run that received nothing at all usually means a bad key or a feed outage.
     return 2 if c_static["messages"] == 0 else 0

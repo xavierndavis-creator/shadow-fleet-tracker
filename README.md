@@ -81,3 +81,15 @@ tanker or gas carrier. Results go to `data/encounters.json` and the discovery
 page. AIS proximity has innocent explanations, so every lead needs checking
 against satellite imagery and ownership records before anyone calls it a
 transfer.
+
+## Coverage
+
+The listener merges three free AIS feeds during each run:
+
+- **aisstream.io**: volunteer shore stations worldwide (API key in the `AISSTREAM_API_KEY` secret).
+- **Finland, Fintraffic Digitraffic**: Baltic Sea and Gulf of Finland, polled every five minutes. Source: Fintraffic / digitraffic.fi, license CC 4.0 BY.
+- **Norway, Kystverket open AIS**: raw NMEA over TCP from Norwegian shore stations, Svalbard, Equinor offshore stations and Norwegian satellites. Norwegian Licence for Open Government Data (NLOD).
+
+Each run log records `finland_messages`, `norway_messages` and `regional_errors`. Set `FEED_FINLAND=0` or `FEED_NORWAY=0` to switch a feed off.
+
+None of these reach the Gulf of Oman or the Malaysian transfer areas. For those, `scripts/dark.py` (workflow `dark.yml`, Mondays) pulls Global Fishing Watch satellite radar detections that matched no AIS broadcast, for four boxes off Oman, Hormuz and eastern Johor, into `data/dark_detections.json`. It needs a free non-commercial token saved as the `GFW_API_TOKEN` repository secret and does nothing until one exists. Detections lag about five days and cannot identify a ship by themselves.

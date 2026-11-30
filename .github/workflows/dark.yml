@@ -1,0 +1,37 @@
+name: Pull radar detections of dark ships
+
+on:
+  schedule:
+    - cron: "41 15 * * 1"   # Mondays
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dark
+  cancel-in-progress: false
+
+jobs:
+  dark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pull Global Fishing Watch SAR detections
+        env:
+          GFW_API_TOKEN: ${{ secrets.GFW_API_TOKEN }}
+        run: python scripts/dark.py
+      - name: Save
+        run: |
+          [ -f data/dark_detections.json ] || { echo "no data yet"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/dark_detections.json
+          git diff --cached --quiet && echo "nothing new" && exit 0
+          git commit -m "Update dark-ship radar detections"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
