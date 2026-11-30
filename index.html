@@ -51,7 +51,7 @@ footer{color:var(--muted);font-size:13px}
 <body>
 <main>
 <header>
-  <div class="kicker">Open-source intelligence project</div>
+  <div class="kicker">Open-source intelligence project · <a href="discovery.html">Discovery: vessels not yet sanctioned</a></div>
   <h1>Iran Shadow Fleet Tracker</h1>
   <p class="take" id="take"></p>
   <p class="muted">Every entry reflects a U.S. government designation, not an independent finding. Flags and owners are as stated on the designation date and change often, which is the point of tracking them.</p>
@@ -96,6 +96,21 @@ footer{color:var(--muted);font-size:13px}
   <h2 id="dl-h">Removed from the list</h2>
   <p class="muted">Treasury delisted these tankers on 8 October 2026 after they were sold out of the fleet. Delistings show what an exit from the shadow fleet looks like.</p>
   <ul class="plain" id="delisted"></ul>
+</section>
+
+<section aria-labelledby="w-h">
+  <h2 id="w-h">Also watching</h2>
+  <p class="muted">Vessels under observation that are not part of the confirmed designations above. Their status comes from unofficial sources until confirmed.</p>
+  <ul class="plain" id="watching"></ul>
+</section>
+
+<section aria-labelledby="id-h">
+  <h2 id="id-h">Identity changes seen</h2>
+  <p class="muted">Flags and radio identities (MMSI) recorded for watchlist ships in public sources, with the date each was seen. A ship that keeps the same IMO number but changes flag or radio identity after being sanctioned is a classic evasion signal. Records from commercial tracker sites are leads, not confirmed facts.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Vessel</th><th>IMO</th><th>Flag claimed</th><th>Radio ID (MMSI)</th><th>Seen</th><th>Source</th></tr></thead>
+    <tbody id="idrows"></tbody>
+  </table></div>
 </section>
 
 <section aria-labelledby="m-h">
@@ -206,6 +221,22 @@ footer{color:var(--muted);font-size:13px}
   pick.addEventListener('change', drawRows);
   drawRows();
 
+  $('watching').replaceChildren(...vessels.filter((v) => v.status === 'Watch').map((v) => {
+    const li = el('li');
+    li.append(el('b', v.name), document.createTextNode(' (IMO ' + v.imo + '): ' + v.activity + ' '));
+    li.append(link('Source', srcUrl.get(v.source_id)));
+    return li;
+  }));
+  try {
+    const ids = await get('data/identities.json');
+    $('idrows').replaceChildren(...(ids.records || []).map((r) => {
+      const tr = el('tr');
+      const src = el('td');
+      src.append(link(r.source, r.url));
+      tr.append(el('td', r.name, 'nw'), el('td', r.imo, 'nw'), el('td', r.flag), el('td', r.mmsi, 'nw'), el('td', day(r.seen), 'nw'), src);
+      return tr;
+    }));
+  } catch (e) { $('idrows').replaceChildren(); }
   $('delisted').replaceChildren(...vessels.filter((v) => v.status === 'Delisted').map((v) => el('li', v.name + ' (IMO ' + v.imo + '): ' + v.activity)));
   $('sources').replaceChildren(...sources.map((s) => { const li = el('li'); li.append(link(s.title, s.url), document.createTextNode(' (' + s.publisher + ', ' + day(s.date) + ')')); return li; }));
   if (pos.generated) $('built').textContent = 'Positions updated ' + stamp(pos.generated) + '.';

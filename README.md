@@ -50,3 +50,21 @@ The key is read from the secret at run time and is never stored in the repositor
 ```
 python tests/test_listen.py
 ```
+
+## Discovery layer
+
+`discovery.html` lists vessels that are not yet sanctioned, and keeps a dated
+scoreboard of which ones later were.
+
+| Path | What it is |
+|---|---|
+| `scripts/discover.py` | Downloads the OpenSanctions maritime export and sorts vessels into formally sanctioned, watchlist only, or neither |
+| `.github/workflows/discover.yml` | Runs it every Monday and commits the results |
+| `data/candidates.csv` | Hand-flagged candidates, added only after research and review |
+| `data/discovery_config.json` | Which datasets count as official sanctions lists and which as watchlists |
+| `data/candidate_history.json` | First date each candidate was seen unsanctioned, and when it was later sanctioned |
+| `data/identities.json` | Flags and radio identities seen for watchlist ships, with dates and sources |
+
+Hand-flagged candidates are written as checkable facts with a source, for
+example "shares ISM manager X with sanctioned vessel Y". No person's name goes
+in this repository. Sanctions data from OpenSanctions is licensed CC BY-NC 4.0.

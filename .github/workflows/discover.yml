@@ -1,0 +1,34 @@
+name: Discovery check
+
+on:
+  schedule:
+    - cron: "23 14 * * 1"   # Mondays, 14:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: discover
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check sanctions data for candidates and hits
+        run: python scripts/discover.py
+      - name: Save results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/discovery.json data/candidate_history.json
+          git diff --cached --quiet && echo "nothing new" && exit 0
+          git commit -m "Update discovery results"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push

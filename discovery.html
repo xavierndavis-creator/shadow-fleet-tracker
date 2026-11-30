@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discovery: vessels not yet sanctioned | Iran Shadow Fleet Tracker</title>
+<meta name="description" content="Vessels flagged as shadow fleet risks before any government sanctions them, with a dated scoreboard of which were later sanctioned.">
+<style>
+:root{--bg:#f6f4ef;--panel:#fff;--ink:#16202a;--muted:#5d6975;--line:#dcd8cf;--accent:#0f5c7a;--fresh:#0f7a5c;--stale:#c07a12;--old:#8a8f96;--bad:#a8322a}
+@media (prefers-color-scheme:dark){:root{--bg:#10161c;--panel:#182129;--ink:#e8ecef;--muted:#9aa6b1;--line:#2a3640;--accent:#5fb6d6;--fresh:#4fc79f;--stale:#e0a64a;--old:#7c8791;--bad:#e2776e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:32px 20px 64px;display:flex;flex-direction:column;gap:36px}
+h1{font:400 clamp(30px,5vw,44px)/1.1 Georgia,"Times New Roman",serif;margin:0 0 12px}
+h2{font-size:19px;margin:0 0 10px}
+p{margin:0 0 8px;max-width:72ch}
+a{color:var(--accent)}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.take{font-size:19px}
+.muted{color:var(--muted);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.num{font:400 34px/1.1 Georgia,serif;font-variant-numeric:tabular-nums;min-height:38px}
+.lab{color:var(--muted);font-size:13px;margin-top:4px}
+#map{height:min(62vh,540px);min-height:340px;border:1px solid var(--line);border-radius:8px;background:var(--panel);z-index:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin-top:8px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.bar{display:grid;grid-template-columns:minmax(90px,42%) 1fr 2.5ch;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.bar span:first-child{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fill{height:12px;border-radius:2px;background:var(--accent);min-width:2px}
+.bar b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;white-space:nowrap}
+.nw{white-space:nowrap;font-variant-numeric:tabular-nums}
+.act{min-width:220px}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid currentColor;white-space:nowrap}
+.fresh{color:var(--fresh)}.stale{color:var(--stale)}.old{color:var(--old)}
+ul.plain{margin:0;padding-left:1.2em;max-width:76ch}
+ul.plain li{margin:4px 0}
+footer{color:var(--muted);font-size:13px}
+.leaflet-popup-content{font:13px/1.45 system-ui,sans-serif;margin:10px 12px}
+.leaflet-popup-content b{font-size:14px}
+
+.hit{color:var(--fresh)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker"><a href="./">Iran Shadow Fleet Tracker</a> · Discovery layer</div>
+  <h1>Vessels not yet sanctioned</h1>
+  <p class="take" id="take">Loading.</p>
+  <p class="muted">A vessel listed here is not sanctioned by any government as of the date shown. Appearing here means it shows risk indicators or sits on an unofficial watchlist. It is not a finding that the vessel or its owners broke any law.</p>
+</header>
+
+<section class="tiles" aria-label="Headline figures">
+  <div class="card"><div class="num" id="n-manual"></div><div class="lab">My flagged candidates</div></div>
+  <div class="card"><div class="num" id="n-pipe"></div><div class="lab">On watchlists, not formally sanctioned</div></div>
+  <div class="card"><div class="num" id="n-hits"></div><div class="lab">Later sanctioned (hits)</div></div>
+  <div class="card"><div class="num" id="n-lead"></div><div class="lab">Median lead time on hits</div></div>
+</section>
+
+<section aria-labelledby="mc-h">
+  <h2 id="mc-h">My flagged candidates</h2>
+  <p class="muted">Vessels I flagged by hand after linking them to a sanctioned ship through a shared manager, owner, address or insurer. Each flag is dated when it is committed, and GitHub's run logs record when the weekly check saw it unsanctioned.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Vessel</th><th>IMO</th><th>Linked to</th><th>Link</th><th>Evidence</th><th>Score</th><th>Flagged</th><th>Status now</th></tr></thead>
+    <tbody id="manual"></tbody>
+  </table></div>
+  <p class="muted" id="manual-empty"></p>
+</section>
+
+<section aria-labelledby="sb-h">
+  <h2 id="sb-h">Scoreboard</h2>
+  <p class="muted">Every candidate that was later sanctioned, with the days between flagging it and the first weekly check that found it sanctioned. Hand-flagged candidates and watchlist candidates are scored separately, because only the first are my own predictions.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Vessel</th><th>IMO</th><th>Type</th><th>Flagged or first seen</th><th>Seen sanctioned</th><th>Lead (days)</th><th>Sanctioned by</th></tr></thead>
+    <tbody id="hits"></tbody>
+  </table></div>
+  <p class="muted" id="hits-empty"></p>
+</section>
+
+<section aria-labelledby="pc-h">
+  <h2 id="pc-h">On shadow fleet watchlists, not formally sanctioned</h2>
+  <p class="muted">Vessels that OpenSanctions records on unofficial shadow fleet registers (for example Ukraine's military intelligence register) but that no government sanctions list includes. These are other analysts' watchlists, used here as a lead pool; most relate to Russia's fleet rather than Iran's.</p>
+  <p><input id="q" type="search" placeholder="Filter by name, IMO or flag" aria-label="Filter watchlist candidates" style="font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);width:min(100%,320px)"></p>
+  <div class="scroll"><table>
+    <thead><tr><th>Vessel</th><th>IMO</th><th>Flag</th><th>Watchlist</th><th>First seen unsanctioned</th><th>Record</th></tr></thead>
+    <tbody id="pipe"></tbody>
+  </table></div>
+  <p class="muted" id="pipe-more"></p>
+</section>
+
+<section aria-labelledby="wc-h">
+  <h2 id="wc-h">Watchlist check</h2>
+  <p class="muted">The main tracker's vessels checked against the same data, as a cross-check on the transcription.</p>
+  <ul class="plain" id="wcheck"></ul>
+</section>
+
+<section aria-labelledby="me-h">
+  <h2 id="me-h">Method</h2>
+  <ul class="plain">
+    <li>Every Monday a GitHub workflow downloads the OpenSanctions maritime export and sorts each vessel by IMO number into formally sanctioned, on a watchlist only, or neither.</li>
+    <li>Hand-flagged candidates come from ownership research: a vessel that shares an ISM manager, commercial manager, registered owner or registered address with a sanctioned vessel, scored on further risk indicators such as frequent renaming, recent flag changes to high-risk registries, age and missing International Group insurance.</li>
+    <li>When a candidate later appears on an official sanctions list, it is recorded as a hit with its lead time. Misses (vessels sanctioned that I never flagged) are part of the record too.</li>
+    <li>Lead time is measured to the first weekly check that saw the designation, so it can overstate the true lead by up to a week.</li>
+  </ul>
+</section>
+
+<footer>Built by Xavier Davis. Sanctions and watchlist data from <a href="https://www.opensanctions.org/datasets/maritime/">OpenSanctions</a>, licensed CC BY-NC 4.0. <span id="built"></span></footer>
+</main>
+<script>
+(async function () {
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+  const safeUrl = (u) => (/^https:\/\//.test(u || '') ? u : null);
+  const link = (text, href) => { const a = el('a', text); const u = safeUrl(href); if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; } return a; };
+  const day = (s) => s ? new Date(s).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}) : '';
+  let d;
+  try { const r = await fetch('data/discovery.json?v=' + Date.now()); if (!r.ok) throw new Error(r.status); d = await r.json(); }
+  catch (e) { $('take').textContent = 'The first weekly discovery check has not run yet.'; return; }
+  const c = d.counts || {};
+  const hits = d.scoreboard || [];
+  const leads = hits.map((h) => h.lead_days).filter((x) => typeof x === 'number').sort((a, b) => a - b);
+  const median = leads.length ? leads[Math.floor((leads.length - 1) / 2)] : null;
+  $('n-manual').textContent = c.manual_candidates || 0;
+  $('n-pipe').textContent = c.pipeline_candidates || 0;
+  $('n-hits').textContent = c.hits || 0;
+  $('n-lead').textContent = median == null ? '—' : median + ' days';
+  $('take').textContent = 'As of ' + day(d.generated) + ', ' + (c.pipeline_candidates || 0) + ' vessels sit on shadow fleet watchlists without being formally sanctioned, out of ' +
+    (c.vessels_in_file || 0) + ' vessels in the sanctions data. ' + (c.hits ? c.hits + ' earlier candidates have since been sanctioned.' : 'No candidate has been sanctioned since tracking began.');
+  $('built').textContent = 'Last checked ' + day(d.generated) + '.';
+
+  const man = d.manual_candidates || [];
+  $('manual').replaceChildren(...man.map((m) => {
+    const tr = el('tr');
+    const ev = el('td', m.evidence || '');
+    if (m.source_url) { ev.append(document.createTextNode(' ')); ev.append(link('Source', m.source_url)); }
+    tr.append(el('td', m.name, 'nw'), el('td', m.imo, 'nw'), el('td', m.linked_sanctioned_imo || '', 'nw'), el('td', m.link_type || ''), ev,
+      el('td', m.score || '', 'nw'), el('td', day(m.date_flagged), 'nw'), el('td', m.sanctioned_now ? 'Sanctioned' : 'Not sanctioned', 'nw' + (m.sanctioned_now ? ' hit' : '')));
+    return tr;
+  }));
+  $('manual-empty').textContent = man.length ? '' : 'None yet. Candidates are added after research and review.';
+
+  $('hits').replaceChildren(...hits.map((h) => {
+    const tr = el('tr');
+    tr.append(el('td', h.name, 'nw'), el('td', h.imo, 'nw'), el('td', h.kind === 'manual' ? 'Hand-flagged' : 'Watchlist'),
+      el('td', day(h.date_flagged || h.first_seen_unsanctioned), 'nw'), el('td', day(h.sanctioned_seen), 'nw'),
+      el('td', h.lead_days == null ? '' : String(h.lead_days), 'nw'), el('td', (h.sanctioned_by || []).join(', ')));
+    return tr;
+  }));
+  $('hits-empty').textContent = hits.length ? '' : 'No hits yet. A hit is recorded the first week a candidate appears on an official sanctions list.';
+
+  const pipe = d.pipeline_candidates || [];
+  const LIMIT = 300;
+  const draw = () => {
+    const q = $('q').value.trim().toLowerCase();
+    const rows = pipe.filter((p) => !q || [p.name, p.imo, p.flag, (p.aliases || []).join(' ')].join(' ').toLowerCase().includes(q));
+    $('pipe').replaceChildren(...rows.slice(0, LIMIT).map((p) => {
+      const tr = el('tr');
+      const rec = el('td', null, 'nw');
+      rec.append(link('OpenSanctions', p.url));
+      tr.append(el('td', p.name, 'nw'), el('td', p.imo, 'nw'), el('td', p.flag || ''), el('td', (p.watchlists || []).join(', ')), el('td', day(p.first_seen_unsanctioned), 'nw'), rec);
+      return tr;
+    }));
+    $('pipe-more').textContent = rows.length > LIMIT ? 'Showing ' + LIMIT + ' of ' + rows.length + '. Filter to narrow the list.' : rows.length + ' shown.';
+  };
+  $('q').addEventListener('input', draw);
+  draw();
+
+  $('wcheck').replaceChildren(...(d.watchlist_check || []).map((w) => {
+    const li = el('li');
+    const state = w.sanctioned_now ? 'shown as sanctioned (' + (w.sanctioned_by || []).join(', ') + ')' : (w.in_opensanctions ? 'in the data but not shown as formally sanctioned' : 'not found in the data');
+    li.append(el('b', w.name), document.createTextNode(' (IMO ' + w.imo + '): ' + state + '. '));
+    if (w.opensanctions_url) li.append(link('Record', w.opensanctions_url));
+    return li;
+  }));
+})();
+</script>
+</body>
+</html>

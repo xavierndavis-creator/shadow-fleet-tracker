@@ -73,7 +73,7 @@ def valid_pos(lat, lon):
 
 def load_watch():
     rows = json.loads(VESSELS.read_text())
-    return {int(r["imo"]): r for r in rows if r.get("status") == "Designated"}
+    return {int(r["imo"]): r for r in rows if r.get("status") in ("Designated", "Watch")}
 
 
 def load_state():
