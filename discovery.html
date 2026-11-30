@@ -75,6 +75,16 @@ footer{color:var(--muted);font-size:13px}
   <p class="muted" id="manual-empty"></p>
 </section>
 
+<section aria-labelledby="en-h">
+  <h2 id="en-h">Possible ship-to-ship transfers (unreviewed)</h2>
+  <p class="muted">Times the listener heard a sanctioned or watchlist ship within 400 metres of a tanker or gas carrier, repeatedly over at least 20 minutes, more than 8 km from a major port. Two tankers holding position side by side at sea is the classic sign of a cargo transfer, but anchorages, bunkering and repairs have the same look in AIS data. Each row is a lead to check against satellite imagery and ownership records, not a finding about either ship.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Listed ship</th><th>Other ship</th><th>Other ship status</th><th>Seen</th><th>Reports</th><th>Closest</th><th>Nearest major port</th><th>Check</th></tr></thead>
+    <tbody id="enc"></tbody>
+  </table></div>
+  <p class="muted" id="enc-note"></p>
+</section>
+
 <section aria-labelledby="sb-h">
   <h2 id="sb-h">Scoreboard</h2>
   <p class="muted">Every candidate that was later sanctioned, with the days between flagging it and the first weekly check that found it sanctioned. Hand-flagged candidates and watchlist candidates are scored separately, because only the first are my own predictions.</p>
@@ -106,6 +116,7 @@ footer{color:var(--muted);font-size:13px}
   <h2 id="me-h">Method</h2>
   <ul class="plain">
     <li>Every Monday a GitHub workflow downloads the OpenSanctions maritime export and sorts each vessel by IMO number into formally sanctioned, on a watchlist only, or neither.</li>
+    <li>Possible transfers come from the listener, which keeps the latest broadcast position of every ship in coverage and records each time a listed ship and another ship report positions within 400 metres of each other less than 10 minutes apart. Port locations are from Natural Earth (public domain).</li>
     <li>Hand-flagged candidates come from ownership research: a vessel that shares an ISM manager, commercial manager, registered owner or registered address with a sanctioned vessel, scored on further risk indicators such as frequent renaming, recent flag changes to high-risk registries, age and missing International Group insurance.</li>
     <li>When a candidate later appears on an official sanctions list, it is recorded as a hit with its lead time. Misses (vessels sanctioned that I never flagged) are part of the record too.</li>
     <li>Lead time is measured to the first weekly check that saw the designation, so it can overstate the true lead by up to a week.</li>
@@ -172,6 +183,32 @@ footer{color:var(--muted);font-size:13px}
   };
   $('q').addEventListener('input', draw);
   draw();
+
+  let encs = {encounters: []};
+  try { const r = await fetch('data/encounters.json?v=' + Date.now()); if (r.ok) encs = await r.json(); } catch (e) {}
+  const all = encs.encounters || [];
+  const q = all.filter((e) => e.qualified);
+  const stamp = (s) => s ? new Date(s).toLocaleString('en-GB', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'UTC'}) + ' UTC' : '';
+  const statusText = {sanctioned: 'Also sanctioned', watch: 'On this tracker', watchlist: 'On a shadow fleet watchlist', none: 'Not listed'};
+  $('enc').replaceChildren(...q.map((e) => {
+    const tr = el('tr');
+    const tgt = el('td');
+    tgt.append(el('b', e.target.name || ('IMO ' + e.target.imo)), document.createTextNode(' (IMO ' + e.target.imo + ')'));
+    if (e.target.name_broadcast && e.target.name_broadcast !== e.target.name) tgt.append(el('div', 'Broadcasting as ' + e.target.name_broadcast, 'muted'));
+    const oth = el('td');
+    oth.append(el('b', e.other.name || 'Unnamed'), document.createTextNode(e.other.imo ? ' (IMO ' + e.other.imo + ')' : ' (MMSI ' + e.other.mmsi + ')'));
+    const check = el('td', null, 'nw');
+    const dayIso = (e.last_seen || '').slice(0, 10);
+    check.append(link('Satellite', 'https://browser.dataspace.copernicus.eu/?zoom=14&lat=' + e.lat + '&lng=' + e.lon +
+      '&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&fromTime=' + dayIso + 'T00%3A00%3A00.000Z&toTime=' + dayIso + 'T23%3A59%3A59.999Z'));
+    if (e.other.imo) { check.append(document.createTextNode(' · ')); check.append(link('Vessel', 'https://www.vesselfinder.com/vessels/details/' + encodeURIComponent(e.other.imo))); }
+    tr.append(tgt, oth, el('td', statusText[e.other.status] || e.other.status || ''), el('td', stamp(e.first_seen) + ' to ' + stamp(e.last_seen)),
+      el('td', String(e.obs), 'nw'), el('td', Math.round(e.min_km * 1000) + ' m', 'nw'),
+      el('td', e.port_km == null ? '' : e.port_km + ' km (' + (e.port_name || '') + ')'), check);
+    return tr;
+  }));
+  $('enc-note').textContent = (q.length ? '' : 'None yet. ') + 'The listener has also logged ' + (all.length - q.length) +
+    ' close approaches that did not meet these rules, mostly in ports or seen only once.' + (encs.generated ? ' Updated ' + stamp(encs.generated) + '.' : '');
 
   $('wcheck').replaceChildren(...(d.watchlist_check || []).map((w) => {
     const li = el('li');

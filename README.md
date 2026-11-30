@@ -68,3 +68,16 @@ scoreboard of which ones later were.
 Hand-flagged candidates are written as checkable facts with a source, for
 example "shares ISM manager X with sanctioned vessel Y". No person's name goes
 in this repository. Sanctions data from OpenSanctions is licensed CC BY-NC 4.0.
+
+## Ship-to-ship transfer detector
+
+`scripts/encounters.py` runs inside the listener. It keeps the latest broadcast
+position of every ship in coverage and records an encounter whenever a
+sanctioned or watchlist ship and another ship report positions within 400 m of
+each other less than 10 minutes apart. An encounter becomes a lead only when it
+is seen repeatedly over at least 20 minutes, more than 8 km from a major port
+(`data/ports.json`, Natural Earth, public domain), and the other ship is a
+tanker or gas carrier. Results go to `data/encounters.json` and the discovery
+page. AIS proximity has innocent explanations, so every lead needs checking
+against satellite imagery and ownership records before anyone calls it a
+transfer.

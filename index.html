@@ -74,7 +74,9 @@ footer{color:var(--muted);font-size:13px}
     <span><i class="dot" style="background:var(--old)"></i>Last heard more than 7 days ago</span>
     <span><i class="dot" style="background:var(--other);width:7px;height:7px"></i>Other sanctioned vessel (not on this watchlist)</span>
     <span>Dashed line: more than 24 hours of silence between two points</span>
+    <span><i class="dot" style="background:transparent;border:2px solid var(--bad)"></i>Possible ship-to-ship transfer (unreviewed)</span>
     <label style="cursor:pointer"><input type="checkbox" id="show-others" checked> Show other sanctioned vessels</label>
+    <label style="cursor:pointer"><input type="checkbox" id="show-enc" checked> Show possible transfers</label>
   </div>
   <p class="muted" style="margin-top:8px">Silence is not proof of anything. The free feed relies on shore stations, so a ship far from land is not heard even with its transponder on, and positions are what the ship chose to broadcast.</p>
 </section>
@@ -298,6 +300,25 @@ footer{color:var(--muted);font-size:13px}
   otherLayer.addTo(map);
   $('show-others').addEventListener('change', (e) => { if (e.target.checked) otherLayer.addTo(map); else map.removeLayer(otherLayer); });
   if (others.length) $('map-status').textContent += ' ' + others.length + ' other sanctioned vessels have also been heard in the last 30 days.';
+  // Possible ship-to-ship transfers detected by the listener (unreviewed leads).
+  const encLayer = L.layerGroup();
+  try {
+    const encs = await get('data/encounters.json');
+    const bc = css('--bad');
+    for (const e of (encs.encounters || []).filter((x) => x.qualified)) {
+      const box = el('div');
+      box.append(el('b', 'Possible ship-to-ship transfer (unreviewed)'),
+        el('div', (e.target.name || 'IMO ' + e.target.imo) + ' (listed) and ' + (e.other.name || 'MMSI ' + e.other.mmsi)),
+        el('div', e.obs + ' reports, closest ' + Math.round(e.min_km * 1000) + ' m'),
+        el('div', stamp(e.first_seen) + ' to ' + stamp(e.last_seen)));
+      const a = el('a', 'Details on the discovery page');
+      a.href = 'discovery.html#en-h';
+      box.append(a);
+      L.circleMarker([e.lat, e.lon], {radius: 10, color: bc, weight: 2.5, fill: false}).bindPopup(box).addTo(encLayer);
+    }
+  } catch (err) { /* no encounters file yet */ }
+  encLayer.addTo(map);
+  $('show-enc').addEventListener('change', (ev) => { if (ev.target.checked) encLayer.addTo(map); else map.removeLayer(encLayer); });
   if (bounds.length) map.fitBounds(bounds, {padding: [40, 40], maxZoom: 6});
 })();
 </script>

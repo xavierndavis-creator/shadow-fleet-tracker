@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/positions.json
+          git add data/positions.json data/encounters.json
           git diff --cached --quiet && echo "nothing new" && exit 0
           git commit -m "Update vessel positions"
           git pull --rebase origin "${GITHUB_REF_NAME}"

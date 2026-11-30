@@ -32,6 +32,12 @@ MAX_TRACK_OTHER = 60     # points kept per other sanctioned vessel
 OTHER_KEEP_DAYS = 14     # track points older than this are dropped for other sanctioned vessels
 OTHER_DROP_DAYS = 30     # other sanctioned vessels not heard for this long are removed
 SANCTIONED = ROOT / "data" / "sanctioned_vessels.json"
+ENCOUNTERS = ROOT / "data" / "encounters.json"
+PORTS = ROOT / "data" / "ports.json"
+DISCOVERY = ROOT / "data" / "discovery.json"
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import encounters as enc  # noqa: E402
 MAX_RUNS = 120           # run-log entries kept
 MAX_MMSI_FILTER = 50     # aisstream's per-subscription MMSI filter limit
 RESUBSCRIBE_MIN_S = 300  # minimum seconds between position-feed reconnects
@@ -130,7 +136,7 @@ def add_point(rec, t, pos, sog, src):
     return True
 
 
-def handle(msg, state, watch, mmsi_to_imo, t=None):
+def handle(msg, state, watch, mmsi_to_imo, t=None, detector=None):
     """Merge one feed message into state. Returns the IMO matched, or None."""
     t = t or now()
     kind = msg.get("MessageType")
@@ -142,7 +148,11 @@ def handle(msg, state, watch, mmsi_to_imo, t=None):
         try:
             imo = int(pick(body, "ImoNumber") or 0)
         except (TypeError, ValueError):
-            return None
+            imo = 0
+        if detector is not None and pos and mmsi is not None:
+            detector.update(mmsi, t, pos[0], pos[1], imo=imo or None,
+                            name=clean(pick(body, "Name") or pick(meta, "ShipName")) or None,
+                            ship_type=pick(body, "Type"))
         if imo > 0:
             # Diagnostic: proves the feed's IMO field is being read at all.
             state["_imo_seen"] = state.get("_imo_seen", 0) + 1
@@ -185,6 +195,8 @@ def handle(msg, state, watch, mmsi_to_imo, t=None):
         mmsi = pick(body, "UserID")
     if mmsi is not None and int(mmsi) in mmsi_to_imo and pos:
         imo = mmsi_to_imo[int(mmsi)]
+        if detector is not None:
+            detector.update(mmsi, t, pos[0], pos[1], imo=imo)
         rec = state["vessels"].setdefault(str(imo), {})
         add_point(rec, t, pos, pick(body, "Sog"), "position")
         return imo
@@ -251,6 +263,24 @@ def priority_mmsis(m2i, targets, limit=MAX_MMSI_FILTER):
     return watch_first[:limit]
 
 
+def make_detector(targets):
+    ports = json.loads(PORTS.read_text()).get("ports", []) if PORTS.exists() else []
+    disc = json.loads(DISCOVERY.read_text()) if DISCOVERY.exists() else {}
+    wl = {int(c["imo"]) for c in disc.get("pipeline_candidates", []) if str(c.get("imo", "")).isdigit()}
+    old = json.loads(ENCOUNTERS.read_text()).get("encounters", []) if ENCOUNTERS.exists() else []
+    return enc.Detector(targets, ports=ports, watchlist_imos=wl, encounters={e["id"]: e for e in old})
+
+
+def save_encounters(detector, t):
+    detector.prune(t)
+    rows = sorted(detector.encounters.values(), key=lambda e: e["last_seen"], reverse=True)
+    ENCOUNTERS.write_text(json.dumps({"generated": iso(t), "rules": {
+        "within_km": enc.ENCOUNTER_KM, "max_skew_min": enc.MAX_SKEW_MIN, "min_obs": enc.QUALIFY_OBS,
+        "min_span_min": enc.QUALIFY_SPAN_MIN, "port_km": enc.PORT_KM, "keep_days": enc.KEEP_DAYS},
+        "encounters": rows}, indent=1, ensure_ascii=False) + "\n")
+    return sum(1 for e in rows if e.get("qualified"))
+
+
 def prune_others(state, t):
     cutoff = iso(t - dt.timedelta(days=OTHER_DROP_DAYS))
     for imo in [k for k, r in state["vessels"].items()
@@ -266,6 +296,7 @@ async def main():
     seconds = int(os.environ.get("LISTEN_SECONDS", "1500"))
     watch = load_targets()
     state = load_state()
+    detector = make_detector(watch)
     mmsi_to_imo = build_mmsi_map(watch, state)
     started = now()
     deadline = started + dt.timedelta(seconds=seconds)
@@ -274,7 +305,7 @@ async def main():
     c_pos = {"messages": 0, "errors": 0}
 
     def on_msg(m):
-        imo = handle(m, state, watch, mmsi_to_imo)
+        imo = handle(m, state, watch, mmsi_to_imo, detector=detector)
         if imo:
             heard.add(imo)
 
@@ -304,6 +335,7 @@ async def main():
     await asyncio.gather(stream(static_sub, on_msg, deadline, c_static), positions())
 
     prune_others(state, now())
+    qualified = save_encounters(detector, now())
     watch_heard = sum(1 for i in heard if watch.get(i, {}).get("group") == "watch")
     state["generated"] = iso(now())
     state["runs"].append({"started": iso(started), "seconds": seconds,
@@ -313,6 +345,8 @@ async def main():
                           "position_messages": c_pos["messages"],
                           "vessels_heard": watch_heard,
                           "sanctioned_heard": len(heard) - watch_heard,
+                          "encounter_observations": detector.new_obs,
+                          "qualified_encounters_total": qualified,
                           "errors": c_static["errors"] + c_pos["errors"]})
     del state["runs"][:-MAX_RUNS]
     POSITIONS.write_text(json.dumps(state, indent=1) + "\n")
