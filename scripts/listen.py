@@ -34,6 +34,7 @@ OTHER_DROP_DAYS = 30     # other sanctioned vessels not heard for this long are 
 SANCTIONED = ROOT / "data" / "sanctioned_vessels.json"
 MAX_RUNS = 120           # run-log entries kept
 MAX_MMSI_FILTER = 50     # aisstream's per-subscription MMSI filter limit
+RESUBSCRIBE_MIN_S = 300  # minimum seconds between position-feed reconnects
 
 
 def now():
@@ -195,7 +196,7 @@ async def stream(sub, on_msg, deadline, counter, stop=None):
     delay = 2
     while now() < deadline and not (stop and stop.is_set()):
         try:
-            async with websockets.connect(URL, max_size=2 ** 22, open_timeout=30) as ws:
+            async with websockets.connect(URL, max_size=2 ** 22, open_timeout=60) as ws:
                 await ws.send(json.dumps(sub))
                 delay = 2
                 while now() < deadline and not (stop and stop.is_set()):
@@ -286,8 +287,11 @@ async def main():
                 continue
             stop = asyncio.Event()
 
-            async def watch_for_new(n=len(mmsi_to_imo)):
-                while now() < deadline and len(mmsi_to_imo) == n:
+            async def watch_for_new(n=len(mmsi_to_imo), started=now()):
+                # Reconnecting too often makes the feed refuse new connections, so
+                # pick up newly learned radio IDs at most once every few minutes.
+                while now() < deadline and (len(mmsi_to_imo) == n or
+                                            (now() - started).total_seconds() < RESUBSCRIBE_MIN_S):
                     await asyncio.sleep(15)
                 stop.set()
 
