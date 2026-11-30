@@ -90,6 +90,6 @@ The listener merges three free AIS feeds during each run:
 - **Finland, Fintraffic Digitraffic**: Baltic Sea and Gulf of Finland, polled every five minutes. Source: Fintraffic / digitraffic.fi, license CC 4.0 BY.
 - **Norway, Kystverket open AIS**: raw NMEA over TCP from Norwegian shore stations, Svalbard, Equinor offshore stations and Norwegian satellites. Norwegian Licence for Open Government Data (NLOD).
 
-Each run log records `finland_messages`, `norway_messages` and `regional_errors`. Set `FEED_FINLAND=0` or `FEED_NORWAY=0` to switch a feed off.
+Each run log records `finland_messages`, `norway_messages` and `regional_errors`. The Norway raw feed timed out from GitHub's runners in testing (30 Nov 2026), so it is off by default; set `FEED_NORWAY=1` to try it. Norway's BarentsWatch API is the alternative but needs a free account and API client. Set `FEED_FINLAND=0` to switch Finland off.
 
 None of these reach the Gulf of Oman or the Malaysian transfer areas. For those, `scripts/dark.py` (workflow `dark.yml`, Mondays) pulls Global Fishing Watch satellite radar detections that matched no AIS broadcast, for four boxes off Oman, Hormuz and eastern Johor, into `data/dark_detections.json`. It needs a free non-commercial token saved as the `GFW_API_TOKEN` repository secret and does nothing until one exists. Detections lag about five days and cannot identify a ship by themselves.

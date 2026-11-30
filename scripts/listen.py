@@ -339,7 +339,7 @@ async def main():
     extra = []
     if os.environ.get("FEED_FINLAND", "1") == "1":
         extra.append(regional.finland(sink, deadline, c_fi, now))
-    if os.environ.get("FEED_NORWAY", "1") == "1":
+    if os.environ.get("FEED_NORWAY", "0") == "1":
         extra.append(regional.norway(sink, deadline, c_no, now))
 
     static_sub = {"APIKey": key, "BoundingBoxes": WORLD, "FilterMessageTypes": ["ShipStaticData"]}
