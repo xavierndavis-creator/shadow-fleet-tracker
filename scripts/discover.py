@@ -45,6 +45,8 @@ DEFAULT_CONFIG = {
     "watchlist_datasets": ["ua_war_sanctions"],
     # Any dataset id containing one of these words also counts as a watchlist.
     "watchlist_keywords": ["shadow", "dark_fleet"],
+    # Risk tags that mark a vessel as a suspected shadow fleet member.
+    "watchlist_risk_tags": ["mare.shadow"],
 }
 
 
@@ -124,6 +126,7 @@ def classify(rows, cfg):
     official = set(cfg["official_sanctions_datasets"])
     watch = set(cfg["watchlist_datasets"])
     words = [w.lower() for w in cfg["watchlist_keywords"]]
+    tags = {t.lower() for t in cfg.get("watchlist_risk_tags", [])}
     by_imo = {}
     for r in rows:
         m = by_imo.setdefault(r["imo"], {**r, "datasets": [], "risks": []})
@@ -137,9 +140,11 @@ def classify(rows, cfg):
                 m[k] = r[k]
     for m in by_imo.values():
         ds = set(m["datasets"])
-        m["sanctioned"] = bool({x.lower() for x in m["risks"]} & risk_set) or bool(ds & official)
+        risk_tags = {t.strip().lower() for x in m["risks"] for t in x.split(";") if t.strip()}
+        m["sanctioned"] = bool(risk_tags & risk_set) or bool(ds & official)
         m["sanctioned_by"] = sorted(ds & official)
         m["watchlists"] = sorted(d for d in ds if d in watch or any(w in d.lower() for w in words))
+        m["watchlists"] += sorted("tag:" + t for t in risk_tags & tags)
         m.pop("risk", None)
     return by_imo
 
