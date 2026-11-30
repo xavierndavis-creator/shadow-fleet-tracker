@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Iran Shadow Fleet Tracker</title>
-<meta name="description" content="An open-source tracker of tankers the United States has sanctioned for moving Iranian oil, with a map of where they are heard on AIS.">
+<title>Shadow Fleet Tracker</title>
+<meta name="description" content="An open-source tracker of sanctioned tankers worldwide, featuring the fleet that moves Iranian oil, with a live map and a public record of vessels flagged before they were sanctioned.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{--bg:#f6f4ef;--panel:#fff;--ink:#16202a;--muted:#5d6975;--line:#dcd8cf;--accent:#0f5c7a;--fresh:#0f7a5c;--stale:#c07a12;--old:#8a8f96;--bad:#a8322a;--other:#7a4fb5}
@@ -52,12 +52,24 @@ footer{color:var(--muted);font-size:13px}
 <main>
 <header>
   <div class="kicker">Open-source intelligence project · <a href="discovery.html">Discovery: vessels not yet sanctioned</a></div>
-  <h1>Iran Shadow Fleet Tracker</h1>
-  <p class="take" id="take"></p>
-  <p class="muted">Every entry reflects a U.S. government designation, not an independent finding. Flags and owners are as stated on the designation date and change often, which is the point of tracking them.</p>
+  <h1>Shadow Fleet Tracker</h1>
+  <p class="take">Following the tankers on official sanctions lists worldwide, with Iran's oil fleet as the featured case.</p>
 </header>
 
-<section class="tiles" aria-label="Headline figures">
+<section class="tiles" aria-label="Global figures">
+  <div class="card"><div class="num" id="g-listed">&ndash;</div><div class="lab">Vessels on official sanctions lists</div></div>
+  <div class="card"><div class="num" id="g-heard">&ndash;</div><div class="lab">Of those, heard on AIS in the last 30 days</div></div>
+  <div class="card"><div class="num" id="g-cand">&ndash;</div><div class="lab"><a href="discovery.html">Not yet sanctioned, flagged as candidates</a></div></div>
+  <div class="card"><div class="num" id="g-enc">&ndash;</div><div class="lab">Possible ship-to-ship transfers awaiting review</div></div>
+</section>
+
+<section aria-labelledby="ir-h">
+  <h2 id="ir-h">Featured case: Iran's oil fleet</h2>
+  <p class="take" id="take"></p>
+  <p class="muted">The watchlist below is transcribed from U.S. Treasury and State Department designations, not independent findings. Flags and owners are as stated on the designation date and change often, which is the point of tracking them.</p>
+</section>
+
+<section class="tiles" aria-label="Iran watchlist figures">
   <div class="card"><div class="num" id="n-vessels"></div><div class="lab">Sanctioned vessels on the watchlist</div></div>
   <div class="card"><div class="num" id="n-heard"></div><div class="lab">Heard on AIS at least once</div></div>
   <div class="card"><div class="num" id="n-recent"></div><div class="lab">Heard in the last 24 hours</div></div>
@@ -65,17 +77,17 @@ footer{color:var(--muted);font-size:13px}
 </section>
 
 <section aria-labelledby="map-h">
-  <h2 id="map-h">Where the vessels are heard</h2>
+  <h2 id="map-h">Where sanctioned tankers are heard</h2>
   <p class="muted" id="map-status">Loading positions.</p>
   <div id="map" role="application" aria-label="Map of the last position heard from each watchlist vessel, with its track"></div>
   <div class="legend">
     <span><i class="dot" style="background:var(--fresh)"></i>Heard in the last 24 hours</span>
     <span><i class="dot" style="background:var(--stale)"></i>Heard in the last 7 days</span>
     <span><i class="dot" style="background:var(--old)"></i>Last heard more than 7 days ago</span>
-    <span><i class="dot" style="background:var(--other);width:7px;height:7px"></i>Other sanctioned vessel (not on this watchlist)</span>
+    <span><i class="dot" style="background:var(--other);width:7px;height:7px"></i>Sanctioned vessel outside the Iran watchlist</span>
     <span>Dashed line: more than 24 hours of silence between two points</span>
     <span><i class="dot" style="background:transparent;border:2px solid var(--bad)"></i>Possible ship-to-ship transfer (unreviewed)</span>
-    <label style="cursor:pointer"><input type="checkbox" id="show-others" checked> Show other sanctioned vessels</label>
+    <label style="cursor:pointer"><input type="checkbox" id="show-others" checked> Show all sanctioned vessels</label>
     <span><i class="dot" style="background:#5b6470;border-radius:2px;width:8px;height:8px"></i>Radar-detected ship with no AIS broadcast (Global Fishing Watch, about 5 days behind)</span>
     <label style="cursor:pointer"><input type="checkbox" id="show-enc" checked> Show possible transfers</label>
     <label style="cursor:pointer"><input type="checkbox" id="show-dark"> Show dark-ship radar detections</label>
@@ -96,6 +108,13 @@ footer{color:var(--muted);font-size:13px}
     <thead><tr><th>Vessel</th><th>IMO</th><th>Last heard</th><th>Broadcast name</th><th>Stated destination</th><th>Flag</th><th>Class</th><th>Owner or manager</th><th>Jurisdiction</th><th>Alleged activity</th><th>Designated</th><th>Source</th></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
+</section>
+
+<section aria-labelledby="ov-h">
+  <h2 id="ov-h">Where the Iran and Russia fleets overlap</h2>
+  <p class="muted">Watchlist tankers designated for the Iranian oil trade that also appear on Ukraine's register of Russia's shadow fleet, or on EU, UK or Canadian sanctions lists. Checked weekly against OpenSanctions.</p>
+  <p id="ov-take"></p>
+  <div class="scroll"><table><thead><tr><th>Vessel</th><th>IMO</th><th>U.S. status</th><th>Also listed by</th><th>Ukraine shadow fleet register</th></tr></thead><tbody id="ov-rows"></tbody></table></div>
 </section>
 
 <section aria-labelledby="dl-h">
@@ -187,6 +206,35 @@ footer{color:var(--muted);font-size:13px}
   $('share-lab').textContent = 'Held through ' + top2.map((o) => o.k).join(' or ') + ' companies';
   $('take').textContent = 'The ' + live.length + ' tankers on this watchlist sail under ' + flags + ' different flags, yet ' + top2n +
     ' of them are held through companies in just two jurisdictions: ' + top2.map((o) => o.k).join(' and ') + '.';
+
+  // Global figures and the Iran-Russia overlap (from the weekly discovery job).
+  try {
+    const disc = await get('data/discovery.json');
+    const c = disc.counts || {};
+    $('g-listed').textContent = (c.formally_sanctioned || 0).toLocaleString('en-US');
+    $('g-cand').textContent = (c.pipeline_candidates || 0) + (c.manual_candidates || 0);
+    const cut = Date.now() - 30 * 864e5;
+    $('g-heard').textContent = Object.values(heard).filter((r) => r.last_heard && new Date(r.last_heard).getTime() >= cut).length;
+    const NAMES = {us_ofac_sdn: 'U.S.', eu_sanctions_map: 'EU', eu_fsf: 'EU', gb_fcdo_sanctions: 'UK', gb_hmt_sanctions: 'UK',
+      ca_dfatd_sema_sanctions: 'Canada', au_dfat_sanctions: 'Australia', nz_russia_sanctions: 'New Zealand', ch_seco_sanctions: 'Switzerland', jp_mof_sanctions: 'Japan'};
+    const overlap = (disc.watchlist_check || []).filter((w) => (w.sanctioned_by || []).some((d) => d !== 'us_ofac_sdn') || (w.watchlists || []).includes('ua_war_sanctions'));
+    const rows = overlap.map((w) => {
+      const tr = el('tr');
+      const others = [...new Set((w.sanctioned_by || []).filter((d) => d !== 'us_ofac_sdn').map((d) => NAMES[d] || d))];
+      const nm = el('td', null, 'nw');
+      nm.append(link(w.name, w.opensanctions_url));
+      tr.append(nm, el('td', w.imo, 'nw'), el('td', w.status === 'Watch' ? 'Not U.S.-listed' : w.status),
+        el('td', others.join(', ') || 'None'), el('td', (w.watchlists || []).includes('ua_war_sanctions') ? 'Yes' : 'No'));
+      return tr;
+    });
+    $('ov-rows').replaceChildren(...rows);
+    const ua = overlap.filter((w) => (w.watchlists || []).includes('ua_war_sanctions')).length;
+    $('ov-take').textContent = ua + ' of the ' + (disc.watchlist_check || []).length + ' watchlist tankers are also on Ukraine\'s register of vessels carrying Russian oil, so the two fleets share hulls, not just methods.';
+  } catch (e) { $('ov-take').textContent = 'Overlap data not available yet.'; }
+  try {
+    const encs = await get('data/encounters.json');
+    $('g-enc').textContent = (encs.encounters || []).filter((x) => x.qualified).length;
+  } catch (e) { $('g-enc').textContent = '0'; }
 
   // Charts
   const bars = (id, rows) => {

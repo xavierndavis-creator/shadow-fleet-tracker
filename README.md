@@ -1,7 +1,9 @@
-# Iran Shadow Fleet Tracker
+# Shadow Fleet Tracker
 
-An open-source intelligence project that follows tankers the U.S. government has
-sanctioned for moving Iranian oil, and maps where they are heard.
+An open-source intelligence project that follows the roughly 2,000 tankers on
+official sanctions lists worldwide, with the fleet that moves Iranian oil as the
+featured case, maps where they are heard, and keeps a public record of vessels
+flagged before they were sanctioned.
 
 ## What is here
 
