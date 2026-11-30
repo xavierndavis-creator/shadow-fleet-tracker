@@ -7,8 +7,8 @@
 <meta name="description" content="An open-source tracker of tankers the United States has sanctioned for moving Iranian oil, with a map of where they are heard on AIS.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-:root{--bg:#f6f4ef;--panel:#fff;--ink:#16202a;--muted:#5d6975;--line:#dcd8cf;--accent:#0f5c7a;--fresh:#0f7a5c;--stale:#c07a12;--old:#8a8f96;--bad:#a8322a}
-@media (prefers-color-scheme:dark){:root{--bg:#10161c;--panel:#182129;--ink:#e8ecef;--muted:#9aa6b1;--line:#2a3640;--accent:#5fb6d6;--fresh:#4fc79f;--stale:#e0a64a;--old:#7c8791;--bad:#e2776e}}
+:root{--bg:#f6f4ef;--panel:#fff;--ink:#16202a;--muted:#5d6975;--line:#dcd8cf;--accent:#0f5c7a;--fresh:#0f7a5c;--stale:#c07a12;--old:#8a8f96;--bad:#a8322a;--other:#7a4fb5}
+@media (prefers-color-scheme:dark){:root{--bg:#10161c;--panel:#182129;--ink:#e8ecef;--muted:#9aa6b1;--line:#2a3640;--accent:#5fb6d6;--fresh:#4fc79f;--stale:#e0a64a;--old:#7c8791;--bad:#e2776e;--other:#b391e6}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:1120px;margin:0 auto;padding:32px 20px 64px;display:flex;flex-direction:column;gap:36px}
@@ -72,7 +72,9 @@ footer{color:var(--muted);font-size:13px}
     <span><i class="dot" style="background:var(--fresh)"></i>Heard in the last 24 hours</span>
     <span><i class="dot" style="background:var(--stale)"></i>Heard in the last 7 days</span>
     <span><i class="dot" style="background:var(--old)"></i>Last heard more than 7 days ago</span>
+    <span><i class="dot" style="background:var(--other);width:7px;height:7px"></i>Other sanctioned vessel (not on this watchlist)</span>
     <span>Dashed line: more than 24 hours of silence between two points</span>
+    <label style="cursor:pointer"><input type="checkbox" id="show-others" checked> Show other sanctioned vessels</label>
   </div>
   <p class="muted" style="margin-top:8px">Silence is not proof of anything. The free feed relies on shore stations, so a ship far from land is not heard even with its transponder on, and positions are what the ship chose to broadcast.</p>
 </section>
@@ -117,7 +119,8 @@ footer{color:var(--muted);font-size:13px}
   <h2 id="m-h">Method</h2>
   <ul class="plain">
     <li>The watchlist is transcribed from U.S. Treasury and State Department releases. Every IMO number was checked against its check digit.</li>
-    <li>A listener connects to the free aisstream.io AIS feed for about 25 minutes every two hours. It recognises a watchlist vessel by the IMO number in its broadcast, then follows that vessel's position reports.</li>
+    <li>A listener connects to the free aisstream.io AIS feed for about 25 minutes every two hours. It recognises a watchlist vessel by the IMO number in its broadcast or by radio IDs found in public records, then follows that vessel's position reports.</li>
+    <li>It also recognises any of the roughly 2,000 vessels on official sanctions lists (from the weekly OpenSanctions check) by the IMO number in their own broadcast. Those appear as small purple dots. Their radio IDs are trusted only after the ship itself has broadcast its IMO number, so a reused or stale radio ID cannot put a sanctions label on the wrong ship.</li>
     <li>Because the listener runs about a fifth of the time, short gaps in a track belong to the listener. Only silences longer than 24 hours are drawn as dashed lines.</li>
     <li>Signs worth logging by hand: a deeper draught after a silent stretch (loaded), two tankers side by side at sea, a new name or flag, and a radio identity whose country prefix does not match the claimed flag.</li>
   </ul>
@@ -169,7 +172,8 @@ footer{color:var(--muted);font-size:13px}
   const flags = new Set(live.map((v) => v.flag).filter(stated)).size;
   const top2 = owners.slice(0, 2);
   const top2n = top2.reduce((a, o) => a + o.n, 0);
-  const tracked = live.filter((v) => heard[v.imo] && (heard[v.imo].track || []).length);
+  const watched = vessels.filter((v) => v.status === 'Designated' || v.status === 'Watch');
+  const tracked = watched.filter((v) => heard[v.imo] && (heard[v.imo].track || []).length);
   const recent = tracked.filter((v) => hoursSince(heard[v.imo].last_heard) <= 24);
   $('n-vessels').textContent = live.length;
   $('n-heard').textContent = tracked.length;
@@ -247,7 +251,7 @@ footer{color:var(--muted);font-size:13px}
   $('map-status').textContent = !lastRun
     ? 'No listening run has finished yet. Positions appear here after the first run.'
     : tracked.length
-      ? tracked.length + ' of ' + live.length + ' vessels have been heard so far. Last listening run ' + stamp(lastRun.started) + ' heard ' + lastRun.vessels_heard + '.'
+      ? tracked.length + ' of ' + watched.length + ' watched vessels have been heard so far. Last listening run ' + stamp(lastRun.started) + ' heard ' + lastRun.vessels_heard + '.'
       : 'The listener has run ' + runs.length + (runs.length === 1 ? ' time' : ' times') + ' and has not heard a watchlist vessel yet. Last run ' + stamp(lastRun.started) + '.';
   if (!window.L) { $('map').textContent = 'The map library could not be loaded.'; return; }
   const map = L.map('map', {worldCopyJump: true, scrollWheelZoom: false}).setView([22, 62], 4);
@@ -275,6 +279,25 @@ footer{color:var(--muted);font-size:13px}
     box.append(el('div', v.flag + ' flag at designation, ' + v.vessel_class.toLowerCase()));
     L.circleMarker([p.lat, p.lon], {radius: 7, color: '#fff', weight: 1.5, fillColor: c, fillOpacity: 1}).bindPopup(box).addTo(map);
   }
+  // Other sanctioned vessels: recognised by the IMO number in their own broadcast.
+  const watchedImos = new Set(watched.map((v) => String(v.imo)));
+  const others = Object.entries(heard).filter(([imo, r]) => r.group === 'sanctioned' && !watchedImos.has(imo) && (r.track || []).length);
+  const otherLayer = L.layerGroup();
+  const oc = css('--other');
+  for (const [imo, r] of others) {
+    const p = r.track[r.track.length - 1];
+    const box = el('div');
+    box.append(el('b', r.list_name || r.name_broadcast || 'Sanctioned vessel'), el('div', 'IMO ' + imo + (r.mmsi ? ', MMSI ' + r.mmsi : '')),
+      el('div', 'Last heard ' + stamp(r.last_heard)));
+    if (r.name_broadcast && r.name_broadcast !== r.list_name) box.append(el('div', 'Broadcasting as ' + r.name_broadcast));
+    if (r.destination) box.append(el('div', 'Stated destination: ' + r.destination));
+    box.append(el('div', 'Sanctions lists: ' + ((r.sanctioned_by || []).join(', ') || 'see OpenSanctions')));
+    box.append(el('div', 'Identified by the IMO number in its own AIS broadcast.'));
+    L.circleMarker([p.lat, p.lon], {radius: 4, color: oc, weight: 1, fillColor: oc, fillOpacity: 0.75}).bindPopup(box).addTo(otherLayer);
+  }
+  otherLayer.addTo(map);
+  $('show-others').addEventListener('change', (e) => { if (e.target.checked) otherLayer.addTo(map); else map.removeLayer(otherLayer); });
+  if (others.length) $('map-status').textContent += ' ' + others.length + ' other sanctioned vessels have also been heard in the last 30 days.';
   if (bounds.length) map.fitBounds(bounds, {padding: [40, 40], maxZoom: 6});
 })();
 </script>

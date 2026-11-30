@@ -26,6 +26,7 @@ OUT = DATA / "discovery.json"
 HISTORY = DATA / "candidate_history.json"
 MANUAL = DATA / "candidates.csv"
 VESSELS = DATA / "vessels.json"
+SANCTIONED_OUT = DATA / "sanctioned_vessels.json"
 
 INDEX_URL = "https://data.opensanctions.org/datasets/latest/maritime/index.json"
 CSV_URL = "https://data.opensanctions.org/datasets/latest/maritime/maritime.csv"
@@ -247,6 +248,10 @@ def build(text, version, run_date, cfg=None, vessels=None, manual=None, history=
         "diagnostics": {"risk_values": risk_counts,
                         "top_datasets": dict(sorted(ds_counts.items(), key=lambda kv: -kv[1])[:40])},
     }
+    out["_sanctioned"] = [{"imo": m["imo"], "name": m["name"], "flag": m["flag"],
+                           "mmsi": [x for x in split_list(m["mmsi"]) if x.isdigit() and len(x) == 9],
+                           "sanctioned_by": m["sanctioned_by"]}
+                          for m in sorted(by_imo.values(), key=lambda m: m["imo"]) if m["sanctioned"]]
     return out, history
 
 
@@ -255,6 +260,7 @@ def main():
     text, version = download_maritime()
     cfg = load_json(CONFIG, {})
     out, history = build(text, version, run_date, cfg, load_json(VESSELS, []), read_manual(), load_json(HISTORY, {}))
+    SANCTIONED_OUT.write_text(json.dumps(out.pop("_sanctioned"), ensure_ascii=False) + "\n")
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     HISTORY.write_text(json.dumps(history, indent=1, ensure_ascii=False) + "\n")
     c = out["counts"]

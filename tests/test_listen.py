@@ -37,3 +37,25 @@ def test_flow():
 
 if __name__ == "__main__":
     test_flow(); print("ok")
+
+
+def test_other_sanctioned():
+    targets = {9276561: {"name": "SHENZHEN", "group": "watch"},
+               9187667: {"name": "ARGO I", "group": "sanctioned", "sanctioned_by": ["us_ofac_sdn"]}}
+    state, m2i = {"vessels": {}, "runs": []}, {}
+    assert listen.handle(static(9187667, 256843000, 30.0, 50.0, name="AMOL"), state, targets, m2i, T) == 9187667
+    rec = state["vessels"]["9187667"]
+    assert rec["group"] == "sanctioned" and rec["sanctioned_by"] == ["us_ofac_sdn"] and rec["list_name"] == "ARGO I"
+    # many points: other sanctioned ships keep a short, recent track only
+    for i in range(1, 100):
+        listen.handle(position(256843000, 30.0 + i * 0.1, 50.0), state, targets, m2i, T + dt.timedelta(hours=i))
+    assert len(rec["track"]) <= listen.MAX_TRACK_OTHER
+    # the position filter puts watchlist radio IDs first
+    m2i[613290000] = 9276561
+    assert listen.priority_mmsis(m2i, targets, limit=1) == [613290000]
+    # an other-sanctioned ship not heard for a month is dropped
+    listen.prune_others(state, T + dt.timedelta(days=60))
+    assert "9187667" not in state["vessels"]
+
+if __name__ == "__main__":
+    test_other_sanctioned(); print("ok 2")

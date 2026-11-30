@@ -27,7 +27,11 @@ URL = "wss://stream.aisstream.io/v0/stream"
 WORLD = [[[-90, -180], [90, 180]]]
 MIN_MOVE_KM = 2.0        # skip points closer than this to the last one...
 MIN_GAP_MIN = 60         # ...unless this much time has passed
-MAX_TRACK = 3000         # points kept per vessel
+MAX_TRACK = 3000         # points kept per watchlist vessel
+MAX_TRACK_OTHER = 60     # points kept per other sanctioned vessel
+OTHER_KEEP_DAYS = 14     # track points older than this are dropped for other sanctioned vessels
+OTHER_DROP_DAYS = 30     # other sanctioned vessels not heard for this long are removed
+SANCTIONED = ROOT / "data" / "sanctioned_vessels.json"
 MAX_RUNS = 120           # run-log entries kept
 MAX_MMSI_FILTER = 50     # aisstream's per-subscription MMSI filter limit
 
@@ -73,7 +77,21 @@ def valid_pos(lat, lon):
 
 def load_watch():
     rows = json.loads(VESSELS.read_text())
-    return {int(r["imo"]): r for r in rows if r.get("status") in ("Designated", "Watch")}
+    return {int(r["imo"]): {**r, "group": "watch"} for r in rows if r.get("status") in ("Designated", "Watch")}
+
+
+def load_targets():
+    """Watchlist ships plus every vessel on an official sanctions list (from the discovery job)."""
+    targets = load_watch()
+    if SANCTIONED.exists():
+        for r in json.loads(SANCTIONED.read_text()):
+            imo = int(r["imo"])
+            if imo in targets:
+                targets[imo].setdefault("listed_mmsi", r.get("mmsi", []))
+                continue
+            targets[imo] = {"name": r.get("name", ""), "group": "sanctioned",
+                            "sanctioned_by": r.get("sanctioned_by", []), "flag": r.get("flag", "")}
+    return targets
 
 
 def load_state():
@@ -102,7 +120,11 @@ def add_point(rec, t, pos, sog, src):
         except (TypeError, ValueError):
             pass
     track.append(point)
-    del track[:-MAX_TRACK]
+    if rec.get("group") == "sanctioned":
+        cutoff = iso(t - dt.timedelta(days=OTHER_KEEP_DAYS))
+        track[:] = [p for p in track if p["t"] >= cutoff][-MAX_TRACK_OTHER:]
+    else:
+        del track[:-MAX_TRACK]
     rec["last_heard"] = iso(t)
     return True
 
@@ -126,6 +148,11 @@ def handle(msg, state, watch, mmsi_to_imo, t=None):
         if imo not in watch:
             return None
         rec = state["vessels"].setdefault(str(imo), {})
+        target = watch[imo]
+        rec["group"] = target.get("group", "watch")
+        if rec["group"] == "sanctioned":
+            rec["list_name"] = target.get("name", "")
+            rec["sanctioned_by"] = target.get("sanctioned_by", [])
         if mmsi is not None:
             seen = rec.setdefault("mmsi_seen", [])
             if mmsi not in seen:
@@ -193,25 +220,52 @@ async def stream(sub, on_msg, deadline, counter, stop=None):
         delay *= 2
 
 
+def build_mmsi_map(targets, state):
+    """Radio IDs to follow. Watchlist ships get hand-found and officially listed IDs;
+    other sanctioned ships only get IDs this listener has confirmed from their own
+    IMO broadcast, so a reused or stale radio ID never puts a sanctioned label on
+    the wrong ship."""
+    m2i = {}
+    for imo, rec in state["vessels"].items():
+        if imo.isdigit() and int(imo) in targets:
+            for m in rec.get("mmsi_seen", []):
+                m2i[int(m)] = int(imo)
+    seed_file = ROOT / "data" / "mmsi_seed.json"
+    if seed_file.exists():
+        for imo, entry in json.loads(seed_file.read_text()).items():
+            if imo.isdigit() and targets.get(int(imo), {}).get("group") == "watch":
+                for m in entry.get("mmsi", []):
+                    m2i[int(m)] = int(imo)
+    for imo, t in targets.items():
+        if t.get("group") == "watch":
+            for m in t.get("listed_mmsi", []):
+                if str(m).isdigit() and len(str(m)) == 9:
+                    m2i[int(m)] = imo
+    return m2i
+
+
+def priority_mmsis(m2i, targets, limit=MAX_MMSI_FILTER):
+    """The position-report filter holds only so many radio IDs: watchlist ships first."""
+    watch_first = sorted(m2i, key=lambda m: (targets.get(m2i[m], {}).get("group") != "watch", m))
+    return watch_first[:limit]
+
+
+def prune_others(state, t):
+    cutoff = iso(t - dt.timedelta(days=OTHER_DROP_DAYS))
+    for imo in [k for k, r in state["vessels"].items()
+                if r.get("group") == "sanctioned" and r.get("last_heard", "") < cutoff]:
+        del state["vessels"][imo]
+
+
 async def main():
     key = os.environ.get("AISSTREAM_API_KEY", "").strip()
     if not key:
         print("AISSTREAM_API_KEY is not set. Add it as a repository secret.", file=sys.stderr)
         return 1
     seconds = int(os.environ.get("LISTEN_SECONDS", "1500"))
-    watch = load_watch()
+    watch = load_targets()
     state = load_state()
-    mmsi_to_imo = {}
-    for imo, rec in state["vessels"].items():
-        if int(imo) in watch:
-            for m in rec.get("mmsi_seen", []):
-                mmsi_to_imo[int(m)] = int(imo)
-    seed_file = ROOT / "data" / "mmsi_seed.json"
-    if seed_file.exists():
-        for imo, entry in json.loads(seed_file.read_text()).items():
-            if imo.isdigit() and int(imo) in watch:
-                for m in entry.get("mmsi", []):
-                    mmsi_to_imo[int(m)] = int(imo)
+    mmsi_to_imo = build_mmsi_map(watch, state)
     started = now()
     deadline = started + dt.timedelta(seconds=seconds)
     heard = set()
@@ -226,7 +280,7 @@ async def main():
     async def positions():
         # Re-subscribe whenever a new MMSI is learned from the static feed.
         while now() < deadline:
-            known = sorted(mmsi_to_imo)[:MAX_MMSI_FILTER]
+            known = priority_mmsis(mmsi_to_imo, watch)
             if not known:
                 await asyncio.sleep(20)
                 continue
@@ -245,18 +299,21 @@ async def main():
     static_sub = {"APIKey": key, "BoundingBoxes": WORLD, "FilterMessageTypes": ["ShipStaticData"]}
     await asyncio.gather(stream(static_sub, on_msg, deadline, c_static), positions())
 
+    prune_others(state, now())
+    watch_heard = sum(1 for i in heard if watch.get(i, {}).get("group") == "watch")
     state["generated"] = iso(now())
     state["runs"].append({"started": iso(started), "seconds": seconds,
                           "static_messages": c_static["messages"],
                           "static_with_imo": state.pop("_imo_seen", 0),
                           "position_sample": state.pop("_pos_sample", None),
                           "position_messages": c_pos["messages"],
-                          "vessels_heard": len(heard),
+                          "vessels_heard": watch_heard,
+                          "sanctioned_heard": len(heard) - watch_heard,
                           "errors": c_static["errors"] + c_pos["errors"]})
     del state["runs"][:-MAX_RUNS]
     POSITIONS.write_text(json.dumps(state, indent=1) + "\n")
     print(f"listened {seconds}s: {c_static['messages']} static, {c_pos['messages']} position messages, "
-          f"{len(heard)} watchlist vessels heard")
+          f"{watch_heard} watchlist and {len(heard) - watch_heard} other sanctioned vessels heard")
     # A run that received nothing at all usually means a bad key or a feed outage.
     return 2 if c_static["messages"] == 0 else 0
 
