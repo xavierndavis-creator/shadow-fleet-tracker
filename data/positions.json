@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T18:37:24Z",
+ "generated": "2026-11-30T18:50:45Z",
  "runs": [
   {
    "started": "2026-11-14T05:51:32Z",
@@ -494,6 +494,17 @@
    "vessels_heard": 0,
    "sanctioned_heard": 11,
    "errors": 16
+  },
+  {
+   "started": "2026-11-30T18:38:38Z",
+   "seconds": 720,
+   "static_messages": 15717,
+   "static_with_imo": 9780,
+   "position_sample": "{\"MetaData\": {\"MMSI\": 461000253, \"MMSI_String\": 461000253, \"ShipName\": \"CAMEL               \", \"latitude\": 57.62337, \"longitude\": 11.1449, \"time_utc\": \"2026-11-30 18:40:05.867442409 +0000 UTC\"}, \"MessageType\": \"PositionReport\", \"Message\": {\"PositionReport\": {\"MessageID\": 1, \"RepeatIndicator\": 0, \"UserID\": 461000253, \"Valid\": true, \"NavigationalStatus\": 0, \"RateOfTurn\": 0, \"Sog\": 11.4, \"PositionAccuracy\": false, \"Longitude\": 11.144898333333334, \"Latitude\": 57.62336666666667, \"Cog\": 133.7, \"TrueHeading\": 137, \"Timestamp\": 4, \"SpecialManoeuvreIndicator\": 0, \"Spare\": 0, \"Raim\": false, \"CommunicationState\": 98522}}}",
+   "position_messages": 8,
+   "vessels_heard": 0,
+   "sanctioned_heard": 12,
+   "errors": 0
   }
  ],
  "vessels": {
@@ -515,7 +526,7 @@
    "name_broadcast": "ANTARES",
    "destination": "CAGAYAN DE ORO",
    "draught_m": 10.7,
-   "static_heard": "2026-11-30T18:35:25Z",
+   "static_heard": "2026-11-30T18:43:26Z",
    "track": [
     {
      "t": "2026-11-30T18:25:24Z",
@@ -524,7 +535,7 @@
      "src": "static"
     }
    ],
-   "last_heard": "2026-11-30T18:35:25Z"
+   "last_heard": "2026-11-30T18:46:09Z"
   },
   "9337418": {
    "group": "sanctioned",
@@ -551,9 +562,16 @@
      "lat": 50.235,
      "lon": -0.586,
      "src": "static"
+    },
+    {
+     "t": "2026-11-30T18:43:26Z",
+     "lat": 50.25,
+     "lon": -0.5046,
+     "src": "position",
+     "sog": 11.0
     }
    ],
-   "last_heard": "2026-11-30T18:25:58Z"
+   "last_heard": "2026-11-30T18:46:27Z"
   },
   "9741724": {
    "group": "sanctioned",
@@ -580,9 +598,16 @@
      "lat": 59.7335,
      "lon": 24.592,
      "src": "static"
+    },
+    {
+     "t": "2026-11-30T18:42:39Z",
+     "lat": 59.7468,
+     "lon": 24.706,
+     "src": "position",
+     "sog": 13.1
     }
    ],
-   "last_heard": "2026-11-30T18:26:32Z"
+   "last_heard": "2026-11-30T18:44:49Z"
   },
   "9386536": {
    "group": "sanctioned",
@@ -632,7 +657,7 @@
    "name_broadcast": "CAMEL",
    "destination": "UST-LUGA",
    "draught_m": 8.0,
-   "static_heard": "2026-11-30T18:34:05Z",
+   "static_heard": "2026-11-30T18:46:05Z",
    "track": [
     {
      "t": "2026-11-30T18:28:05Z",
@@ -645,9 +670,16 @@
      "lat": 57.638,
      "lon": 11.1175,
      "src": "static"
+    },
+    {
+     "t": "2026-11-30T18:40:08Z",
+     "lat": 57.6234,
+     "lon": 11.1449,
+     "src": "position",
+     "sog": 11.4
     }
    ],
-   "last_heard": "2026-11-30T18:34:05Z"
+   "last_heard": "2026-11-30T18:46:05Z"
   },
   "1010703": {
    "group": "sanctioned",
@@ -665,7 +697,7 @@
    "name_broadcast": "TANGO",
    "destination": "ES PMI",
    "draught_m": 3.7,
-   "static_heard": "2026-11-30T18:28:38Z",
+   "static_heard": "2026-11-30T18:46:40Z",
    "track": [
     {
      "t": "2026-11-30T18:28:38Z",
@@ -674,7 +706,7 @@
      "src": "static"
     }
    ],
-   "last_heard": "2026-11-30T18:28:38Z"
+   "last_heard": "2026-11-30T18:46:40Z"
   },
   "9378620": {
    "group": "sanctioned",
@@ -751,16 +783,23 @@
    "name_broadcast": "GUSTAV",
    "destination": "FOR ORDERS",
    "draught_m": 8.3,
-   "static_heard": "2026-11-30T18:35:11Z",
+   "static_heard": "2026-11-30T18:46:58Z",
    "track": [
     {
      "t": "2026-11-30T18:35:11Z",
      "lat": 50.2222,
      "lon": -0.6148,
      "src": "static"
+    },
+    {
+     "t": "2026-11-30T18:44:42Z",
+     "lat": 50.2287,
+     "lon": -0.5704,
+     "src": "position",
+     "sog": 9.9
     }
    ],
-   "last_heard": "2026-11-30T18:35:11Z"
+   "last_heard": "2026-11-30T18:46:58Z"
   },
   "8862935": {
    "group": "sanctioned",
@@ -816,6 +855,180 @@
     }
    ],
    "last_heard": "2026-11-30T18:36:32Z"
+  },
+  "9418482": {
+   "group": "sanctioned",
+   "list_name": "Cetus",
+   "sanctioned_by": [
+    "ca_dfatd_sema_sanctions",
+    "eu_sanctions_map",
+    "gb_fcdo_sanctions"
+   ],
+   "mmsi_seen": [
+    273273370
+   ],
+   "mmsi": 273273370,
+   "names_seen": [
+    "MERIDIAN"
+   ],
+   "name_broadcast": "MERIDIAN",
+   "destination": "BALTIC PORT FORODER",
+   "draught_m": 9.0,
+   "static_heard": "2026-11-30T18:41:45Z",
+   "track": [
+    {
+     "t": "2026-11-30T18:41:45Z",
+     "lat": 59.8534,
+     "lon": 25.989,
+     "src": "static"
+    }
+   ],
+   "last_heard": "2026-11-30T18:41:45Z"
+  },
+  "9323340": {
+   "group": "sanctioned",
+   "list_name": "Tranquil Sea",
+   "sanctioned_by": [
+    "ca_dfatd_sema_sanctions",
+    "eu_sanctions_map",
+    "gb_fcdo_sanctions"
+   ],
+   "mmsi_seen": [
+    613471021
+   ],
+   "mmsi": 613471021,
+   "names_seen": [
+    "ROYAL ICE"
+   ],
+   "name_broadcast": "ROYAL ICE",
+   "destination": "TRMER",
+   "draught_m": 6.8,
+   "static_heard": "2026-11-30T18:41:58Z",
+   "track": [
+    {
+     "t": "2026-11-30T18:41:58Z",
+     "lat": 36.7284,
+     "lon": 34.7122,
+     "src": "static"
+    }
+   ],
+   "last_heard": "2026-11-30T18:41:58Z"
+  },
+  "9430272": {
+   "group": "sanctioned",
+   "list_name": "Jin Hui",
+   "sanctioned_by": [
+    "ca_dfatd_sema_sanctions",
+    "eu_sanctions_map",
+    "gb_fcdo_sanctions"
+   ],
+   "mmsi_seen": [
+    613606102
+   ],
+   "mmsi": 613606102,
+   "names_seen": [
+    "JIN HUI"
+   ],
+   "name_broadcast": "JIN HUI",
+   "destination": "BALTIC SEA",
+   "draught_m": 6.9,
+   "static_heard": "2026-11-30T18:45:04Z",
+   "track": [
+    {
+     "t": "2026-11-30T18:45:04Z",
+     "lat": 55.3174,
+     "lon": 13.0558,
+     "src": "static"
+    }
+   ],
+   "last_heard": "2026-11-30T18:45:04Z"
+  },
+  "9323376": {
+   "group": "sanctioned",
+   "list_name": "Marabella Sun",
+   "sanctioned_by": [
+    "ca_dfatd_sema_sanctions",
+    "eu_sanctions_map",
+    "gb_fcdo_sanctions"
+   ],
+   "mmsi_seen": [
+    506022300
+   ],
+   "mmsi": 506022300,
+   "names_seen": [
+    "CHARIOT TIDE"
+   ],
+   "name_broadcast": "CHARIOT TIDE",
+   "destination": "TR MER",
+   "draught_m": 8.0,
+   "static_heard": "2026-11-30T18:45:25Z",
+   "track": [
+    {
+     "t": "2026-11-30T18:45:25Z",
+     "lat": 36.6693,
+     "lon": 34.7564,
+     "src": "static"
+    }
+   ],
+   "last_heard": "2026-11-30T18:45:25Z"
+  },
+  "9296377": {
+   "group": "sanctioned",
+   "list_name": "Marjorie",
+   "sanctioned_by": [
+    "ca_dfatd_sema_sanctions",
+    "eu_sanctions_map",
+    "gb_fcdo_sanctions"
+   ],
+   "mmsi_seen": [
+    667001954
+   ],
+   "mmsi": 667001954,
+   "names_seen": [
+    "MARJORIE"
+   ],
+   "name_broadcast": "MARJORIE",
+   "destination": "PORTSAID",
+   "draught_m": 14.4,
+   "static_heard": "2026-11-30T18:47:02Z",
+   "track": [
+    {
+     "t": "2026-11-30T18:47:02Z",
+     "lat": 55.8264,
+     "lon": 10.8171,
+     "src": "static"
+    }
+   ],
+   "last_heard": "2026-11-30T18:47:02Z"
+  },
+  "9388766": {
+   "group": "sanctioned",
+   "list_name": "Destan",
+   "sanctioned_by": [
+    "ca_dfatd_sema_sanctions",
+    "eu_sanctions_map",
+    "gb_fcdo_sanctions"
+   ],
+   "mmsi_seen": [
+    273121230
+   ],
+   "mmsi": 273121230,
+   "names_seen": [
+    "TANZANIT"
+   ],
+   "name_broadcast": "TANZANIT",
+   "destination": "TUZLA",
+   "draught_m": 8.5,
+   "static_heard": "2026-11-30T18:49:00Z",
+   "track": [
+    {
+     "t": "2026-11-30T18:49:00Z",
+     "lat": 40.8447,
+     "lon": 29.2721,
+     "src": "static"
+    }
+   ],
+   "last_heard": "2026-11-30T18:49:00Z"
   }
  }
 }
