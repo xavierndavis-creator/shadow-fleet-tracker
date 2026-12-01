@@ -189,6 +189,7 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
     if (src) { const s = el('div', null, 'src'); s.append(link('Source', src)); td.append(s); }
     return td;
   };
+  const WATCH = {ua_war_sanctions: 'Ukraine shadow fleet register', 'tag:mare.shadow': 'Shadow fleet tag (OpenSanctions)'};
   const statusCell = (m) => {
     const td = el('td', null, 'nw');
     const others = [...new Set((m.sanctioned_by || []).filter((x) => x !== 'us_ofac_sdn').map((x) => LISTS[x] || x))];
@@ -262,7 +263,7 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
       const tr = el('tr');
       const rec = el('td', null, 'nw');
       rec.append(link('OpenSanctions', p.url));
-      tr.append(el('td', p.name, 'nw'), el('td', p.imo, 'nw'), el('td', p.flag || ''), el('td', (p.watchlists || []).join(', ')), el('td', day(p.first_seen_unsanctioned), 'nw'), rec);
+      tr.append(el('td', p.name, 'nw'), el('td', p.imo, 'nw'), el('td', (p.flag || '').toUpperCase(), 'nw'), el('td', [...new Set((p.watchlists || []).map((w) => WATCH[w] || w))].join(', ')), el('td', day(p.first_seen_unsanctioned), 'nw'), rec);
       return tr;
     }));
     $('pipe-more').textContent = rows.length > LIMIT ? 'Showing ' + LIMIT + ' of ' + rows.length + '. Filter to narrow the list.' : rows.length + ' shown.';
@@ -302,11 +303,12 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
 
   $('wcheck').replaceChildren(...(d.watchlist_check || []).map((w) => {
     const li = el('li');
-    const state = w.sanctioned_now ? 'shown as sanctioned (' + (w.sanctioned_by || []).join(', ') + ')' : (w.in_opensanctions ? 'in the data but not shown as formally sanctioned' : 'not found in the data');
+    const state = w.sanctioned_now ? 'shown as sanctioned (' + [...new Set((w.sanctioned_by || []).map((x) => LISTS[x] || x))].join(', ') + ')' : (w.in_opensanctions ? 'in the data but not shown as formally sanctioned' : 'not found in the data');
     li.append(el('b', w.name), document.createTextNode(' (IMO ' + w.imo + '): ' + state + '. '));
     if (w.opensanctions_url) li.append(link('Record', w.opensanctions_url));
     return li;
   }));
+  for (const tb of document.querySelectorAll('main tbody')) { if (!tb.children.length) tb.closest('.scroll').hidden = true; }
 })();
 </script>
 </body>
