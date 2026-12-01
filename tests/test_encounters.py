@@ -53,3 +53,15 @@ def test_far_or_stale_is_ignored():
 
 if __name__ == "__main__":
     test_transfer_at_sea_qualifies(); test_port_and_short_and_non_tanker_do_not_qualify(); test_far_or_stale_is_ignored(); print("ok")
+
+
+def test_added_port_clears_stored_lead():
+    import encounters as enc
+    e = {"id": "x", "first_seen": "2026-11-30T18:00:00Z", "last_seen": "2026-12-01T05:00:00Z", "obs": 5,
+         "lat": 40.84, "lon": 29.27, "other": {"type": 80, "status": "sanctioned"}, "qualified": True}
+    det = enc.Detector({}, ports=[[40.835, 29.285, "Tuzla"]], encounters={"x": e})
+    assert det.encounters["x"]["qualified"] is False and "near port" in det.encounters["x"]["not_qualified_because"]
+
+
+if __name__ == "__main__":
+    test_added_port_clears_stored_lead()

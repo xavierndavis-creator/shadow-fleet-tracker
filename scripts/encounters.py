@@ -78,6 +78,14 @@ class Detector:
         self.grid = {}     # cell -> set of mmsi
         self.cell_of = {}  # mmsi -> cell
         self.new_obs = 0
+        # Re-check stored approaches against the current port list, so a place
+        # added later (a shipyard, an anchorage) also clears older leads there.
+        for e in self.encounters.values():
+            if e.get("lat") is not None and e.get("lon") is not None and e.get("first_seen") and e.get("last_seen"):
+                pk, pname = self.ports.nearest(e["lat"], e["lon"])
+                e["port_km"] = None if pk is None else round(pk, 1)
+                e["port_name"] = pname
+                self._qualify(e)
 
     def _cell(self, lat, lon):
         return (math.floor(lat / CELL_DEG), math.floor(lon / CELL_DEG))

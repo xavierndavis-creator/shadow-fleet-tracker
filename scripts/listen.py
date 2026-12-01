@@ -35,6 +35,7 @@ OTHER_DROP_DAYS = 30     # other sanctioned vessels not heard for this long are 
 SANCTIONED = ROOT / "data" / "sanctioned_vessels.json"
 ENCOUNTERS = ROOT / "data" / "encounters.json"
 PORTS = ROOT / "data" / "ports.json"
+PORTS_EXTRA = ROOT / "data" / "ports_extra.json"
 DISCOVERY = ROOT / "data" / "discovery.json"
 IRAN_FLEET = ROOT / "data" / "iran_fleet.json"
 # Working memory kept in GitHub's private Actions cache, never committed:
@@ -287,6 +288,8 @@ def priority_mmsis(m2i, targets, limit=MAX_MMSI_FILTER):
 
 def make_detector(targets):
     ports = json.loads(PORTS.read_text()).get("ports", []) if PORTS.exists() else []
+    if PORTS_EXTRA.exists():
+        ports += json.loads(PORTS_EXTRA.read_text()).get("ports", [])
     disc = json.loads(DISCOVERY.read_text()) if DISCOVERY.exists() else {}
     wl = {int(c["imo"]) for c in disc.get("pipeline_candidates", []) if str(c.get("imo", "")).isdigit()}
     src = STATE_ENCOUNTERS if STATE_ENCOUNTERS.exists() else ENCOUNTERS
