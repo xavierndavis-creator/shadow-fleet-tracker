@@ -68,6 +68,7 @@ ul.plain li{margin:6px 0}
 ul.plain li::marker{color:var(--accent)}
 footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--line);padding-top:18px}
 .leaflet-container{background:#0a0a0b;font-family:var(--body)}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(.85) brightness(.8) contrast(1.1)}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#111113;color:var(--ink);border:1px solid var(--line);border-radius:2px;box-shadow:0 6px 24px rgba(0,0,0,.6)}
 .leaflet-popup-content{font:13px/1.5 var(--body);margin:10px 12px}
 .leaflet-popup-content b{font:600 14px var(--head);letter-spacing:.04em;text-transform:uppercase}
@@ -195,7 +196,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   <ul class="plain" id="sources"></ul>
 </section>
 
-<footer>Built by Xavier Davis. Vessel positions from aisstream.io; Source: Fintraffic / <a href="https://www.digitraffic.fi/">digitraffic.fi</a>, license <a href="https://creativecommons.org/licenses/by/4.0/">CC 4.0 BY</a> (positions filtered and merged with other feeds). Dark-ship radar detections from <a href="https://globalfishingwatch.org/">Global Fishing Watch</a>, non-commercial use. Map data from OpenStreetMap contributors; map style &copy; CARTO. <span id="built"></span></footer>
+<footer>Built by Xavier Davis. Vessel positions from aisstream.io; Source: Fintraffic / <a href="https://www.digitraffic.fi/">digitraffic.fi</a>, license <a href="https://creativecommons.org/licenses/by/4.0/">CC 4.0 BY</a> (positions filtered and merged with other feeds). Dark-ship radar detections from <a href="https://globalfishingwatch.org/">Global Fishing Watch</a>, non-commercial use. Map data from OpenStreetMap contributors. <span id="built"></span></footer>
 </main>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -372,7 +373,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
       : 'The listener has run ' + runs.length + (runs.length === 1 ? ' time' : ' times') + ' and has not heard a watchlist vessel yet. Last run ' + stamp(lastRun.started) + '.';
   if (!window.L) { $('map').textContent = 'The map library could not be loaded.'; return; }
   const map = L.map('map', {worldCopyJump: true, scrollWheelZoom: false}).setView([22, 62], 4);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {maxZoom: 12, subdomains: 'abcd', attribution: '&copy; OpenStreetMap contributors &copy; CARTO'}).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 12, attribution: '&copy; OpenStreetMap contributors'}).addTo(map);
   const color = {fresh: css('--fresh'), stale: css('--stale'), old: css('--old')};
   const bounds = [];
   for (const v of tracked) {
