@@ -110,3 +110,7 @@ The listener runs every hour for 45 minutes (about 75% coverage). Its working st
 
 `data/candidates.csv` has an optional `awaiting` column naming one sanctions dataset, such as `us_ofac_sdn`. A candidate with it stays open until it appears on that list, even if other governments have already sanctioned it, and the scoreboard counts the days from `date_flagged` to that listing. Without it, any official list counts.
 
+### Company leads
+
+`data/company_leads.csv` lists owners and managers flagged by hand as likely U.S. designations, with their permanent company IMO number (from Equasis) and the date flagged. `scripts/company_leads.py` runs in the weekly discovery job, downloads Treasury's SDN list and looks for each company by that number and by name. A listing after the flag date is recorded in `data/company_leads.json` with the lead time; a company already listed on the first check is marked as such and not counted.
+

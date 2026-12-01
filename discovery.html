@@ -75,6 +75,16 @@ footer{color:var(--muted);font-size:13px}
   <p class="muted" id="manual-empty"></p>
 </section>
 
+<section aria-labelledby="cl-h">
+  <h2 id="cl-h">Companies flagged as likely designations</h2>
+  <p class="muted">Owners and managers that are not sanctioned themselves but run fleets of sanctioned tankers. Treasury often designates such companies together with their ships. Each is checked weekly against the U.S. Treasury SDN list by its permanent company IMO number, and a listing after the flag date is logged with the lead time.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Company</th><th>Company IMO</th><th>Country</th><th>Role</th><th>Evidence</th><th>Flagged</th><th>U.S. status</th></tr></thead>
+    <tbody id="companies"></tbody>
+  </table></div>
+  <p class="muted" id="companies-note"></p>
+</section>
+
 <section aria-labelledby="en-h">
   <h2 id="en-h">Possible ship-to-ship transfers (unreviewed)</h2>
   <p class="muted">Times the listener heard a sanctioned or watchlist ship within 400 metres of a tanker or gas carrier, repeatedly over at least 20 minutes, more than 8 km from a major port. Two tankers holding position side by side at sea is the classic sign of a cargo transfer, but anchorages, bunkering and repairs have the same look in AIS data. Each row is a lead to check against satellite imagery and ownership records, not a finding about either ship.</p>
@@ -142,10 +152,26 @@ footer{color:var(--muted);font-size:13px}
   $('n-manual').textContent = c.manual_candidates || 0;
   $('n-pipe').textContent = c.pipeline_candidates || 0;
   $('n-hits').textContent = c.hits || 0;
-  $('n-lead').textContent = median == null ? '—' : median + ' days';
+  $('n-lead').textContent = median == null ? 'None yet' : median + ' days';
   $('take').textContent = 'As of ' + day(d.generated) + ', ' + (c.pipeline_candidates || 0) + ' vessels sit on shadow fleet watchlists without being formally sanctioned, out of ' +
     (c.vessels_in_file || 0) + ' vessels in the sanctions data. ' + (c.hits ? c.hits + ' earlier candidates have since been sanctioned.' : 'No candidate has been sanctioned since tracking began.');
   $('built').textContent = 'Last checked ' + day(d.generated) + '.';
+
+  try {
+    const r = await fetch('data/company_leads.json?v=' + Date.now());
+    if (!r.ok) throw new Error(r.status);
+    const cl = await r.json();
+    $('companies').replaceChildren(...(cl.leads || []).map((x) => {
+      const tr = el('tr');
+      const status = x.listed_when_flagged ? 'Already listed when flagged'
+        : x.listed_seen ? 'Designated ' + day(x.listed_seen) + (x.lead_days != null ? ', ' + x.lead_days + ' days after the flag' : '') : 'Not listed';
+      const st = el('td', null, 'nw' + (x.listed_seen && !x.listed_when_flagged ? ' hit' : ''));
+      if (x.match && x.match.url) st.append(link(status, x.match.url)); else st.textContent = status;
+      tr.append(el('td', x.company, 'nw'), el('td', x.company_imo, 'nw'), el('td', x.country), el('td', x.role), el('td', x.evidence), el('td', day(x.date_flagged), 'nw'), st);
+      return tr;
+    }));
+    $('companies-note').textContent = 'Last checked against the SDN list ' + day(cl.generated) + '.';
+  } catch (e) { $('companies-note').textContent = 'The first weekly company check has not run yet.'; }
 
   const man = d.manual_candidates || [];
   $('manual').replaceChildren(...man.map((m) => {
