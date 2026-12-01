@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Discovery: vessels not yet sanctioned | Shadow Fleet Tracker</title>
-<meta name="description" content="Vessels flagged as shadow fleet risks before any government sanctions them, with a dated scoreboard of which were later sanctioned.">
+<meta name="description" content="Ships and companies flagged as shadow fleet risks before the U.S. Treasury sanctions them, with a dated scoreboard of which were later sanctioned.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap">
 <style>
@@ -72,7 +72,19 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
 .leaflet-bar a:hover{background:var(--panel2)}
 .leaflet-control-attribution{background:rgba(10,10,11,.8)!important;color:var(--muted)}
 .leaflet-control-attribution a{color:var(--muted)}
-.hit{color:#4fc79f}
+.hit{color:#4fc79f}.wait{color:var(--stale)}
+#manual td:nth-child(4),#companies td:nth-child(4){min-width:150px}
+td.ev{min-width:320px;max-width:520px;font-size:13px;line-height:1.5}
+td.ev details summary{cursor:pointer;list-style:none;color:var(--ink)}
+td.ev details summary::-webkit-details-marker{display:none}
+td.ev details summary::after{content:" Show full evidence";font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text);white-space:nowrap}
+td.ev details[open] summary::after{content:" Hide"}
+td.ev details p{margin:8px 0 0;color:var(--muted);max-width:none}
+td.ev .src{margin-top:6px;font:12px var(--mono)}
+td .also{margin-top:6px;font:11px/1.4 var(--mono);color:var(--muted);white-space:normal;max-width:22ch}
+input[type=search]{font:13px var(--mono);padding:8px 12px;border:1px solid var(--line);border-radius:0;background:var(--panel);color:var(--ink);width:min(100%,340px)}
+input[type=search]::placeholder{color:var(--muted)}
+input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -81,7 +93,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   <div class="kicker"><span>Discovery layer</span><a href="./">&larr; Shadow Fleet Tracker</a></div>
   <h1>Vessels not yet <span>sanctioned</span></h1>
   <p class="take" id="take">Loading.</p>
-  <p class="muted">A vessel listed here is not sanctioned by any government as of the date shown. Appearing here means it shows risk indicators or sits on an unofficial watchlist. It is not a finding that the vessel or its owners broke any law.</p>
+  <p class="muted">No ship or company listed here is sanctioned by the United States as of the date shown. Some hand-flagged ships are already on EU, UK or other countries' lists, which the tables say. Appearing here means a ship or company shows risk indicators or sits on an unofficial watchlist. It is not a finding that anyone broke any law.</p>
 </header>
 
 <section class="tiles" aria-label="Headline figures">
@@ -134,7 +146,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
 <section aria-labelledby="pc-h">
   <h2 id="pc-h">On shadow fleet watchlists, not formally sanctioned</h2>
   <p class="muted">Vessels that OpenSanctions records on unofficial shadow fleet registers (for example Ukraine's military intelligence register) but that no government sanctions list includes. These are other analysts' watchlists, used here as a lead pool; most relate to Russia's fleet rather than Iran's.</p>
-  <p><input id="q" type="search" placeholder="Filter by name, IMO or flag" aria-label="Filter watchlist candidates" style="font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);width:min(100%,320px)"></p>
+  <p><input id="q" type="search" placeholder="Filter by name, IMO or flag" aria-label="Filter watchlist candidates"></p>
   <div class="scroll"><table>
     <thead><tr><th>Vessel</th><th>IMO</th><th>Flag</th><th>Watchlist</th><th>First seen unsanctioned</th><th>Record</th></tr></thead>
     <tbody id="pipe"></tbody>
@@ -165,6 +177,27 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
 (async function () {
   const $ = (id) => document.getElementById(id);
   const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+  const LISTS = {us_ofac_sdn: 'U.S.', eu_sanctions_map: 'EU', eu_fsf: 'EU', gb_fcdo_sanctions: 'UK', gb_hmt_sanctions: 'UK', ca_dfatd_sema_sanctions: 'Canada',
+    au_dfat_sanctions: 'Australia', nz_russia_sanctions: 'New Zealand', ch_seco_sanctions: 'Switzerland', jp_mof_sanctions: 'Japan'};
+  // Evidence cell: first sentence visible, full text one click away.
+  const evidence = (text, src) => {
+    const td = el('td', null, 'ev');
+    const first = (text.match(/^.*?[.](\s|$)/) || [text])[0].trim();
+    if (first.length >= text.trim().length) { td.textContent = text; }
+    else { const d = el('details'); d.append(el('summary', first)); d.append(el('p', text.slice(first.length).trim())); td.append(d); }
+    if (src) { const s = el('div', null, 'src'); s.append(link('Source', src)); td.append(s); }
+    return td;
+  };
+  const WATCH = {ua_war_sanctions: 'Ukraine shadow fleet register', 'tag:mare.shadow': 'Shadow fleet tag (OpenSanctions)'};
+  const statusCell = (m) => {
+    const td = el('td', null, 'nw');
+    const others = [...new Set((m.sanctioned_by || []).filter((x) => x !== 'us_ofac_sdn').map((x) => LISTS[x] || x))];
+    const us = m.awaiting === 'us_ofac_sdn';
+    const text = us ? (m.sanctioned_now ? 'U.S.-sanctioned' : 'Not yet U.S.-sanctioned') : (m.sanctioned_now ? 'Sanctioned' : 'Not sanctioned');
+    td.append(el('span', text, 'pill ' + (m.sanctioned_now ? 'hit' : 'wait')));
+    if (us && !m.sanctioned_now && others.length) td.append(el('div', 'Already listed by ' + others.join(', '), 'also'));
+    return td;
+  };
   const safeUrl = (u) => (/^https:\/\//.test(u || '') ? u : null);
   const link = (text, href) => { const a = el('a', text); const u = safeUrl(href); if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; } return a; };
   const day = (s) => s ? new Date(s).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}) : '';
@@ -191,9 +224,11 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
       const tr = el('tr');
       const status = x.listed_when_flagged ? 'Already listed when flagged'
         : x.listed_seen ? 'Designated ' + day(x.listed_seen) + (x.lead_days != null ? ', ' + x.lead_days + ' days after the flag' : '') : 'Not listed';
-      const st = el('td', null, 'nw' + (x.listed_seen && !x.listed_when_flagged ? ' hit' : ''));
-      if (x.match && x.match.url) st.append(link(status, x.match.url)); else st.textContent = status;
-      tr.append(el('td', x.company, 'nw'), el('td', x.company_imo, 'nw'), el('td', x.country), el('td', x.role), el('td', x.evidence), el('td', day(x.date_flagged), 'nw'), st);
+      const st = el('td', null, 'nw');
+      const pill = el('span', null, 'pill ' + (x.listed_seen && !x.listed_when_flagged ? 'hit' : 'wait'));
+      if (x.match && x.match.url) pill.append(link(status, x.match.url)); else pill.textContent = status;
+      st.append(pill);
+      tr.append(el('td', x.company, 'nw'), el('td', x.company_imo, 'nw'), el('td', x.country), el('td', x.role), evidence(x.evidence), el('td', day(x.date_flagged), 'nw'), st);
       return tr;
     }));
     $('companies-note').textContent = 'Last checked against the SDN list ' + day(cl.generated) + '.';
@@ -202,10 +237,9 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   const man = d.manual_candidates || [];
   $('manual').replaceChildren(...man.map((m) => {
     const tr = el('tr');
-    const ev = el('td', m.evidence || '');
-    if (m.source_url) { ev.append(document.createTextNode(' ')); ev.append(link('Source', m.source_url)); }
+    const ev = evidence(m.evidence || '', m.source_url);
     tr.append(el('td', m.name, 'nw'), el('td', m.imo, 'nw'), el('td', m.linked_sanctioned_imo || '', 'nw'), el('td', m.link_type || ''), ev,
-      el('td', m.score || '', 'nw'), el('td', day(m.date_flagged), 'nw'), el('td', m.awaiting === 'us_ofac_sdn' ? (m.sanctioned_now ? 'U.S.-sanctioned' : 'Not yet U.S.-sanctioned' + ((m.sanctioned_by || []).length ? ' (listed by others)' : '')) : (m.sanctioned_now ? 'Sanctioned' : 'Not sanctioned'), 'nw' + (m.sanctioned_now ? ' hit' : '')));
+      el('td', m.score || '', 'nw'), el('td', day(m.date_flagged), 'nw'), statusCell(m));
     return tr;
   }));
   $('manual-empty').textContent = man.length ? '' : 'None yet. Candidates are added after research and review.';
@@ -228,7 +262,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
       const tr = el('tr');
       const rec = el('td', null, 'nw');
       rec.append(link('OpenSanctions', p.url));
-      tr.append(el('td', p.name, 'nw'), el('td', p.imo, 'nw'), el('td', p.flag || ''), el('td', (p.watchlists || []).join(', ')), el('td', day(p.first_seen_unsanctioned), 'nw'), rec);
+      tr.append(el('td', p.name, 'nw'), el('td', p.imo, 'nw'), el('td', (p.flag || '').toUpperCase(), 'nw'), el('td', [...new Set((p.watchlists || []).map((w) => WATCH[w] || w))].join(', ')), el('td', day(p.first_seen_unsanctioned), 'nw'), rec);
       return tr;
     }));
     $('pipe-more').textContent = rows.length > LIMIT ? 'Showing ' + LIMIT + ' of ' + rows.length + '. Filter to narrow the list.' : rows.length + ' shown.';
@@ -268,11 +302,12 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
 
   $('wcheck').replaceChildren(...(d.watchlist_check || []).map((w) => {
     const li = el('li');
-    const state = w.sanctioned_now ? 'shown as sanctioned (' + (w.sanctioned_by || []).join(', ') + ')' : (w.in_opensanctions ? 'in the data but not shown as formally sanctioned' : 'not found in the data');
+    const state = w.sanctioned_now ? 'shown as sanctioned (' + [...new Set((w.sanctioned_by || []).map((x) => LISTS[x] || x))].join(', ') + ')' : (w.in_opensanctions ? 'in the data but not shown as formally sanctioned' : 'not found in the data');
     li.append(el('b', w.name), document.createTextNode(' (IMO ' + w.imo + '): ' + state + '. '));
     if (w.opensanctions_url) li.append(link('Record', w.opensanctions_url));
     return li;
   }));
+  for (const tb of document.querySelectorAll('main tbody')) { if (!tb.children.length) tb.closest('.scroll').hidden = true; }
 })();
 </script>
 </body>
