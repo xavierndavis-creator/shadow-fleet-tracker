@@ -7,8 +7,8 @@
 <meta name="description" content="An open-source tracker of sanctioned tankers worldwide, featuring the fleet that moves Iranian oil, with a live map and a public record of vessels flagged before they were sanctioned.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-:root{--bg:#f6f4ef;--panel:#fff;--ink:#16202a;--muted:#5d6975;--line:#dcd8cf;--accent:#0f5c7a;--fresh:#0f7a5c;--stale:#c07a12;--old:#8a8f96;--bad:#a8322a;--other:#7a4fb5}
-@media (prefers-color-scheme:dark){:root{--bg:#10161c;--panel:#182129;--ink:#e8ecef;--muted:#9aa6b1;--line:#2a3640;--accent:#5fb6d6;--fresh:#4fc79f;--stale:#e0a64a;--old:#7c8791;--bad:#e2776e;--other:#b391e6}}
+:root{--bg:#f6f4ef;--panel:#fff;--ink:#16202a;--muted:#5d6975;--line:#dcd8cf;--accent:#0f5c7a;--fresh:#0f7a5c;--stale:#c07a12;--old:#8a8f96;--bad:#a8322a;--other:#7a4fb5;--iran:#c4541b}
+@media (prefers-color-scheme:dark){:root{--bg:#10161c;--panel:#182129;--ink:#e8ecef;--muted:#9aa6b1;--line:#2a3640;--accent:#5fb6d6;--fresh:#4fc79f;--stale:#e0a64a;--old:#7c8791;--bad:#e2776e;--other:#b391e6;--iran:#f08a4b}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:1120px;margin:0 auto;padding:32px 20px 64px;display:flex;flex-direction:column;gap:36px}
@@ -84,7 +84,8 @@ footer{color:var(--muted);font-size:13px}
     <span><i class="dot" style="background:var(--fresh)"></i>Heard in the last 24 hours</span>
     <span><i class="dot" style="background:var(--stale)"></i>Heard in the last 7 days</span>
     <span><i class="dot" style="background:var(--old)"></i>Last heard more than 7 days ago</span>
-    <span><i class="dot" style="background:var(--other);width:7px;height:7px"></i>Sanctioned vessel outside the Iran watchlist</span>
+    <span><i class="dot" style="background:var(--iran);width:7px;height:7px"></i>Iran-linked on the U.S. Treasury list (not on the hand-checked watchlist)</span>
+    <span><i class="dot" style="background:var(--other);width:7px;height:7px"></i>Other sanctioned vessel</span>
     <span>Dashed line: more than 24 hours of silence between two points</span>
     <span><i class="dot" style="background:transparent;border:2px solid var(--bad)"></i>Possible ship-to-ship transfer (unreviewed)</span>
     <label style="cursor:pointer"><input type="checkbox" id="show-others" checked> Show all sanctioned vessels</label>
@@ -108,6 +109,13 @@ footer{color:var(--muted);font-size:13px}
     <thead><tr><th>Vessel</th><th>IMO</th><th>Last heard</th><th>Broadcast name</th><th>Stated destination</th><th>Flag</th><th>Class</th><th>Owner or manager</th><th>Jurisdiction</th><th>Alleged activity</th><th>Designated</th><th>Source</th></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
+</section>
+
+<section aria-labelledby="if-h">
+  <h2 id="if-h">The wider Iran fleet</h2>
+  <p class="muted">Every vessel the U.S. Treasury lists under an Iran-related sanctions program (Iran, IRGC or Iranian financial sanctions), imported weekly from Treasury's public SDN list. Ships listed only under counterterrorism programs are left out, even though some carry Iranian oil. Ships are recognised by the IMO number in their own broadcast.</p>
+  <p id="if-take"></p>
+  <div class="scroll"><table><thead><tr><th>Listed name</th><th>IMO</th><th>Broadcasting as</th><th>Name check</th><th>Last heard</th><th>Listed flag</th><th>Treasury entry</th></tr></thead><tbody id="if-rows"></tbody></table></div>
 </section>
 
 <section aria-labelledby="ov-h">
@@ -144,7 +152,7 @@ footer{color:var(--muted);font-size:13px}
     <li>The watchlist is transcribed from U.S. Treasury and State Department releases. Every IMO number was checked against its check digit.</li>
     <li>A listener connects to two free AIS feeds for about 25 minutes every two hours: aisstream.io (volunteer stations worldwide) and Finland's Digitraffic service (Baltic Sea and Gulf of Finland). It recognises a watchlist vessel by the IMO number in its broadcast or by radio IDs found in public records, then follows that vessel's position reports.</li>
     <li>It also recognises any of the roughly 2,000 vessels on official sanctions lists (from the weekly OpenSanctions check) by the IMO number in their own broadcast. Those appear as small purple dots. Their radio IDs are trusted only after the ship itself has broadcast its IMO number, so a reused or stale radio ID cannot put a sanctions label on the wrong ship.</li>
-    <li>Weekly, the site pulls satellite radar (Sentinel-1) detections from Global Fishing Watch for four transfer areas off Oman and Malaysia, keeping only detections that matched no AIS broadcast. Radar cannot read a ship's name, so these are leads about where dark activity happens, not identifications.</li>
+    <li>Weekly, the site pulls satellite radar (Sentinel-1) detections from Global Fishing Watch for Kharg Island, Iran's main crude loading terminal, and four transfer areas off Oman, Hormuz and Malaysia, keeping only detections that matched no AIS broadcast. Radar cannot read a ship's name, so these are leads about where dark activity happens, not identifications.</li>
     <li>Because the listener runs about a fifth of the time, short gaps in a track belong to the listener. Only silences longer than 24 hours are drawn as dashed lines.</li>
     <li>Signs worth logging by hand: a deeper draught after a silent stretch (loaded), two tankers side by side at sea, a new name or flag, and a radio identity whose country prefix does not match the claimed flag.</li>
   </ul>
@@ -231,6 +239,30 @@ footer{color:var(--muted);font-size:13px}
     const ua = overlap.filter((w) => (w.watchlists || []).includes('ua_war_sanctions')).length;
     $('ov-take').textContent = ua + ' of the ' + (disc.watchlist_check || []).length + ' watchlist tankers are also on Ukraine\'s register of vessels carrying Russian oil, so the two fleets share hulls, not just methods.';
   } catch (e) { $('ov-take').textContent = 'Overlap data not available yet.'; }
+  // Wider Iran fleet from Treasury's SDN list: which of those ships the listener has heard.
+  try {
+    const fleet = await get('data/iran_fleet.json');
+    const fl = fleet.vessels || [];
+    const watchSet = new Set(vessels.map((v) => String(v.imo)));
+    const norm = (x) => String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const heardF = fl.filter((v) => heard[v.imo] && (heard[v.imo].track || []).length)
+      .sort((a, b) => String(heard[b.imo].last_heard).localeCompare(String(heard[a.imo].last_heard)));
+    const renamed = heardF.filter((v) => { const b = heard[v.imo].name_broadcast; return b && ![v.name, ...(v.aliases || [])].some((n) => norm(n) === norm(b)); });
+    $('if-take').textContent = 'Treasury lists ' + fl.length + ' Iran-linked vessels (' + fl.filter((v) => !watchSet.has(v.imo)).length +
+      ' beyond the hand-checked watchlist). The free feeds have heard ' + heardF.length + ' of them' +
+      (heardF.length ? ', and ' + renamed.length + ' were broadcasting a name Treasury does not list for them.' : '. Most operate where the free feeds have no receivers.');
+    $('if-rows').replaceChildren(...heardF.slice(0, 100).map((v) => {
+      const h = heard[v.imo];
+      const b = h.name_broadcast || '';
+      const known = !b || [v.name, ...(v.aliases || [])].some((n) => norm(n) === norm(b));
+      const tr = el('tr');
+      const tre = el('td', null, 'nw');
+      tre.append(link('OFAC', v.url));
+      tr.append(el('td', v.name, 'nw'), el('td', v.imo, 'nw'), el('td', b), el('td', known ? 'Matches a listed name' : 'New name'),
+        el('td', ago(h.last_heard), 'nw'), el('td', v.flag), tre);
+      return tr;
+    }));
+  } catch (e) { $('if-take').textContent = 'The Treasury import has not run yet.'; }
   try {
     const encs = await get('data/encounters.json');
     $('g-enc').textContent = (encs.encounters || []).filter((x) => x.qualified).length;
@@ -346,7 +378,9 @@ footer{color:var(--muted);font-size:13px}
     if (r.destination) box.append(el('div', 'Stated destination: ' + r.destination));
     box.append(el('div', 'Sanctions lists: ' + ((r.sanctioned_by || []).join(', ') || 'see OpenSanctions')));
     box.append(el('div', 'Identified by the IMO number in its own AIS broadcast.'));
-    L.circleMarker([p.lat, p.lon], {radius: 4, color: oc, weight: 1, fillColor: oc, fillOpacity: 0.75}).bindPopup(box).addTo(otherLayer);
+    const dc = r.iran ? css('--iran') : oc;
+    if (r.iran) box.prepend(el('div', 'Iran-linked (U.S. Treasury list)'));
+    L.circleMarker([p.lat, p.lon], {radius: r.iran ? 5 : 4, color: dc, weight: 1, fillColor: dc, fillOpacity: 0.8}).bindPopup(box).addTo(otherLayer);
   }
   otherLayer.addTo(map);
   $('show-others').addEventListener('change', (e) => { if (e.target.checked) otherLayer.addTo(map); else map.removeLayer(otherLayer); });

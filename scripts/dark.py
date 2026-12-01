@@ -27,9 +27,11 @@ DATASET = "public-global-sar-presence:latest"
 LOOKBACK_DAYS = 35
 LAG_DAYS = 5
 
-# Ship-to-ship transfer areas named in public reporting on Iran's oil trade.
+# Iran's main loading terminal plus ship-to-ship transfer areas named in public
+# reporting on Iran's oil trade.
 # Boxes are [west, south, east, north].
 ZONES = {
+    "kharg-island": {"name": "Kharg Island, Iran's main crude export terminal", "bbox": [50.0, 28.9, 50.7, 29.5]},
     "gulf-of-oman": {"name": "Gulf of Oman (off Fujairah and Sohar)", "bbox": [55.5, 23.5, 59.5, 25.8]},
     "strait-of-hormuz": {"name": "Strait of Hormuz approaches", "bbox": [54.5, 25.8, 57.0, 27.2]},
     "eastern-johor": {"name": "Off eastern Johor, Malaysia", "bbox": [103.8, 1.0, 105.6, 2.6]},

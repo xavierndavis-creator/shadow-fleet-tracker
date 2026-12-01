@@ -147,7 +147,8 @@ class Detector:
             e = self.encounters[key] = {
                 "id": key,
                 "target": {"imo": str(target_imo), "name": tgt.get("name", ""), "group": tgt.get("group", "sanctioned"),
-                           "sanctioned_by": tgt.get("sanctioned_by", []), "mmsi": target_mmsi},
+                           "sanctioned_by": tgt.get("sanctioned_by", []), "mmsi": target_mmsi,
+                           "iran": bool(tgt.get("iran"))},
                 "other": {"mmsi": other_mmsi},
                 "first_seen": iso(t), "last_seen": iso(t), "obs": 0, "min_km": round(d, 3), "samples": []}
         elif (t - parse(e["last_seen"])).total_seconds() < OBS_GAP_MIN * 60:

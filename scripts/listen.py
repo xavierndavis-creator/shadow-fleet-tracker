@@ -36,6 +36,7 @@ SANCTIONED = ROOT / "data" / "sanctioned_vessels.json"
 ENCOUNTERS = ROOT / "data" / "encounters.json"
 PORTS = ROOT / "data" / "ports.json"
 DISCOVERY = ROOT / "data" / "discovery.json"
+IRAN_FLEET = ROOT / "data" / "iran_fleet.json"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import encounters as enc  # noqa: E402
@@ -100,6 +101,14 @@ def load_targets():
                 continue
             targets[imo] = {"name": r.get("name", ""), "group": "sanctioned",
                             "sanctioned_by": r.get("sanctioned_by", []), "flag": r.get("flag", "")}
+    # Treasury's Iran-linked vessels: marked so the site and the detector can single them out.
+    if IRAN_FLEET.exists():
+        for r in json.loads(IRAN_FLEET.read_text()).get("vessels", []):
+            imo = int(r["imo"])
+            if imo not in targets:
+                targets[imo] = {"name": r.get("name", ""), "group": "sanctioned",
+                                "sanctioned_by": ["us_ofac_sdn"], "flag": r.get("flag", "")}
+            targets[imo]["iran"] = True
     return targets
 
 
@@ -166,6 +175,8 @@ def handle(msg, state, watch, mmsi_to_imo, t=None, detector=None):
         if rec["group"] == "sanctioned":
             rec["list_name"] = target.get("name", "")
             rec["sanctioned_by"] = target.get("sanctioned_by", [])
+        if target.get("iran"):
+            rec["iran"] = True
         if mmsi is not None:
             seen = rec.setdefault("mmsi_seen", [])
             if mmsi not in seen:

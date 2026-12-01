@@ -95,3 +95,10 @@ The listener merges three free AIS feeds during each run:
 Each run log records `finland_messages`, `norway_messages` and `regional_errors`. The Norway raw feed timed out from GitHub's runners in testing (30 Nov 2026), so it is off by default; set `FEED_NORWAY=1` to try it. Norway's BarentsWatch API is the alternative but needs a free account and API client. Set `FEED_FINLAND=0` to switch Finland off.
 
 None of these reach the Gulf of Oman or the Malaysian transfer areas. For those, `scripts/dark.py` (workflow `dark.yml`, Mondays) pulls Global Fishing Watch satellite radar detections that matched no AIS broadcast, for four boxes off Oman, Hormuz and eastern Johor, into `data/dark_detections.json`. It needs a free non-commercial token saved as the `GFW_API_TOKEN` repository secret and does nothing until one exists. Detections lag about five days and cannot identify a ship by themselves.
+
+## Iran-linked fleet
+
+`scripts/ofac.py` runs in the weekly discovery job. It downloads the U.S. Treasury SDN list (SDN.CSV and ALT.CSV from OFAC's Sanctions List Service, public domain) and keeps vessel entries whose programs mention IRAN, IRGC or IFSR. Ships listed only under counterterrorism (SDGT) programs are left out. Each ship's IMO number is checked against its check digit, and a registered owner is kept only when it is clearly a company. Output: `data/iran_fleet.json`.
+
+The listener marks these ships as Iran-linked, so they get their own colour on the map, the transfer detector tags their encounters, and the homepage lists the ones heard with a check for names Treasury does not list. The radar pull also covers Kharg Island, Iran's main crude loading terminal.
+
