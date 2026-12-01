@@ -52,7 +52,8 @@ def query(token, bbox, start, end):
     url = API + "?" + urllib.parse.urlencode(params)
     body = json.dumps({"geojson": polygon(bbox)}).encode()
     req = urllib.request.Request(url, data=body, method="POST", headers={
-        "Authorization": "Bearer " + token, "Content-Type": "application/json"})
+        "Authorization": "Bearer " + token, "Content-Type": "application/json",
+        "User-Agent": "ShadowFleetTracker/1.0 (+https://github.com/xavierndavis-creator/shadow-fleet-tracker)"})
     with urllib.request.urlopen(req, timeout=180) as r:
         return json.loads(r.read())
 
