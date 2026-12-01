@@ -98,7 +98,13 @@ def main():
         except Exception as e:
             failed += 1
             msg = str(getattr(e, "code", "")) or type(e).__name__
-            print(f"{zid}: request failed ({msg})", file=sys.stderr)
+            detail = ""
+            if hasattr(e, "read"):
+                try:
+                    detail = e.read().decode("utf-8", "replace")[:300].replace(token, "***")
+                except Exception:
+                    pass
+            print(f"{zid}: request failed ({msg}) {detail}", file=sys.stderr)
     if not zones:
         return 1
     OUT.write_text(json.dumps({
