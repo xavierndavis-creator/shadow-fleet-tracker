@@ -5,55 +5,81 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Discovery: vessels not yet sanctioned | Shadow Fleet Tracker</title>
 <meta name="description" content="Vessels flagged as shadow fleet risks before any government sanctions them, with a dated scoreboard of which were later sanctioned.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap">
 <style>
-:root{--bg:#f6f4ef;--panel:#fff;--ink:#16202a;--muted:#5d6975;--line:#dcd8cf;--accent:#0f5c7a;--fresh:#0f7a5c;--stale:#c07a12;--old:#8a8f96;--bad:#a8322a}
-@media (prefers-color-scheme:dark){:root{--bg:#10161c;--panel:#182129;--ink:#e8ecef;--muted:#9aa6b1;--line:#2a3640;--accent:#5fb6d6;--fresh:#4fc79f;--stale:#e0a64a;--old:#7c8791;--bad:#e2776e}}
+:root{--bg:#0a0a0b;--panel:#111113;--panel2:#17171a;--ink:#ebe7e0;--muted:#948f88;--line:#2a2a2e;--accent:#e5261c;--accent-text:#ff5a4f;--link:#ff5145;--fresh:#ff3b30;--stale:#f2a33a;--old:#6f6f76;--bad:#ff5a4f;--other:#85858d;--iran:#ff8a1f;
+--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--head:"Oswald","Arial Narrow",Impact,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:1120px;margin:0 auto;padding:32px 20px 64px;display:flex;flex-direction:column;gap:36px}
-h1{font:400 clamp(30px,5vw,44px)/1.1 Georgia,"Times New Roman",serif;margin:0 0 12px}
-h2{font-size:19px;margin:0 0 10px}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:15px/1.6 var(--body);background:var(--bg);
+ background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:44px 44px}
+::selection{background:var(--accent);color:#000}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+main{max-width:1120px;margin:0 auto;padding:40px 20px 72px;display:flex;flex-direction:column;gap:44px;counter-reset:sec}
+header.dossier{position:relative;border:1px solid var(--line);border-left:4px solid var(--accent);background:linear-gradient(180deg,#121214,#0d0d0f);padding:28px 28px 24px}
+.kicker{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text);margin-bottom:16px}
+.kicker a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+.kicker a:hover{color:var(--ink);border-color:var(--accent)}
+h1{font:700 clamp(38px,7vw,76px)/.95 var(--head);text-transform:uppercase;letter-spacing:.01em;margin:0 0 14px}
+h1 span{color:var(--accent-text)}
+h2{font:600 22px/1.15 var(--head);text-transform:uppercase;letter-spacing:.04em;margin:0 0 12px}
+main>section>h2::before,main>section>.row>h2::before{counter-increment:sec;content:counter(sec,decimal-leading-zero) " // ";color:var(--accent-text);font:500 14px var(--mono);letter-spacing:.08em;vertical-align:3px}
+.card h2{font-size:15px;color:var(--muted)}
 p{margin:0 0 8px;max-width:72ch}
-a{color:var(--accent)}
-.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.take{font-size:19px}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#fff}
+.take{font-size:19px;line-height:1.45;color:var(--ink)}
 .muted{color:var(--muted);font-size:14px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
-.num{font:400 34px/1.1 Georgia,serif;font-variant-numeric:tabular-nums;min-height:38px}
-.lab{color:var(--muted);font-size:13px;margin-top:4px}
-#map{height:min(62vh,540px);min-height:340px;border:1px solid var(--line);border-radius:8px;background:var(--panel);z-index:0}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin-top:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--accent);border-radius:0;padding:16px 16px 14px;min-width:0}
+.num{font:500 32px/1.1 var(--mono);font-variant-numeric:tabular-nums;min-height:36px;color:var(--ink)}
+.lab{color:var(--muted);font:500 11px/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-top:8px}
+.lab a{color:var(--link)}
+#map{height:min(64vh,560px);min-height:340px;border:1px solid var(--line);outline:1px solid #000;border-radius:2px;background:#0a0a0b;z-index:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font:12px/1.5 var(--mono);color:var(--muted);margin-top:10px}
+.legend label{color:var(--ink)}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+input[type=checkbox]{accent-color:var(--accent)}
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
-.bar{display:grid;grid-template-columns:minmax(90px,42%) 1fr 2.5ch;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.bar{display:grid;grid-template-columns:minmax(90px,42%) 1fr 2.5ch;gap:8px;align-items:center;font:12px var(--mono);margin:6px 0}
 .bar span:first-child{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fill{height:12px;border-radius:2px;background:var(--accent);min-width:2px}
+.fill{height:10px;border-radius:0;background:var(--accent);min-width:2px}
 .bar b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px}
-select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
-.scroll{overflow-x:auto}
+.row h2{margin:0}
+select{font:13px var(--mono);padding:7px 10px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--ink)}
+.scroll{overflow-x:auto;border:1px solid var(--line);background:var(--panel);padding:6px 12px}
 table{border-collapse:collapse;width:100%;font-size:13px}
-th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--muted);font-weight:500;white-space:nowrap}
-.nw{white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 14px 9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;background:#0d0d0f}
+tbody tr:hover{background:var(--panel2)}
+.nw{white-space:nowrap;font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
 .act{min-width:220px}
-.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid currentColor;white-space:nowrap}
+.pill{display:inline-block;padding:1px 8px;border-radius:2px;font:500 11px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;white-space:nowrap}
 .fresh{color:var(--fresh)}.stale{color:var(--stale)}.old{color:var(--old)}
 ul.plain{margin:0;padding-left:1.2em;max-width:76ch}
-ul.plain li{margin:4px 0}
-footer{color:var(--muted);font-size:13px}
-.leaflet-popup-content{font:13px/1.45 system-ui,sans-serif;margin:10px 12px}
-.leaflet-popup-content b{font-size:14px}
-
-.hit{color:var(--fresh)}
+ul.plain li{margin:6px 0}
+ul.plain li::marker{color:var(--accent)}
+footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--line);padding-top:18px}
+.leaflet-container{background:#0a0a0b;font-family:var(--body)}
+#map.osm-dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(.85) brightness(.8) contrast(1.1)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#111113;color:var(--ink);border:1px solid var(--line);border-radius:2px;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+.leaflet-popup-content{font:13px/1.5 var(--body);margin:10px 12px}
+.leaflet-popup-content b{font:600 14px var(--head);letter-spacing:.04em;text-transform:uppercase}
+.leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
+.leaflet-bar a{background:#111113;color:var(--ink);border-bottom-color:var(--line)}
+.leaflet-bar a:hover{background:var(--panel2)}
+.leaflet-control-attribution{background:rgba(10,10,11,.8)!important;color:var(--muted)}
+.leaflet-control-attribution a{color:var(--muted)}
+.hit{color:#4fc79f}
 </style>
 </head>
 <body>
 <main>
-<header>
-  <div class="kicker"><a href="./">Shadow Fleet Tracker</a> · Discovery layer</div>
-  <h1>Vessels not yet sanctioned</h1>
+<header class="dossier">
+  <div class="kicker"><span>Discovery layer</span><a href="./">&larr; Shadow Fleet Tracker</a></div>
+  <h1>Vessels not yet <span>sanctioned</span></h1>
   <p class="take" id="take">Loading.</p>
   <p class="muted">A vessel listed here is not sanctioned by any government as of the date shown. Appearing here means it shows risk indicators or sits on an unofficial watchlist. It is not a finding that the vessel or its owners broke any law.</p>
 </header>

@@ -6,53 +6,81 @@
 <title>Shadow Fleet Tracker</title>
 <meta name="description" content="An open-source tracker of sanctioned tankers worldwide, featuring the fleet that moves Iranian oil, with a live map and a public record of vessels flagged before they were sanctioned.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap">
 <style>
-:root{--bg:#f6f4ef;--panel:#fff;--ink:#16202a;--muted:#5d6975;--line:#dcd8cf;--accent:#0f5c7a;--fresh:#0f7a5c;--stale:#c07a12;--old:#8a8f96;--bad:#a8322a;--other:#7a4fb5;--iran:#c4541b}
-@media (prefers-color-scheme:dark){:root{--bg:#10161c;--panel:#182129;--ink:#e8ecef;--muted:#9aa6b1;--line:#2a3640;--accent:#5fb6d6;--fresh:#4fc79f;--stale:#e0a64a;--old:#7c8791;--bad:#e2776e;--other:#b391e6;--iran:#f08a4b}}
+:root{--bg:#0a0a0b;--panel:#111113;--panel2:#17171a;--ink:#ebe7e0;--muted:#948f88;--line:#2a2a2e;--accent:#e5261c;--accent-text:#ff5a4f;--link:#ff5145;--fresh:#ff3b30;--stale:#f2a33a;--old:#6f6f76;--bad:#ff5a4f;--other:#85858d;--iran:#ff8a1f;
+--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--head:"Oswald","Arial Narrow",Impact,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:1120px;margin:0 auto;padding:32px 20px 64px;display:flex;flex-direction:column;gap:36px}
-h1{font:400 clamp(30px,5vw,44px)/1.1 Georgia,"Times New Roman",serif;margin:0 0 12px}
-h2{font-size:19px;margin:0 0 10px}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:15px/1.6 var(--body);background:var(--bg);
+ background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:44px 44px}
+::selection{background:var(--accent);color:#000}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+main{max-width:1120px;margin:0 auto;padding:40px 20px 72px;display:flex;flex-direction:column;gap:44px;counter-reset:sec}
+header.dossier{position:relative;border:1px solid var(--line);border-left:4px solid var(--accent);background:linear-gradient(180deg,#121214,#0d0d0f);padding:28px 28px 24px}
+.kicker{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text);margin-bottom:16px}
+.kicker a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+.kicker a:hover{color:var(--ink);border-color:var(--accent)}
+h1{font:700 clamp(38px,7vw,76px)/.95 var(--head);text-transform:uppercase;letter-spacing:.01em;margin:0 0 14px}
+h1 span{color:var(--accent-text)}
+h2{font:600 22px/1.15 var(--head);text-transform:uppercase;letter-spacing:.04em;margin:0 0 12px}
+main>section>h2::before,main>section>.row>h2::before{counter-increment:sec;content:counter(sec,decimal-leading-zero) " // ";color:var(--accent-text);font:500 14px var(--mono);letter-spacing:.08em;vertical-align:3px}
+.card h2{font-size:15px;color:var(--muted)}
 p{margin:0 0 8px;max-width:72ch}
-a{color:var(--accent)}
-.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.take{font-size:19px}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#fff}
+.take{font-size:19px;line-height:1.45;color:var(--ink)}
 .muted{color:var(--muted);font-size:14px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
-.num{font:400 34px/1.1 Georgia,serif;font-variant-numeric:tabular-nums;min-height:38px}
-.lab{color:var(--muted);font-size:13px;margin-top:4px}
-#map{height:min(62vh,540px);min-height:340px;border:1px solid var(--line);border-radius:8px;background:var(--panel);z-index:0}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin-top:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--accent);border-radius:0;padding:16px 16px 14px;min-width:0}
+.num{font:500 32px/1.1 var(--mono);font-variant-numeric:tabular-nums;min-height:36px;color:var(--ink)}
+.lab{color:var(--muted);font:500 11px/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-top:8px}
+.lab a{color:var(--link)}
+#map{height:min(64vh,560px);min-height:340px;border:1px solid var(--line);outline:1px solid #000;border-radius:2px;background:#0a0a0b;z-index:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font:12px/1.5 var(--mono);color:var(--muted);margin-top:10px}
+.legend label{color:var(--ink)}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+input[type=checkbox]{accent-color:var(--accent)}
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
-.bar{display:grid;grid-template-columns:minmax(90px,42%) 1fr 2.5ch;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.bar{display:grid;grid-template-columns:minmax(90px,42%) 1fr 2.5ch;gap:8px;align-items:center;font:12px var(--mono);margin:6px 0}
 .bar span:first-child{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.fill{height:12px;border-radius:2px;background:var(--accent);min-width:2px}
+.fill{height:10px;border-radius:0;background:var(--accent);min-width:2px}
 .bar b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px}
-select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
-.scroll{overflow-x:auto}
+.row h2{margin:0}
+select{font:13px var(--mono);padding:7px 10px;border:1px solid var(--line);border-radius:2px;background:var(--panel);color:var(--ink)}
+.scroll{overflow-x:auto;border:1px solid var(--line);background:var(--panel);padding:6px 12px}
 table{border-collapse:collapse;width:100%;font-size:13px}
-th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--muted);font-weight:500;white-space:nowrap}
-.nw{white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 14px 9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;background:#0d0d0f}
+tbody tr:hover{background:var(--panel2)}
+.nw{white-space:nowrap;font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums}
 .act{min-width:220px}
-.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid currentColor;white-space:nowrap}
+.pill{display:inline-block;padding:1px 8px;border-radius:2px;font:500 11px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;white-space:nowrap}
 .fresh{color:var(--fresh)}.stale{color:var(--stale)}.old{color:var(--old)}
 ul.plain{margin:0;padding-left:1.2em;max-width:76ch}
-ul.plain li{margin:4px 0}
-footer{color:var(--muted);font-size:13px}
-.leaflet-popup-content{font:13px/1.45 system-ui,sans-serif;margin:10px 12px}
-.leaflet-popup-content b{font-size:14px}
+ul.plain li{margin:6px 0}
+ul.plain li::marker{color:var(--accent)}
+footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--line);padding-top:18px}
+.leaflet-container{background:#0a0a0b;font-family:var(--body)}
+#map.osm-dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(.85) brightness(.8) contrast(1.1)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#111113;color:var(--ink);border:1px solid var(--line);border-radius:2px;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+.leaflet-popup-content{font:13px/1.5 var(--body);margin:10px 12px}
+.leaflet-popup-content b{font:600 14px var(--head);letter-spacing:.04em;text-transform:uppercase}
+.leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
+.leaflet-bar a{background:#111113;color:var(--ink);border-bottom-color:var(--line)}
+.leaflet-bar a:hover{background:var(--panel2)}
+.leaflet-control-attribution{background:rgba(10,10,11,.8)!important;color:var(--muted)}
+.leaflet-control-attribution a{color:var(--muted)}
 </style>
 </head>
 <body>
 <main>
-<header>
-  <div class="kicker">Open-source intelligence project · <a href="discovery.html">Discovery: vessels not yet sanctioned</a></div>
-  <h1>Shadow Fleet Tracker</h1>
+<header class="dossier">
+  <div class="kicker"><span>Open-source intelligence project</span><a href="discovery.html">Discovery: vessels not yet sanctioned &rarr;</a></div>
+  <h1>Shadow Fleet <span>Tracker</span></h1>
   <p class="take">Following the tankers on official sanctions lists worldwide, with Iran's oil fleet as the featured case.</p>
 </header>
 
@@ -163,10 +191,12 @@ footer{color:var(--muted);font-size:13px}
   <ul class="plain" id="sources"></ul>
 </section>
 
-<footer>Built by Xavier Davis. Vessel positions from aisstream.io; Source: Fintraffic / <a href="https://www.digitraffic.fi/">digitraffic.fi</a>, license <a href="https://creativecommons.org/licenses/by/4.0/">CC 4.0 BY</a> (positions filtered and merged with other feeds). Dark-ship radar detections from <a href="https://globalfishingwatch.org/">Global Fishing Watch</a>, non-commercial use. Map data from OpenStreetMap contributors. <span id="built"></span></footer>
+<footer>Built by Xavier Davis. Vessel positions from aisstream.io; Source: Fintraffic / <a href="https://www.digitraffic.fi/">digitraffic.fi</a>, license <a href="https://creativecommons.org/licenses/by/4.0/">CC 4.0 BY</a> (positions filtered and merged with other feeds). Dark-ship radar detections from <a href="https://globalfishingwatch.org/">Global Fishing Watch</a>, non-commercial use. Map data from OpenStreetMap contributors; basemap by OpenFreeMap and OpenMapTiles. <span id="built"></span></footer>
 </main>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
 <script>
 (async function () {
   const $ = (id) => document.getElementById(id);
@@ -339,8 +369,28 @@ footer{color:var(--muted);font-size:13px}
       ? tracked.length + ' of ' + watched.length + ' watched vessels have been heard so far. Last listening run ' + stamp(lastRun.started) + ' heard ' + lastRun.vessels_heard + '.'
       : 'The listener has run ' + runs.length + (runs.length === 1 ? ' time' : ' times') + ' and has not heard a watchlist vessel yet. Last run ' + stamp(lastRun.started) + '.';
   if (!window.L) { $('map').textContent = 'The map library could not be loaded.'; return; }
-  const map = L.map('map', {worldCopyJump: true, scrollWheelZoom: false}).setView([22, 62], 4);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 12, attribution: '&copy; OpenStreetMap contributors'}).addTo(map);
+  const map = L.map('map', {worldCopyJump: true, scrollWheelZoom: false, minZoom: 2}).setView([22, 62], 4);
+  // Dark basemap with English labels (OpenFreeMap, no key). Falls back to the
+  // standard OpenStreetMap tiles, darkened by CSS, if it cannot load.
+  const osmFallback = () => {
+    document.getElementById('map').classList.add('osm-dark');
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 12, attribution: '&copy; OpenStreetMap contributors'}).addTo(map);
+  };
+  try {
+    if (!L.maplibreGL || !window.maplibregl) throw new Error('map library missing');
+    const gl = L.maplibreGL({
+      style: 'https://tiles.openfreemap.org/styles/dark',
+      attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/">OpenMapTiles</a>, data &copy; OpenStreetMap contributors',
+    }).addTo(map);
+    const mm = gl.getMaplibreMap();
+    const english = ['coalesce', ['get', 'name:en'], ['get', 'name_en'], ['get', 'name:latin'], ['get', 'name']];
+    mm.on('style.load', () => {
+      for (const layer of mm.getStyle().layers) {
+        if (layer.type === 'symbol' && layer.layout && layer.layout['text-field']) mm.setLayoutProperty(layer.id, 'text-field', english);
+      }
+    });
+    mm.on('error', (ev) => { if (!window._mapFellBack && ev && ev.error && /style|Failed to fetch/i.test(String(ev.error.message))) { window._mapFellBack = true; map.removeLayer(gl); osmFallback(); } });
+  } catch (err) { osmFallback(); }
   const color = {fresh: css('--fresh'), stale: css('--stale'), old: css('--old')};
   const bounds = [];
   for (const v of tracked) {
@@ -362,7 +412,7 @@ footer{color:var(--muted);font-size:13px}
     if (h.draught_m) box.append(el('div', 'Draught: ' + h.draught_m + ' m'));
     if (p.sog != null) box.append(el('div', 'Speed: ' + p.sog + ' kn'));
     box.append(el('div', v.flag + ' flag at designation, ' + v.vessel_class.toLowerCase()));
-    L.circleMarker([p.lat, p.lon], {radius: 7, color: '#fff', weight: 1.5, fillColor: c, fillOpacity: 1}).bindPopup(box).addTo(map);
+    L.circleMarker([p.lat, p.lon], {radius: 7, color: '#0a0a0b', weight: 1.5, fillColor: c, fillOpacity: 1}).bindPopup(box).addTo(map);
   }
   // Other sanctioned vessels: recognised by the IMO number in their own broadcast.
   const watchedImos = new Set(watched.map((v) => String(v.imo)));
@@ -410,10 +460,10 @@ footer{color:var(--muted);font-size:13px}
     const dk = await get('data/dark_detections.json');
     for (const z of Object.values(dk.zones || {})) {
       const [w, s0, e0, n] = z.bbox;
-      L.rectangle([[s0, w], [n, e0]], {color: '#5b6470', weight: 1, dashArray: '4 4', fill: false})
+      L.rectangle([[s0, w], [n, e0]], {color: '#8a8a92', weight: 1, dashArray: '4 4', fill: false})
         .bindPopup(z.name + ': ' + z.detections + ' unmatched radar detections, ' + dk.window.start + ' to ' + dk.window.end).addTo(darkLayer);
       for (const c of z.spots || []) {
-        L.circleMarker([c.lat, c.lon], {radius: 2 + Math.min(6, Math.sqrt(c.detections)), color: '#5b6470', weight: 0, fillOpacity: 0.55})
+        L.circleMarker([c.lat, c.lon], {radius: 2 + Math.min(6, Math.sqrt(c.detections)), color: '#8a8a92', weight: 0, fillOpacity: 0.55})
           .bindPopup('Radar detections with no AIS match: ' + c.detections + ' on ' + c.days + ' day' + (c.days > 1 ? 's' : '') +
             '<br>' + c.first + (c.last !== c.first ? ' to ' + c.last : '')).addTo(darkLayer);
       }
