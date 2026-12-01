@@ -378,9 +378,10 @@ footer{color:var(--muted);font-size:13px}
       const [w, s0, e0, n] = z.bbox;
       L.rectangle([[s0, w], [n, e0]], {color: '#5b6470', weight: 1, dashArray: '4 4', fill: false})
         .bindPopup(z.name + ': ' + z.detections + ' unmatched radar detections, ' + dk.window.start + ' to ' + dk.window.end).addTo(darkLayer);
-      for (const c of z.cells || []) {
-        L.circleMarker([c.lat, c.lon], {radius: 2 + Math.min(4, c.detections), color: '#5b6470', weight: 0, fillOpacity: 0.6})
-          .bindPopup('Radar detection, no AIS match<br>' + c.date + (c.detections > 1 ? ' (' + c.detections + ' in this cell)' : '')).addTo(darkLayer);
+      for (const c of z.spots || []) {
+        L.circleMarker([c.lat, c.lon], {radius: 2 + Math.min(6, Math.sqrt(c.detections)), color: '#5b6470', weight: 0, fillOpacity: 0.55})
+          .bindPopup('Radar detections with no AIS match: ' + c.detections + ' on ' + c.days + ' day' + (c.days > 1 ? 's' : '') +
+            '<br>' + c.first + (c.last !== c.first ? ' to ' + c.last : '')).addTo(darkLayer);
       }
     }
   } catch (err) { /* radar pull not set up yet */ }

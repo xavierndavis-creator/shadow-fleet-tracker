@@ -24,3 +24,12 @@ def test_polygon_closes():
 def test_no_token_skips(monkeypatch):
     monkeypatch.setenv("GFW_API_TOKEN", "")
     assert dark.main() == 0
+
+
+def test_spots_merge_days():
+    c = [{"date": "2026-11-01", "lat": 25.1234, "lon": 56.5, "detections": 2},
+         {"date": "2026-11-03", "lat": 25.1231, "lon": 56.5, "detections": 1},
+         {"date": "2026-11-02", "lat": 26.0, "lon": 56.0, "detections": 1}]
+    s = dark.spots(c)
+    assert s[0] == {"lat": 25.12, "lon": 56.5, "detections": 3, "days": 2, "first": "2026-11-01", "last": "2026-11-03"}
+    assert len(s) == 2

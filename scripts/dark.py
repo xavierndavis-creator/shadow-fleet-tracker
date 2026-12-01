@@ -30,8 +30,8 @@ LAG_DAYS = 5
 # Ship-to-ship transfer areas named in public reporting on Iran's oil trade.
 # Boxes are [west, south, east, north].
 ZONES = {
-    "gulf-of-oman": {"name": "Gulf of Oman (off Fujairah and Sohar)", "bbox": [55.5, 23.5, 59.5, 26.5]},
-    "strait-of-hormuz": {"name": "Strait of Hormuz approaches", "bbox": [54.5, 25.3, 57.0, 27.2]},
+    "gulf-of-oman": {"name": "Gulf of Oman (off Fujairah and Sohar)", "bbox": [55.5, 23.5, 59.5, 25.8]},
+    "strait-of-hormuz": {"name": "Strait of Hormuz approaches", "bbox": [54.5, 25.8, 57.0, 27.2]},
     "eastern-johor": {"name": "Off eastern Johor, Malaysia", "bbox": [103.8, 1.0, 105.6, 2.6]},
     "south-china-sea-east-malaysia": {"name": "South China Sea, off Tanjung Pelepas to Pulau Tioman",
                                       "bbox": [103.9, 2.2, 105.0, 3.2]},
@@ -73,6 +73,19 @@ def cells(resp):
     return sorted(out, key=lambda c: (c["date"], c["lat"], c["lon"]))
 
 
+def spots(zone_cells, limit=1500):
+    """Merge daily cells into map spots: total detections, days seen, first and last date."""
+    m = {}
+    for c in zone_cells:
+        k = (round(c["lat"], 2), round(c["lon"], 2))
+        s = m.setdefault(k, {"lat": k[0], "lon": k[1], "detections": 0, "days": set()})
+        s["detections"] += c["detections"]
+        s["days"].add(c["date"])
+    out = [{"lat": s["lat"], "lon": s["lon"], "detections": s["detections"], "days": len(s["days"]),
+            "first": min(s["days"]), "last": max(s["days"])} for s in m.values()]
+    return sorted(out, key=lambda s: -s["detections"])[:limit]
+
+
 def summarise(zone_cells):
     by_day = {}
     for c in zone_cells:
@@ -94,7 +107,7 @@ def main():
     for zid, z in ZONES.items():
         try:
             rows = cells(query(token, z["bbox"], start.isoformat(), end.isoformat()))
-            zones[zid] = {**z, **summarise(rows), "cells": rows[-2000:]}
+            zones[zid] = {**z, **summarise(rows), "spots": spots(rows)}
             print(f"{zid}: {zones[zid]['detections']} unmatched detections")
         except Exception as e:
             failed += 1
