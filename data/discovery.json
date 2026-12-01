@@ -3,17 +3,74 @@
  "source": {
   "name": "OpenSanctions maritime export",
   "license": "CC BY-NC 4.0",
-  "version": "20261130150306-bxn",
-  "url": "https://data.opensanctions.org/artifacts/maritime/20261130150306-bxn/maritime.csv"
+  "version": "20261201150306-hol",
+  "url": "https://data.opensanctions.org/artifacts/maritime/20261201150306-hol/maritime.csv"
  },
  "counts": {
   "vessels_in_file": 9516,
   "formally_sanctioned": 2019,
   "pipeline_candidates": 349,
-  "manual_candidates": 0,
+  "manual_candidates": 3,
   "hits": 0
  },
- "manual_candidates": [],
+ "manual_candidates": [
+  {
+   "imo": "9282493",
+   "name": "ASTERI",
+   "linked_sanctioned_imo": "9387279",
+   "link_type": "same owner and manager",
+   "evidence": "Fleet Armada Pvt Ltd (company IMO 0309949, Navi Mumbai) is its registered owner, ship manager and ISM manager since 27 Oct 2026. The same company owns or manages six U.S.-designated tankers, including ETHERA (9387279), MANASLU, MYRA, TASSOS, BELLARIS and VIRENT. Flag: Equatorial Guinea. Sanctioned by the EU, UK, Canada and Switzerland; not on the U.S. SDN list as of 1 Dec 2026. Source: Equasis company record, checked by hand 1 Dec 2026.",
+   "source_url": "https://www.opensanctions.org/search/?q=9282493",
+   "date_flagged": "2026-12-01",
+   "score": "",
+   "awaiting": "us_ofac_sdn",
+   "sanctioned_now": false,
+   "sanctioned_by": [
+    "ca_dfatd_sema_sanctions",
+    "ch_seco_sanctions",
+    "eu_sanctions_map",
+    "gb_fcdo_sanctions"
+   ],
+   "opensanctions_url": "https://www.opensanctions.org/entities/ca-sema-864c7ba8c0f390c96334e158a2c57f856eaaef06"
+  },
+  {
+   "imo": "9408190",
+   "name": "SAMOS",
+   "linked_sanctioned_imo": "9387279",
+   "link_type": "same owner and manager",
+   "evidence": "Fleet Armada Pvt Ltd (company IMO 0309949, Navi Mumbai) is its ship manager since 24 Oct 2025, ISM manager since 13 Nov 2025 and registered owner since 1 May 2026. The same company owns or manages six U.S.-designated tankers, including ETHERA (9387279), MANASLU, MYRA, TASSOS, BELLARIS and VIRENT. Flag: Cameroon. Sanctioned by the EU, UK and Canada; not on the U.S. SDN list as of 1 Dec 2026. Source: Equasis company record, checked by hand 1 Dec 2026.",
+   "source_url": "https://www.opensanctions.org/search/?q=9408190",
+   "date_flagged": "2026-12-01",
+   "score": "",
+   "awaiting": "us_ofac_sdn",
+   "sanctioned_now": false,
+   "sanctioned_by": [
+    "ca_dfatd_sema_sanctions",
+    "eu_sanctions_map",
+    "gb_fcdo_sanctions"
+   ],
+   "opensanctions_url": "https://www.opensanctions.org/entities/ca-sema-d695014895df27cad8af6bb57a866a9f6cd91d39"
+  },
+  {
+   "imo": "9439539",
+   "name": "BOLU",
+   "linked_sanctioned_imo": "9387279",
+   "link_type": "same owner and manager",
+   "evidence": "Fleet Armada Pvt Ltd (company IMO 0309949, Navi Mumbai) is its registered owner, ship manager and ISM manager since 26 Mar 2026. The same company owns or manages six U.S.-designated tankers, including ETHERA (9387279), MANASLU, MYRA, TASSOS, BELLARIS and VIRENT. Flag: Cameroon. Sanctioned by the EU, UK, Canada and Switzerland; not on the U.S. SDN list as of 1 Dec 2026. Source: Equasis company record, checked by hand 1 Dec 2026.",
+   "source_url": "https://www.opensanctions.org/search/?q=9439539",
+   "date_flagged": "2026-12-01",
+   "score": "",
+   "awaiting": "us_ofac_sdn",
+   "sanctioned_now": false,
+   "sanctioned_by": [
+    "ca_dfatd_sema_sanctions",
+    "ch_seco_sanctions",
+    "eu_sanctions_map",
+    "gb_fcdo_sanctions"
+   ],
+   "opensanctions_url": "https://www.opensanctions.org/entities/ca-sema-282c2d77c1970b9ad520acf808be4d1d3556d778"
+  }
+ ],
  "pipeline_candidates": [
   {
    "imo": "9952361",
