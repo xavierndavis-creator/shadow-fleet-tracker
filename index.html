@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap">
 <style>
-:root{--bg:#0a0a0b;--panel:#111113;--panel2:#17171a;--ink:#ebe7e0;--muted:#948f88;--line:#2a2a2e;--accent:#e5261c;--accent-text:#ff5a4f;--link:#ff5145;--fresh:#ff3b30;--stale:#f2a33a;--old:#6f6f76;--bad:#ff5a4f;--other:#85858d;--iran:#ff8a1f;
+:root{--bg:#0a0a0b;--panel:#111113;--panel2:#17171a;--ink:#ebe7e0;--muted:#948f88;--line:#2a2a2e;--accent:#e5261c;--accent-text:#ff5a4f;--link:#ff5145;--fresh:#ff3b30;--stale:#f2a33a;--old:#6f6f76;--bad:#ff5a4f;--other:#85858d;--iran:#ff8a1f;--radar:#36c3d6;
 --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--head:"Oswald","Arial Narrow",Impact,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 html{background:var(--bg)}
@@ -117,7 +117,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
     <span>Dashed line: more than 24 hours of silence between two points</span>
     <span><i class="dot" style="background:transparent;border:2px solid var(--bad)"></i>Possible ship-to-ship transfer (unreviewed)</span>
     <label style="cursor:pointer"><input type="checkbox" id="show-others" checked> Show all sanctioned vessels</label>
-    <span><i class="dot" style="background:#5b6470;border-radius:2px;width:8px;height:8px"></i>Radar-detected ship with no AIS broadcast (Global Fishing Watch, about 5 days behind)</span>
+    <span><i class="dot" style="background:var(--radar);border-radius:2px;width:8px;height:8px"></i>Radar-detected ship with no AIS broadcast (Global Fishing Watch, about 5 days behind)</span>
     <label style="cursor:pointer"><input type="checkbox" id="show-enc" checked> Show possible transfers</label>
     <label style="cursor:pointer"><input type="checkbox" id="show-dark"> Show dark-ship radar detections</label>
   </div>
@@ -479,10 +479,10 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
     const dk = await get('data/dark_detections.json');
     for (const z of Object.values(dk.zones || {})) {
       const [w, s0, e0, n] = z.bbox;
-      L.rectangle([[s0, w], [n, e0]], {color: '#8a8a92', weight: 1, dashArray: '4 4', fill: false})
+      L.rectangle([[s0, w], [n, e0]], {color: css('--radar'), weight: 1, dashArray: '4 4', fill: false})
         .bindPopup(z.name + ': ' + z.detections + ' unmatched radar detections, ' + dk.window.start + ' to ' + dk.window.end).addTo(darkLayer);
       for (const c of z.spots || []) {
-        L.circleMarker([c.lat, c.lon], {radius: 2 + Math.min(6, Math.sqrt(c.detections)), color: '#8a8a92', weight: 0, fillOpacity: 0.55})
+        L.circleMarker([c.lat, c.lon], {radius: 2 + Math.min(6, Math.sqrt(c.detections)), color: css('--radar'), weight: 0, fillOpacity: 0.6})
           .bindPopup('Radar detections with no AIS match: ' + c.detections + ' on ' + c.days + ' day' + (c.days > 1 ? 's' : '') +
             '<br>' + c.first + (c.last !== c.first ? ' to ' + c.last : '')).addTo(darkLayer);
       }
