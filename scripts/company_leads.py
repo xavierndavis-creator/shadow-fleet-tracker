@@ -94,6 +94,8 @@ def main():
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     run_date = dt.date.today().isoformat()
     rows, state = check(leads, by_imo, by_name, old.get("state", {}), run_date)
+    keep = {(l.get("company_imo") or norm(l["company"])) for l in leads}
+    state = {k: v for k, v in state.items() if k in keep}   # drop leads removed from the CSV
     OUT.write_text(json.dumps({"generated": run_date, "list": "U.S. Treasury SDN list",
                                "leads": rows, "state": state}, indent=1, ensure_ascii=False) + "\n")
     for r in rows:
