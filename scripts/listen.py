@@ -37,6 +37,12 @@ ENCOUNTERS = ROOT / "data" / "encounters.json"
 PORTS = ROOT / "data" / "ports.json"
 DISCOVERY = ROOT / "data" / "discovery.json"
 IRAN_FLEET = ROOT / "data" / "iran_fleet.json"
+# Working memory kept in GitHub's private Actions cache, never committed:
+# the full position state between runs, and every close approach the detector
+# is still weighing (including ships it will reject, which are not published).
+STATE_DIR = ROOT / ".state"
+STATE_POSITIONS = STATE_DIR / "positions.json"
+STATE_ENCOUNTERS = STATE_DIR / "encounters_full.json"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import encounters as enc  # noqa: E402
@@ -113,10 +119,13 @@ def load_targets():
 
 
 def load_state():
-    if POSITIONS.exists():
-        s = json.loads(POSITIONS.read_text())
-    else:
-        s = {}
+    """Use whichever copy is newer: the committed file or the cached working copy."""
+    s = {}
+    for f in (POSITIONS, STATE_POSITIONS):
+        if f.exists():
+            cand = json.loads(f.read_text())
+            if cand.get("generated", "") >= s.get("generated", ""):
+                s = cand
     s.setdefault("runs", [])
     s.setdefault("vessels", {})
     return s
@@ -280,18 +289,30 @@ def make_detector(targets):
     ports = json.loads(PORTS.read_text()).get("ports", []) if PORTS.exists() else []
     disc = json.loads(DISCOVERY.read_text()) if DISCOVERY.exists() else {}
     wl = {int(c["imo"]) for c in disc.get("pipeline_candidates", []) if str(c.get("imo", "")).isdigit()}
-    old = json.loads(ENCOUNTERS.read_text()).get("encounters", []) if ENCOUNTERS.exists() else []
+    src = STATE_ENCOUNTERS if STATE_ENCOUNTERS.exists() else ENCOUNTERS
+    old = json.loads(src.read_text()).get("encounters", []) if src.exists() else []
     return enc.Detector(targets, ports=ports, watchlist_imos=wl, encounters={e["id"]: e for e in old})
 
 
 def save_encounters(detector, t):
     detector.prune(t)
     rows = sorted(detector.encounters.values(), key=lambda e: e["last_seen"], reverse=True)
-    ENCOUNTERS.write_text(json.dumps({"generated": iso(t), "rules": {
-        "within_km": enc.ENCOUNTER_KM, "max_skew_min": enc.MAX_SKEW_MIN, "min_obs": enc.QUALIFY_OBS,
-        "min_span_min": enc.QUALIFY_SPAN_MIN, "port_km": enc.PORT_KM, "keep_days": enc.KEEP_DAYS},
-        "encounters": rows}, indent=1, ensure_ascii=False) + "\n")
-    return sum(1 for e in rows if e.get("qualified"))
+    rules = {"within_km": enc.ENCOUNTER_KM, "max_skew_min": enc.MAX_SKEW_MIN, "min_obs": enc.QUALIFY_OBS,
+             "min_span_min": enc.QUALIFY_SPAN_MIN, "port_km": enc.PORT_KM, "keep_days": enc.KEEP_DAYS}
+    STATE_DIR.mkdir(exist_ok=True)
+    STATE_ENCOUNTERS.write_text(json.dumps({"generated": iso(t), "encounters": rows}, ensure_ascii=False) + "\n")
+    public = [e for e in rows if e.get("qualified")]
+    reasons = {}
+    for e in rows:
+        if not e.get("qualified"):
+            for r in e.get("not_qualified_because", []) or ["other"]:
+                reasons[r] = reasons.get(r, 0) + 1
+    # Only qualified leads are published. Ships in rejected approaches (often
+    # innocent vessels at anchorages) are counted, never named.
+    ENCOUNTERS.write_text(json.dumps({"generated": iso(t), "rules": rules,
+        "not_published": {"approaches": len(rows) - len(public), "reasons": reasons},
+        "encounters": public}, indent=1, ensure_ascii=False) + "\n")
+    return len(public)
 
 
 def prune_others(state, t):
@@ -375,6 +396,8 @@ async def main():
                           "regional_errors": c_fi["errors"] + c_no["errors"]})
     del state["runs"][:-MAX_RUNS]
     POSITIONS.write_text(json.dumps(state, indent=1) + "\n")
+    STATE_DIR.mkdir(exist_ok=True)
+    STATE_POSITIONS.write_text(json.dumps(state) + "\n")
     print(f"listened {seconds}s: {c_static['messages']} static, {c_pos['messages']} position, "
           f"{c_fi['messages']} Finland, {c_no['messages']} Norway messages, "
           f"{watch_heard} watchlist and {len(heard) - watch_heard} other sanctioned vessels heard")

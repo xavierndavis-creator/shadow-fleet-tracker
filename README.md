@@ -14,13 +14,13 @@ flagged before they were sanctioned.
 | `data/sources.json` | The government documents the watchlist comes from |
 | `data/positions.json` | Positions heard so far, written by the listener |
 | `scripts/listen.py` | Listens to the aisstream.io AIS feed for watchlist vessels |
-| `.github/workflows/listen.yml` | Runs the listener every two hours and commits what it heard |
+| `.github/workflows/listen.yml` | Runs the listener every hour and publishes what it heard every other hour |
 
 ## How the map works
 
 Ships broadcast their identity and position over AIS. The listener connects to
-[aisstream.io](https://aisstream.io), a free feed, for about 25 minutes every
-two hours. It recognises a watchlist vessel by the IMO number in its broadcast,
+[aisstream.io](https://aisstream.io), a free feed, for about 45 minutes every
+hour. It recognises a watchlist vessel by the IMO number in its broadcast,
 because the IMO number stays the same when a ship is renamed or reflagged. Once
 it learns which radio identity (MMSI) a vessel is using, it also follows that
 vessel's position reports.
@@ -32,7 +32,7 @@ vessel's position reports.
   be dark, or may simply be out of range.
 - **Positions can be faked.** Shadow fleet vessels are known to broadcast false
   positions and false identities. A plotted point is a claim the ship made.
-- **Sampling.** The listener runs about a fifth of the time, so short gaps in a
+- **Sampling.** The listener runs about three-quarters of the time, so short gaps in a
   track are the listener's, not the ship's.
 - **Allegations.** Every watchlist entry reflects a U.S. government designation,
   not an independent finding. Flags and owners are as stated on the designation
@@ -101,4 +101,8 @@ None of these reach the Gulf of Oman or the Malaysian transfer areas. For those,
 `scripts/ofac.py` runs in the weekly discovery job. It downloads the U.S. Treasury SDN list (SDN.CSV and ALT.CSV from OFAC's Sanctions List Service, public domain) and keeps vessel entries whose programs mention IRAN, IRGC or IFSR. Ships listed only under counterterrorism (SDGT) programs are left out. Each ship's IMO number is checked against its check digit, and a registered owner is kept only when it is clearly a company. Output: `data/iran_fleet.json`.
 
 The listener marks these ships as Iran-linked, so they get their own colour on the map, the transfer detector tags their encounters, and the homepage lists the ones heard with a check for names Treasury does not list. The radar pull also covers Kharg Island, Iran's main crude loading terminal.
+
+## Schedule and private working state
+
+The listener runs every hour for 45 minutes (about 75% coverage). Its working state, meaning positions between commits and every close approach the transfer detector is still weighing, is kept in GitHub's Actions cache under `.state/`, which is never committed. Positions are published to git every other hour and on manual runs. `data/encounters.json` publishes only qualified leads; rejected approaches are counted by reason but the ships are not named, since most are ordinary vessels near ports.
 

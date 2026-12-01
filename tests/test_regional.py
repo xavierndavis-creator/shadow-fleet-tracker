@@ -76,3 +76,25 @@ def test_nor_route_sends_positions_and_statics():
     asm = regional.NmeaAssembler()
     assert regional.nor_route(sink, asm.feed(b"!AIVDM,1,1,,B,15M67FC000G?ufbE`FepT@3n00Sa,0*5C"), T)
     assert det.calls and det.calls[-1][0] == 366053209
+
+
+def test_public_encounters_hide_rejected(tmp_path, monkeypatch):
+    import json
+    monkeypatch.setattr(listen, "ENCOUNTERS", tmp_path / "encounters.json")
+    monkeypatch.setattr(listen, "STATE_DIR", tmp_path / ".state")
+    monkeypatch.setattr(listen, "STATE_ENCOUNTERS", tmp_path / ".state" / "full.json")
+
+    class D:
+        encounters = {
+            "a": {"id": "a", "last_seen": "2026-11-30T10:00:00Z", "qualified": True, "other": {"name": "LEAD"}},
+            "b": {"id": "b", "last_seen": "2026-11-30T11:00:00Z", "qualified": False,
+                  "not_qualified_because": ["near port", "seen once"], "other": {"name": "INNOCENT"}}}
+
+        def prune(self, t):
+            pass
+
+    assert listen.save_encounters(D(), T) == 1
+    pub = (tmp_path / "encounters.json").read_text()
+    assert "INNOCENT" not in pub and "LEAD" in pub
+    assert json.loads(pub)["not_published"] == {"approaches": 1, "reasons": {"near port": 1, "seen once": 1}}
+    assert "INNOCENT" in (tmp_path / ".state" / "full.json").read_text()

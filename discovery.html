@@ -208,8 +208,11 @@ footer{color:var(--muted);font-size:13px}
       el('td', e.port_km == null ? '' : e.port_km + ' km (' + (e.port_name || '') + ')'), check);
     return tr;
   }));
-  $('enc-note').textContent = (q.length ? '' : 'None yet. ') + 'The listener has also logged ' + (all.length - q.length) +
-    ' close approaches that did not meet these rules, mostly in ports or seen only once.' + (encs.generated ? ' Updated ' + stamp(encs.generated) + '.' : '');
+  const np = encs.not_published || {approaches: all.length - q.length, reasons: {}};
+  const RS = {'seen once': 'seen only once', 'short': 'too brief', 'near port': 'near a port', 'other ship not a tanker': 'other ship not a tanker'};
+  const rs = Object.entries(np.reasons || {}).sort((a, b) => b[1] - a[1]).map(([k, n]) => n + ' ' + (RS[k] || k)).join(', ');
+  $('enc-note').textContent = (q.length ? '' : 'None yet. ') + 'The listener has also logged ' + np.approaches +
+    ' close approaches that did not meet these rules' + (rs ? ' (' + rs + ')' : '') + '. Those ships are not named here, because most are ordinary vessels near a port.' + (encs.generated ? ' Updated ' + stamp(encs.generated) + '.' : '');
 
   $('wcheck').replaceChildren(...(d.watchlist_check || []).map((w) => {
     const li = el('li');

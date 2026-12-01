@@ -2,12 +2,12 @@ name: Listen for watchlist vessels
 
 on:
   schedule:
-    - cron: "17 */2 * * *"   # every two hours
+    - cron: "17 * * * *"   # every hour
   workflow_dispatch:
     inputs:
       seconds:
         description: "How long to listen, in seconds"
-        default: "1500"
+        default: "2700"
 
 permissions:
   contents: write
@@ -19,20 +19,39 @@ concurrency:
 jobs:
   listen:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 58
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: Listen to aisstream
+      # Working state between runs lives in the private Actions cache, not in git:
+      # positions from runs that are not committed, and the detector's unpublished
+      # close approaches.
+      - name: Restore listener state
+        uses: actions/cache/restore@v4
+        with:
+          path: .state
+          key: listen-state-${{ github.run_id }}
+          restore-keys: listen-state-
+      - name: Listen to aisstream and Finland's feed
         env:
           AISSTREAM_API_KEY: ${{ secrets.AISSTREAM_API_KEY }}
-          LISTEN_SECONDS: ${{ github.event.inputs.seconds || '1500' }}
+          LISTEN_SECONDS: ${{ github.event.inputs.seconds || '2700' }}
         run: python scripts/listen.py
-      - name: Save what was heard
+      - name: Save listener state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .state
+          key: listen-state-${{ github.run_id }}
+      - name: Publish what was heard (every other hour, and on manual runs)
         run: |
+          hour=$(date -u +%H)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ $((10#$hour % 2)) -eq 1 ]; then
+            echo "odd hour: state kept in cache, publishing next hour"; exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/positions.json data/encounters.json
