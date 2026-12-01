@@ -153,7 +153,7 @@ footer{color:var(--muted);font-size:13px}
     const ev = el('td', m.evidence || '');
     if (m.source_url) { ev.append(document.createTextNode(' ')); ev.append(link('Source', m.source_url)); }
     tr.append(el('td', m.name, 'nw'), el('td', m.imo, 'nw'), el('td', m.linked_sanctioned_imo || '', 'nw'), el('td', m.link_type || ''), ev,
-      el('td', m.score || '', 'nw'), el('td', day(m.date_flagged), 'nw'), el('td', m.sanctioned_now ? 'Sanctioned' : 'Not sanctioned', 'nw' + (m.sanctioned_now ? ' hit' : '')));
+      el('td', m.score || '', 'nw'), el('td', day(m.date_flagged), 'nw'), el('td', m.awaiting === 'us_ofac_sdn' ? (m.sanctioned_now ? 'U.S.-sanctioned' : 'Not yet U.S.-sanctioned' + ((m.sanctioned_by || []).length ? ' (listed by others)' : '')) : (m.sanctioned_now ? 'Sanctioned' : 'Not sanctioned'), 'nw' + (m.sanctioned_now ? ' hit' : '')));
     return tr;
   }));
   $('manual-empty').textContent = man.length ? '' : 'None yet. Candidates are added after research and review.';

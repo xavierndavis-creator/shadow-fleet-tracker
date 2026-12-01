@@ -106,3 +106,7 @@ The listener marks these ships as Iran-linked, so they get their own colour on t
 
 The listener runs every hour for 45 minutes (about 75% coverage). Its working state, meaning positions between commits and every close approach the transfer detector is still weighing, is kept in GitHub's Actions cache under `.state/`, which is never committed. Positions are published to git every other hour and on manual runs. `data/encounters.json` publishes only qualified leads; rejected approaches are counted by reason but the ships are not named, since most are ordinary vessels near ports.
 
+### Candidates waiting for a specific list
+
+`data/candidates.csv` has an optional `awaiting` column naming one sanctions dataset, such as `us_ofac_sdn`. A candidate with it stays open until it appears on that list, even if other governments have already sanctioned it, and the scoreboard counts the days from `date_flagged` to that listing. Without it, any official list counts.
+

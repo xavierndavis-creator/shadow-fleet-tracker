@@ -169,6 +169,13 @@ def read_manual():
         return out
 
 
+def on_target(m, awaiting=""):
+    """True when the vessel is on the list a candidate waits for (any official list if none named)."""
+    if not m:
+        return False
+    return awaiting in m["sanctioned_by"] if awaiting else bool(m["sanctioned"])
+
+
 def update_history(history, pool, by_imo, run_date, kind):
     """Record first-seen-unsanctioned dates and later sanction dates."""
     for c in pool:
@@ -178,11 +185,13 @@ def update_history(history, pool, by_imo, run_date, kind):
             h["kind"] = "manual"
             if c.get("date_flagged"):
                 h["date_flagged"] = c["date_flagged"]
+            if c.get("awaiting"):
+                h["awaiting"] = c["awaiting"]
     for imo, h in history.items():
         if h.get("sanctioned_seen"):
             continue
         now = by_imo.get(imo)
-        if now and now["sanctioned"]:
+        if on_target(now, h.get("awaiting", "")):
             h["sanctioned_seen"] = run_date
             h["sanctioned_by"] = now["sanctioned_by"]
             start = h.get("date_flagged") or h["first_seen_unsanctioned"]
@@ -212,13 +221,14 @@ def build(text, version, run_date, cfg=None, vessels=None, manual=None, history=
     manual_out = []
     for c in manual:
         m = by_imo.get(c["imo"])
-        manual_out.append({**c, "sanctioned_now": bool(m and m["sanctioned"]),
+        manual_out.append({**c, "sanctioned_now": on_target(m, c.get("awaiting", "")),
                            "sanctioned_by": m["sanctioned_by"] if m else [],
                            "opensanctions_url": m["url"] if m else ""})
     open_manual = [c for c in manual_out if not c["sanctioned_now"]]
 
     update_history(history, [{"imo": m["imo"], "name": m["name"]} for m in pipeline], by_imo, run_date, "pipeline")
-    update_history(history, [{"imo": c["imo"], "name": c.get("name", ""), "date_flagged": c.get("date_flagged")}
+    update_history(history, [{"imo": c["imo"], "name": c.get("name", ""), "date_flagged": c.get("date_flagged"),
+                              "awaiting": c.get("awaiting", "")}
                              for c in open_manual], by_imo, run_date, "manual")
 
     watch_check = []
