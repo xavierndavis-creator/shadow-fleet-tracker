@@ -89,6 +89,8 @@ def main():
         print("could not download SDN.CSV:", type(e).__name__, file=sys.stderr)
         return 1
     by_imo, by_name = sdn_entities(sdn)
+    known = by_imo.get("0239458", {}).get("name", "not found")
+    print(f"SDN list: {len(by_imo)} companies with an IMO number; check entry 0239458 -> {known}")
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     run_date = dt.date.today().isoformat()
     rows, state = check(leads, by_imo, by_name, old.get("state", {}), run_date)
