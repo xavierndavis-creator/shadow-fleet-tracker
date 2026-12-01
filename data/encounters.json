@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T13:59:25Z",
+ "generated": "2026-12-01T18:47:02Z",
  "rules": {
   "within_km": 0.4,
   "max_skew_min": 10,
@@ -9,107 +9,13 @@
   "keep_days": 90
  },
  "not_published": {
-  "approaches": 57,
+  "approaches": 59,
   "reasons": {
    "seen once": 30,
    "short": 36,
    "other ship not a tanker": 51,
-   "near port": 26
+   "near port": 56
   }
  },
- "encounters": [
-  {
-   "id": "9253909-9388766",
-   "target": {
-    "imo": "9253909",
-    "name": "James II",
-    "group": "sanctioned",
-    "sanctioned_by": [
-     "ca_dfatd_sema_sanctions",
-     "gb_fcdo_sanctions"
-    ],
-    "mmsi": 667002011,
-    "name_broadcast": "RIKER"
-   },
-   "other": {
-    "mmsi": 273121230,
-    "imo": "9388766",
-    "name": "TANZANIT",
-    "type": 80,
-    "status": "sanctioned"
-   },
-   "first_seen": "2026-11-30T19:40:44Z",
-   "last_seen": "2026-12-01T07:03:09Z",
-   "obs": 2,
-   "min_km": 0.125,
-   "samples": [
-    {
-     "t": "2026-11-30T19:40:44Z",
-     "lat": 40.8435,
-     "lon": 29.2718,
-     "km": 0.138
-    },
-    {
-     "t": "2026-12-01T07:03:09Z",
-     "lat": 40.8436,
-     "lon": 29.2718,
-     "km": 0.125
-    }
-   ],
-   "lat": 40.8436,
-   "lon": 29.2718,
-   "port_km": 30.0,
-   "port_name": "Istanbul",
-   "span_min": 682,
-   "qualified": true,
-   "not_qualified_because": []
-  },
-  {
-   "id": "9388766-9259111",
-   "target": {
-    "imo": "9388766",
-    "name": "Destan",
-    "group": "sanctioned",
-    "sanctioned_by": [
-     "ca_dfatd_sema_sanctions",
-     "eu_sanctions_map",
-     "gb_fcdo_sanctions"
-    ],
-    "mmsi": 273121230,
-    "name_broadcast": "TANZANIT"
-   },
-   "other": {
-    "mmsi": 215382000,
-    "imo": "9259111",
-    "name": "ZEUGMAN",
-    "type": 80,
-    "status": "none"
-   },
-   "first_seen": "2026-11-30T19:12:29Z",
-   "last_seen": "2026-12-01T07:03:09Z",
-   "obs": 2,
-   "min_km": 0.214,
-   "samples": [
-    {
-     "t": "2026-11-30T19:12:29Z",
-     "lat": 40.8447,
-     "lon": 29.2722,
-     "km": 0.228
-    },
-    {
-     "t": "2026-12-01T07:03:09Z",
-     "lat": 40.8447,
-     "lon": 29.2721,
-     "km": 0.214
-    }
-   ],
-   "lat": 40.8447,
-   "lon": 29.2721,
-   "port_km": 30.0,
-   "port_name": "Istanbul",
-   "span_min": 711,
-   "qualified": true,
-   "not_qualified_because": []
-  }
- ]
+ "encounters": []
 }
