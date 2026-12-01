@@ -384,9 +384,28 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
     }).addTo(map);
     const mm = gl.getMaplibreMap();
     const english = ['coalesce', ['get', 'name:en'], ['get', 'name_en'], ['get', 'name:latin'], ['get', 'name']];
+    // Labels by zoom, to keep the world view uncluttered. Zooms here are the basemap's own,
+    // which run one step below Leaflet's: countries always; national capitals from Leaflet
+    // zoom 5; other major cities and regions from 6; towns, roads, seas and places of interest from 7.
     mm.on('style.load', () => {
+      let template = null;
       for (const layer of mm.getStyle().layers) {
-        if (layer.type === 'symbol' && layer.layout && layer.layout['text-field']) mm.setLayoutProperty(layer.id, 'text-field', english);
+        if (layer.type !== 'symbol') continue;
+        if (layer.layout && layer.layout['text-field']) mm.setLayoutProperty(layer.id, 'text-field', english);
+        const id = layer.id.toLowerCase();
+        const place = layer['source-layer'] === 'place';
+        if (place && /country/.test(id)) continue;
+        if (place && /continent/.test(id)) { mm.setLayoutProperty(layer.id, 'visibility', 'none'); continue; }
+        if (place && /city|capital/.test(id) && !template) template = layer;
+        const need = place && /city|capital|state|province/.test(id) ? 5 : 6;
+        const min = layer.minzoom || 0, max = layer.maxzoom == null ? 24 : layer.maxzoom;
+        if (min < need) mm.setLayerZoomRange(layer.id, need, Math.max(max, need + 1));
+      }
+      if (template) {
+        mm.addLayer({id: 'sft-capitals', type: 'symbol', source: template.source, 'source-layer': 'place', minzoom: 4, maxzoom: 5,
+          filter: ['==', ['get', 'capital'], 2],
+          layout: {'text-field': english, 'text-font': template.layout['text-font'] || ['Noto Sans Regular'], 'text-size': 11},
+          paint: template.paint || {}});
       }
     });
     mm.on('error', (ev) => { if (!window._mapFellBack && ev && ev.error && /style|Failed to fetch/i.test(String(ev.error.message))) { window._mapFellBack = true; map.removeLayer(gl); osmFallback(); } });
