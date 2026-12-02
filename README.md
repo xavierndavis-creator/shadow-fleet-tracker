@@ -105,7 +105,7 @@ The listener marks these ships as Iran-linked, so they get their own colour on t
 
 ## Schedule and private working state
 
-Each listener run lasts about 5 hours 40 minutes. The workflow is triggered hourly, and a trigger that arrives during a run waits in the concurrency queue and starts when that run ends, which keeps listening close to continuous even though GitHub skips many scheduled triggers. Its working state, meaning positions between commits and every close approach the transfer detector is still weighing, is kept in GitHub's Actions cache under `.state/`, which is never committed. Positions are published to git after every run. `data/encounters.json` publishes only qualified leads; rejected approaches are counted by reason but the ships are not named, since most are ordinary vessels near ports.
+Each listener run lasts about 5 hours 40 minutes and starts the next run when it finishes, so listening is close to continuous even though GitHub skips many scheduled triggers. An hourly schedule is kept as a backup: a trigger that arrives during a run waits in the concurrency queue. Its working state, meaning positions between commits and every close approach the transfer detector is still weighing, is kept in GitHub's Actions cache under `.state/`, which is never committed. Positions are published to git after every run. `data/encounters.json` publishes only qualified leads; rejected approaches are counted by reason but the ships are not named, since most are ordinary vessels near ports.
 
 ### Candidates waiting for a specific list
 
