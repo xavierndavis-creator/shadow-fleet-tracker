@@ -205,10 +205,10 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   <h2 id="m-h">Method</h2>
   <ul class="plain">
     <li>The watchlist is transcribed from U.S. Treasury and State Department releases. Every IMO number was checked against its check digit.</li>
-    <li>A listener connects to two free AIS feeds in back-to-back runs of nearly six hours: aisstream.io (volunteer stations worldwide) and Finland's Digitraffic service (Baltic Sea and Gulf of Finland). It recognises a watchlist vessel by the IMO number in its broadcast or by radio IDs found in public records, then follows that vessel's position reports.</li>
+    <li>A listener on a small cloud server stays connected around the clock to two free AIS feeds: aisstream.io (volunteer stations worldwide) and Finland's Digitraffic service (Baltic Sea and Gulf of Finland). It recognises a watchlist vessel by the IMO number in its broadcast or by radio IDs found in public records, then follows that vessel's position reports.</li>
     <li>It also recognises any of the roughly 2,000 vessels on official sanctions lists (from the weekly OpenSanctions check) by the IMO number in their own broadcast. Those appear as small purple dots. Their radio IDs are trusted only after the ship itself has broadcast its IMO number, so a reused or stale radio ID cannot put a sanctions label on the wrong ship.</li>
     <li>Weekly, the site pulls satellite radar (Sentinel-1) detections from Global Fishing Watch for Kharg Island, Iran's main crude loading terminal, and four transfer areas off Oman, Hormuz and Malaysia, keeping only detections that matched no AIS broadcast. Radar cannot read a ship's name, so these are leads about where dark activity happens, not identifications.</li>
-    <li>GitHub's scheduler sometimes leaves gaps between runs, so the share of time actually spent listening is reported above the map. Short gaps in a track can belong to the listener, so only silences longer than 24 hours are drawn as dashed lines.</li>
+    <li>The share of time actually spent listening is reported above the map, so outages are visible. Short gaps in a track can belong to the listener, so only silences longer than 24 hours are drawn as dashed lines.</li>
     <li>Signs worth logging by hand: a deeper draught after a silent stretch (loaded), two tankers side by side at sea, a new name or flag, and a radio identity whose country prefix does not match the claimed flag.</li>
   </ul>
 </section>
@@ -218,7 +218,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   <ul class="plain" id="sources"></ul>
 </section>
 
-<footer>Built by Xavier Davis. Vessel positions from aisstream.io; Source: Fintraffic / <a href="https://www.digitraffic.fi/">digitraffic.fi</a>, license <a href="https://creativecommons.org/licenses/by/4.0/">CC 4.0 BY</a> (positions filtered and merged with other feeds). Dark-ship radar detections from <a href="https://globalfishingwatch.org/">Global Fishing Watch</a>, non-commercial use. Map data from OpenStreetMap contributors; basemap by OpenFreeMap and OpenMapTiles. <span id="built"></span></footer>
+<footer>Built by Xavier Davis. Spotted an error? See <a href="discovery.html#co-h">corrections</a>. Vessel positions from aisstream.io; Source: Fintraffic / <a href="https://www.digitraffic.fi/">digitraffic.fi</a>, license <a href="https://creativecommons.org/licenses/by/4.0/">CC 4.0 BY</a> (positions filtered and merged with other feeds). Dark-ship radar detections from <a href="https://globalfishingwatch.org/">Global Fishing Watch</a>, non-commercial use. Map data from OpenStreetMap contributors; basemap by OpenFreeMap and OpenMapTiles. <span id="built"></span></footer>
 </main>
 
 <script src="vendor/leaflet/leaflet.js"></script>
@@ -394,13 +394,13 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   const lastRun = runs[runs.length - 1];
   // Warn when the published positions are old, so a broken pipeline is visible to readers.
   const ageH = pos.generated ? (Date.now() - Date.parse(pos.generated)) / 36e5 : Infinity;
-  if (ageH > 24) { const w = $('stale'); w.hidden = false; w.textContent = 'Data notice: the latest ship positions were published ' + (isFinite(ageH) ? Math.round(ageH) + ' hours ago' : 'at an unknown time') + '. The listener normally publishes every six hours, so recent movements may be missing.'; }
+  if (ageH > 24) { const w = $('stale'); w.hidden = false; w.textContent = 'Data notice: the latest ship positions were published ' + (isFinite(ageH) ? Math.round(ageH) + ' hours ago' : 'at an unknown time') + '. The listener normally publishes every three hours, so recent movements may be missing.'; }
   $('map-status').textContent = !lastRun
     ? 'No listening run has finished yet. Positions appear here after the first run.'
     : tracked.length
       ? tracked.length + ' of ' + watched.length + ' watched vessels have been heard so far. Last listening run ' + stamp(lastRun.started) + ' heard ' + lastRun.vessels_heard + '.'
       : 'The listener has run ' + runs.length + (runs.length === 1 ? ' time' : ' times') + ' and has not heard a watchlist vessel yet. Last run ' + stamp(lastRun.started) + '.';
-  // Report the real share of the last 7 days spent listening, since GitHub's scheduler skips runs.
+  // Report the real share of the last 7 days spent listening, so any outage shows.
   if (lastRun) {
     const weekAgo = Date.now() - 7 * 864e5;
     const listened = runs.reduce((sum, r) => {

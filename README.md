@@ -14,13 +14,14 @@ flagged before they were sanctioned.
 | `data/sources.json` | The government documents the watchlist comes from |
 | `data/positions.json` | Positions heard so far, written by the listener |
 | `scripts/listen.py` | Listens to the aisstream.io AIS feed for watchlist vessels |
-| `.github/workflows/listen.yml` | Runs the listener in back-to-back runs of nearly six hours and publishes after each run |
+| `deploy/` | Runs the listener continuously on a free cloud machine and publishes every 3 hours (setup guide in `deploy/README.md`) |
+| `.github/workflows/listen.yml` | Manual listener runs only, as a backup |
 
 ## How the map works
 
 Ships broadcast their identity and position over AIS. The listener connects to
-[aisstream.io](https://aisstream.io), a free feed, in back-to-back runs of nearly
-six hours. It recognises a watchlist vessel by the IMO number in its broadcast,
+[aisstream.io](https://aisstream.io), a free feed, around the clock from a small
+cloud machine. It recognises a watchlist vessel by the IMO number in its broadcast,
 because the IMO number stays the same when a ship is renamed or reflagged. Once
 it learns which radio identity (MMSI) a vessel is using, it also follows that
 vessel's position reports.
@@ -32,8 +33,8 @@ vessel's position reports.
   be dark, or may simply be out of range.
 - **Positions can be faked.** Shadow fleet vessels are known to broadcast false
   positions and false identities. A plotted point is a claim the ship made.
-- **Sampling.** GitHub's scheduler sometimes leaves gaps between runs, so short gaps in a
-  track can be the listener's, not the ship's. The homepage reports the real share of
+- **Sampling.** If the cloud listener is down, short gaps in a track can be the
+  listener's, not the ship's. The homepage reports the real share of
   the last 7 days spent listening.
 - **Allegations.** Every watchlist entry reflects a U.S. government designation,
   not an independent finding. Flags and owners are as stated on the designation
@@ -105,7 +106,7 @@ The listener marks these ships as Iran-linked, so they get their own colour on t
 
 ## Schedule and private working state
 
-Each listener run lasts about 5 hours 40 minutes and starts the next run when it finishes, so listening is close to continuous even though GitHub skips many scheduled triggers. An hourly schedule is kept as a backup: a trigger that arrives during a run waits in the concurrency queue. Its working state, meaning positions between commits and every close approach the transfer detector is still weighing, is kept in GitHub's Actions cache under `.state/`, which is never committed. Positions are published to git after every run. `data/encounters.json` publishes only qualified leads; rejected approaches are counted by reason but the ships are not named, since most are ordinary vessels near ports.
+The listener runs continuously on a free Google Cloud e2-micro machine (see `deploy/README.md`) and publishes positions every 3 hours. GitHub Actions runs only the weekly checks, the daily health check and the site build. Its working state, meaning positions between commits and every close approach the transfer detector is still weighing, is kept in GitHub's Actions cache under `.state/`, which is never committed. Positions are published to git after every run. `data/encounters.json` publishes only qualified leads; rejected approaches are counted by reason but the ships are not named, since most are ordinary vessels near ports.
 
 ### Candidates waiting for a specific list
 

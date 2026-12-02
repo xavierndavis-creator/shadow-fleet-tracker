@@ -1,0 +1,18 @@
+[Unit]
+Description=Shadow Fleet Tracker AIS listener
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=listener
+WorkingDirectory=/home/listener/shadow-fleet-tracker
+EnvironmentFile=/etc/shadow-fleet/listener.env
+ExecStart=/home/listener/shadow-fleet-tracker/deploy/listen-loop.sh
+Restart=always
+RestartSec=30
+# Keep the small machine responsive if anything misbehaves.
+MemoryMax=700M
+Nice=5
+
+[Install]
+WantedBy=multi-user.target
