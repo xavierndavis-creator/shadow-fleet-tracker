@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # to start the next run when this one ends
 
 concurrency:
   group: listen
@@ -25,6 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
+      - name: Note the start time
+        run: echo "JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -62,3 +65,14 @@ jobs:
             sleep $((attempt * 20))
           done
           exit 1
+      - name: Start the next run
+        # GitHub's scheduler skips many triggers, so each run starts the next one.
+        # Only after a run of at least three hours, so a short test run or a run
+        # that fails early cannot start a loop.
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          elapsed=$(( $(date +%s) - JOB_STARTED ))
+          if [ "$elapsed" -lt 10800 ]; then echo "short run ($elapsed s): not chaining"; exit 0; fi
+          gh workflow run listen.yml --ref "${GITHUB_REF_NAME}"
