@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs the listener continuously on the cloud machine and publishes what it hears.
-# Each pass listens for LISTEN_SECONDS (default 3 hours), then commits the
+# Each pass listens for LISTEN_SECONDS (default 1 hour), then commits the
 # positions and pushes them to GitHub, which rebuilds the site. The working state
 # in .state/ stays on this machine's disk between passes.
 set -u
@@ -9,7 +9,7 @@ set -u
 # changed file mid-run.
 {
 cd "$(dirname "$0")/.."
-export LISTEN_SECONDS="${LISTEN_SECONDS:-10800}"
+export LISTEN_SECONDS="${LISTEN_SECONDS:-3600}"
 FILES="data/positions.json data/encounters.json"
 
 # Commit and push this machine's positions. If GitHub has a conflicting copy (for

@@ -55,7 +55,7 @@ The first run prints a deploy key (a line starting `ssh-ed25519`). Then:
 - Restart after changing the key: `sudo systemctl restart shadow-fleet-listener`
 - Stop: `sudo systemctl stop shadow-fleet-listener`
 
-The listener publishes positions every 3 hours (`LISTEN_SECONDS` in the env file).
+The listener publishes positions every hour (`LISTEN_SECONDS` in the env file).
 It pulls code changes from GitHub before each pass, so updates to the repository
 reach it automatically. If it stops publishing, the daily health check on GitHub
 opens an issue within a day.

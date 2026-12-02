@@ -18,7 +18,17 @@ if [ "$(id -u)" -ne 0 ]; then echo "Run with sudo."; exit 1; fi
 
 echo "== Packages"
 apt-get update -qq
-apt-get install -y -qq git python3-venv python3-pip ca-certificates >/dev/null </dev/null
+apt-get install -y -qq git python3-venv python3-pip ca-certificates unattended-upgrades >/dev/null </dev/null
+# Install security updates automatically, rebooting at 04:30 UTC when one needs it
+# (the listener restarts by itself after a reboot).
+cat > /etc/apt/apt.conf.d/20auto-upgrades <<'CONF'
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+CONF
+cat > /etc/apt/apt.conf.d/52shadow-fleet-reboot <<'CONF'
+Unattended-Upgrade::Automatic-Reboot "true";
+Unattended-Upgrade::Automatic-Reboot-Time "04:30";
+CONF
 
 # 1 GB of swap so a 1 GB machine never runs out of memory.
 if ! swapon --show | grep -q /swapfile; then
@@ -40,8 +50,10 @@ sudo -u listener bash -c '
 
 mkdir -p /etc/shadow-fleet
 if [ ! -f "$ENV_FILE" ]; then
-  printf 'AISSTREAM_API_KEY=\nLISTEN_SECONDS=10800\nFEED_FINLAND=1\nFEED_NORWAY=0\n' > "$ENV_FILE"
+  printf 'AISSTREAM_API_KEY=\nLISTEN_SECONDS=3600\nFEED_FINLAND=1\nFEED_NORWAY=0\n' > "$ENV_FILE"
 fi
+# Publish hourly, so a crash or restart loses at most an hour of unpublished positions.
+sed -i 's/^LISTEN_SECONDS=10800$/LISTEN_SECONDS=3600/' "$ENV_FILE"
 chmod 600 "$ENV_FILE"
 
 # GitHub's test login always exits non-zero, so check its message instead of its status.
@@ -78,9 +90,10 @@ chmod +x "$APP/deploy/listen-loop.sh"
 echo "== Service"
 cp "$APP/deploy/shadow-fleet-listener.service" /etc/systemd/system/
 systemctl daemon-reload
-systemctl enable --now shadow-fleet-listener
+systemctl enable shadow-fleet-listener
+systemctl restart shadow-fleet-listener
 sleep 5
 systemctl --no-pager --lines=5 status shadow-fleet-listener </dev/null || true
 echo
-echo "Done. The listener runs continuously and publishes every 3 hours."
+echo "Done. The listener runs continuously and publishes every hour."
 echo "Logs: sudo journalctl -u shadow-fleet-listener -f"

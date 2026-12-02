@@ -394,7 +394,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   const lastRun = runs[runs.length - 1];
   // Warn when the published positions are old, so a broken pipeline is visible to readers.
   const ageH = pos.generated ? (Date.now() - Date.parse(pos.generated)) / 36e5 : Infinity;
-  if (ageH > 24) { const w = $('stale'); w.hidden = false; w.textContent = 'Data notice: the latest ship positions were published ' + (isFinite(ageH) ? Math.round(ageH) + ' hours ago' : 'at an unknown time') + '. The listener normally publishes every three hours, so recent movements may be missing.'; }
+  if (ageH > 24) { const w = $('stale'); w.hidden = false; w.textContent = 'Data notice: the latest ship positions were published ' + (isFinite(ageH) ? Math.round(ageH) + ' hours ago' : 'at an unknown time') + '. The listener normally publishes every hour, so recent movements may be missing.'; }
   $('map-status').textContent = !lastRun
     ? 'No listening run has finished yet. Positions appear here after the first run.'
     : tracked.length

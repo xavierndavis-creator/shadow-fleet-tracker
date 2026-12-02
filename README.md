@@ -14,7 +14,7 @@ flagged before they were sanctioned.
 | `data/sources.json` | The government documents the watchlist comes from |
 | `data/positions.json` | Positions heard so far, written by the listener |
 | `scripts/listen.py` | Listens to the aisstream.io AIS feed for watchlist vessels |
-| `deploy/` | Runs the listener continuously on a free cloud machine and publishes every 3 hours (setup guide in `deploy/README.md`) |
+| `deploy/` | Runs the listener continuously on a free cloud machine and publishes every hour (setup guide in `deploy/README.md`) |
 | `.github/workflows/listen.yml` | Manual listener runs only, as a backup |
 
 ## How the map works
@@ -106,7 +106,7 @@ The listener marks these ships as Iran-linked, so they get their own colour on t
 
 ## Schedule and private working state
 
-The listener runs continuously on a free Google Cloud e2-micro machine (see `deploy/README.md`) and publishes positions every 3 hours. GitHub Actions runs only the weekly checks, the daily health check and the site build. Its working state, meaning positions between commits and every close approach the transfer detector is still weighing, is kept in GitHub's Actions cache under `.state/`, which is never committed. Positions are published to git after every run. `data/encounters.json` publishes only qualified leads; rejected approaches are counted by reason but the ships are not named, since most are ordinary vessels near ports.
+The listener runs continuously on a free Google Cloud e2-micro machine (see `deploy/README.md`) and publishes positions every hour. GitHub Actions runs only the weekly checks, the daily health check and the site build. Its working state, meaning positions between commits and every close approach the transfer detector is still weighing, is kept in GitHub's Actions cache under `.state/`, which is never committed. Positions are published to git after every run. `data/encounters.json` publishes only qualified leads; rejected approaches are counted by reason but the ships are not named, since most are ordinary vessels near ports.
 
 ### Candidates waiting for a specific list
 
