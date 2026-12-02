@@ -27,6 +27,9 @@ HISTORY = DATA / "candidate_history.json"
 MANUAL = DATA / "candidates.csv"
 VESSELS = DATA / "vessels.json"
 SANCTIONED_OUT = DATA / "sanctioned_vessels.json"
+BASELINE = DATA / "allied_baseline.json"
+US_LISTS = {"us_ofac_sdn", "us_ofac_cons"}
+NOT_ALLIED = US_LISTS | {"un_sc_sanctions"}
 
 INDEX_URL = "https://data.opensanctions.org/datasets/latest/maritime/index.json"
 CSV_URL = "https://data.opensanctions.org/datasets/latest/maritime/maritime.csv"
@@ -202,7 +205,33 @@ def update_history(history, pool, by_imo, run_date, kind):
     return history
 
 
-def build(text, version, run_date, cfg=None, vessels=None, manual=None, history=None):
+def update_baseline(baseline, by_imo, run_date, cfg):
+    """Baseline for the hit rate: vessels listed by U.S. allies but not by the U.S.,
+    and the first weekly check that finds the U.S. has added them. A flagged ship that
+    allies already list is only a meaningful call if it is designated sooner or more
+    often than this group as a whole."""
+    allied = set(cfg["official_sanctions_datasets"]) - NOT_ALLIED
+    baseline.setdefault("started", run_date)
+    ships = baseline.setdefault("vessels", {})
+    for imo, m in by_imo.items():
+        ds = set(m["sanctioned_by"])
+        if ds & allied and not ds & US_LISTS and imo not in ships:
+            ships[imo] = {"first_seen": run_date, "us_listed": None}
+    for imo, b in ships.items():
+        m = by_imo.get(imo)
+        if not b["us_listed"] and m and set(m["sanctioned_by"]) & US_LISTS:
+            b["us_listed"] = run_date
+            b["days"] = (dt.date.fromisoformat(run_date) - dt.date.fromisoformat(b["first_seen"])).days
+    added = [b for b in ships.values() if b["us_listed"]]
+    days = sorted(b["days"] for b in added)
+    weeks = max(1, (dt.date.fromisoformat(run_date) - dt.date.fromisoformat(baseline["started"])).days // 7)
+    return {"started": baseline["started"], "weeks": weeks, "tracked": len(ships),
+            "us_added": len(added), "still_allied_only": len(ships) - len(added),
+            "share_added": round(len(added) / len(ships), 4) if ships else None,
+            "median_days": days[len(days) // 2] if days else None}
+
+
+def build(text, version, run_date, cfg=None, vessels=None, manual=None, history=None, baseline=None):
     cfg = {**DEFAULT_CONFIG, **(cfg or {})}
     by_imo = classify(parse_maritime(text), cfg)
     vessels = vessels or []
@@ -240,6 +269,7 @@ def build(text, version, run_date, cfg=None, vessels=None, manual=None, history=
                             "watchlists": m["watchlists"] if m else [],
                             "opensanctions_url": m["url"] if m else ""})
 
+    baseline_summary = update_baseline(baseline if baseline is not None else {}, by_imo, run_date, cfg)
     hits = sorted(({"imo": k, **h} for k, h in history.items() if h.get("sanctioned_seen")),
                   key=lambda h: h["sanctioned_seen"], reverse=True)
     out = {
@@ -255,6 +285,7 @@ def build(text, version, run_date, cfg=None, vessels=None, manual=None, history=
                                 for m in pipeline],
         "watchlist_check": watch_check,
         "scoreboard": hits,
+        "baseline": baseline_summary,
         "diagnostics": {"risk_values": risk_counts,
                         "top_datasets": dict(sorted(ds_counts.items(), key=lambda kv: -kv[1])[:40])},
     }
@@ -269,13 +300,16 @@ def main():
     run_date = today().isoformat()
     text, version = download_maritime()
     cfg = load_json(CONFIG, {})
-    out, history = build(text, version, run_date, cfg, load_json(VESSELS, []), read_manual(), load_json(HISTORY, {}))
+    baseline = load_json(BASELINE, {})
+    out, history = build(text, version, run_date, cfg, load_json(VESSELS, []), read_manual(), load_json(HISTORY, {}), baseline)
+    BASELINE.write_text(json.dumps(baseline, ensure_ascii=False) + "\n")
     SANCTIONED_OUT.write_text(json.dumps(out.pop("_sanctioned"), ensure_ascii=False) + "\n")
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     HISTORY.write_text(json.dumps(history, indent=1, ensure_ascii=False) + "\n")
     c = out["counts"]
     print(f"{c['vessels_in_file']} vessels in file, {c['formally_sanctioned']} formally sanctioned, "
           f"{c['pipeline_candidates']} pipeline candidates, {c['manual_candidates']} manual, {c['hits']} hits")
+    print("allied-only baseline:", json.dumps(out["baseline"]))
     print("risk values:", json.dumps(out["diagnostics"]["risk_values"]))
     for w in out["watchlist_check"]:
         if not w["sanctioned_now"]:

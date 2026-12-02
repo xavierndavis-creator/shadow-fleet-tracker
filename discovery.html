@@ -103,6 +103,18 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
   <div class="card"><div class="num" id="n-lead"></div><div class="lab">Median lead time on hits</div></div>
 </section>
 
+<section aria-labelledby="rule-h">
+  <h2 id="rule-h">How a flag is made</h2>
+  <p class="muted">These are the tests every hand flag must pass. They were written down on 2 December 2026; the flags made before then applied the same tests by hand, and every flag from now on is held to this text, so a later designation can be judged against a rule fixed in advance.</p>
+  <ul class="plain">
+    <li><b>A ship is flagged</b> when ship registry records tie it to a tanker the U.S. Treasury has designated, through the same ISM manager, ship manager or registered owner, and it is not itself on the U.S. list.</li>
+    <li><b>Score high</b> when there are two or more ties (for example the same manager chain and an owner that moved in step with a designated ship); <b>score medium</b> when there is one tie, such as a shared ISM manager.</li>
+    <li><b>A company is flagged</b> when it is the registered owner, ship manager or ISM manager of at least one U.S.-designated tanker, took the ship on at or after the time of designation, and is not itself on the U.S. list.</li>
+    <li><b>Not enough on its own:</b> a ship's age, its flag, a name change or a missing insurer. These can raise a score but never create a flag.</li>
+    <li><b>Never flagged:</b> individual people.</li>
+  </ul>
+</section>
+
 <section aria-labelledby="mc-h">
   <h2 id="mc-h">My flagged candidates</h2>
   <p class="muted">Vessels I flagged by hand after linking them to a sanctioned ship through a shared manager, owner, address or insurer. Each flag is dated when it is committed, and GitHub's run logs record when the weekly check saw it unsanctioned.</p>
@@ -141,6 +153,7 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
     <tbody id="hits"></tbody>
   </table></div>
   <p class="muted" id="hits-empty"></p>
+  <p class="muted" id="baseline"></p>
 </section>
 
 <section aria-labelledby="pc-h">
@@ -165,7 +178,8 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
   <ul class="plain">
     <li>Every Monday a GitHub workflow downloads the OpenSanctions maritime export and sorts each vessel by IMO number into formally sanctioned, on a watchlist only, or neither.</li>
     <li>Possible transfers come from the listener, which keeps the latest broadcast position of every ship in coverage and records each time a listed ship and another ship report positions within 400 metres of each other less than 10 minutes apart. Port locations are from Natural Earth (public domain).</li>
-    <li>Hand-flagged candidates come from ownership research: a vessel that shares an ISM manager, commercial manager, registered owner or registered address with a sanctioned vessel, scored on further risk indicators such as frequent renaming, recent flag changes to high-risk registries, age and missing International Group insurance.</li>
+    <li>Hand-flagged candidates come from ownership research, under the tests set out in "How a flag is made" above.</li>
+    <li>A baseline is kept alongside them: every ship on an EU, UK or other allied sanctions list that the U.S. has not listed, and the week the U.S. adds it. Many U.S. designations follow allied listings, so a hand flag on an allied-listed ship counts as a good call only if it beats that baseline.</li>
     <li>When a candidate later appears on an official sanctions list, it is recorded as a hit with its lead time. Misses (vessels sanctioned that I never flagged) are part of the record too.</li>
     <li>Lead time is measured to the first weekly check that saw the designation, so it can overstate the true lead by up to a week.</li>
   </ul>
@@ -215,6 +229,11 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
   $('take').textContent = 'As of ' + day(d.generated) + ', ' + (c.pipeline_candidates || 0) + ' vessels sit on shadow fleet watchlists without being formally sanctioned, out of ' +
     (c.vessels_in_file || 0) + ' vessels in the sanctions data. ' + (c.hits ? c.hits + ' earlier candidates have since been sanctioned.' : 'No candidate has been sanctioned since tracking began.');
   $('built').textContent = 'Last checked ' + day(d.generated) + '.';
+  const b = d.baseline;
+  $('baseline').textContent = !b ? 'The baseline of allied-listed ships starts with the next weekly check.'
+    : 'Baseline: since ' + day(b.started) + ', ' + b.tracked + ' ships have been on an allied sanctions list but not the U.S. list. The U.S. has since added ' + b.us_added +
+      (b.us_added ? ' of them (' + Math.round(100 * b.share_added) + '%), a median of ' + b.median_days + ' days after they were first seen.' : ' of them.') +
+      ' A hand flag on an allied-listed ship is a good call only if it is designated sooner or more often than this.';
 
   try {
     const r = await fetch('data/company_leads.json?v=' + Date.now());
