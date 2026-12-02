@@ -7,6 +7,8 @@
 #            repository and starts the listener as a service that restarts on reboot.
 #   curl -fsSL https://raw.githubusercontent.com/xavierndavis-creator/shadow-fleet-tracker/main/deploy/setup.sh | sudo bash
 set -euo pipefail
+# Say where and why the script stopped, instead of exiting silently.
+trap 'rc=$?; echo "setup stopped at line $LINENO (exit $rc): $BASH_COMMAND" >&2' ERR
 REPO_SSH="git@github.com:xavierndavis-creator/shadow-fleet-tracker.git"
 HOME_DIR=/home/listener
 APP="$HOME_DIR/shadow-fleet-tracker"
