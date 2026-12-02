@@ -109,7 +109,7 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
   <ul class="plain">
     <li><b>A ship is flagged</b> when ship registry records tie it to a tanker the U.S. Treasury has designated, through the same ISM manager, ship manager or registered owner, and it is not itself on the U.S. list.</li>
     <li><b>Score high</b> when there are two or more ties (for example the same manager chain and an owner that moved in step with a designated ship); <b>score medium</b> when there is one tie, such as a shared ISM manager.</li>
-    <li><b>A company is flagged</b> when it is the registered owner, ship manager or ISM manager of at least one U.S.-designated tanker, took the ship on at or after the time of designation, and is not itself on the U.S. list.</li>
+    <li><b>A company is flagged</b> when it is, or recently was, the registered owner, ship manager or ISM manager of a U.S.-designated tanker or of a ship flagged under the test above, and it is not itself on the U.S. list.</li>
     <li><b>Not enough on its own:</b> a ship's age, its flag, a name change or a missing insurer. These can raise a score but never create a flag.</li>
     <li><b>Never flagged:</b> individual people.</li>
   </ul>
@@ -117,7 +117,7 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
 
 <section aria-labelledby="mc-h">
   <h2 id="mc-h">My flagged candidates</h2>
-  <p class="muted">Vessels I flagged by hand after linking them to a sanctioned ship through a shared manager, owner, address or insurer. Each flag is dated when it is committed, and GitHub's run logs record when the weekly check saw it unsanctioned.</p>
+  <p class="muted">Vessels I flagged by hand under the tests above, after linking them to a U.S.-designated ship through a shared manager or owner. Each flag is dated when it is committed, and GitHub's run logs record when the weekly check saw it unsanctioned.</p>
   <div class="scroll"><table>
     <thead><tr><th>Vessel</th><th>IMO</th><th>Linked to</th><th>Link</th><th>Evidence</th><th>Score</th><th>Flagged</th><th>Status now</th></tr></thead>
     <tbody id="manual"></tbody>
