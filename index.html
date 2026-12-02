@@ -566,7 +566,13 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   const get = async (p) => { const r = await fetch(p + '?v=' + Date.now()); if (!r.ok) throw new Error(p); return r.json(); };
   const day = (s) => s ? new Date(s + (s.length === 10 ? 'T00:00:00Z' : '')).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}) : '';
   let leads = [], ships = [], base = null;
-  try { leads = (await get('data/company_leads.json')).leads || []; } catch (e) { /* not run yet */ }
+  let already = [];
+  try {
+    const all = (await get('data/company_leads.json')).leads || [];
+    // A company already on the list when flagged is not a prediction, so it is not counted.
+    already = all.filter((l) => l.listed_when_flagged);
+    leads = all.filter((l) => !l.listed_when_flagged);
+  } catch (e) { /* not run yet */ }
   try { const d = await get('data/discovery.json'); ships = d.manual_candidates || []; base = d.baseline || null; } catch (e) { /* not run yet */ }
   const coHits = leads.filter((l) => l.listed_seen && !l.listed_when_flagged).length;
   const shipHits = ships.filter((s) => s.sanctioned_now).length;
@@ -581,6 +587,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   if (!leads.length && !ships.length) { $('fb-take').textContent = 'No flags have been published yet.'; return; }
   $('fb-take').textContent = 'This project has named ' + leads.length + ' companies and ' + ships.length + ' ships as likely U.S. sanctions targets. ' +
     (hits ? 'The U.S. Treasury has designated ' + hits + ' of them so far.' : 'None has been designated by the U.S. so far.') +
+    (already.length ? ' ' + (already.length === 1 ? 'One more company, ' + already[0].company + ', turned out to be on the list already when it was flagged, so it is not counted.' : already.length + ' more companies turned out to be on the list already when flagged, so they are not counted.') : '') +
     (base && base.tracked ? (base.us_added
       ? ' For comparison, the U.S. has added ' + base.us_added + ' of the ' + base.tracked + ' ships that were on allied sanctions lists alone when tracking began on ' + day(base.started) + '.'
       : ' The baseline began on ' + day(base.started) + ' with ' + base.tracked + ' ships on allied sanctions lists but not the U.S. list; how many the U.S. adds will show here as it happens.') : '');
