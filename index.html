@@ -111,7 +111,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   <div class="card"><div class="num" id="g-listed">&ndash;</div><div class="lab">Vessels on official sanctions lists</div></div>
   <div class="card"><div class="num" id="g-heard">&ndash;</div><div class="lab">Of those, heard on AIS in the last 30 days</div></div>
   <div class="card"><div class="num" id="g-cand">&ndash;</div><div class="lab"><a href="discovery.html">Not yet sanctioned, flagged as candidates</a></div></div>
-  <div class="card"><div class="num" id="g-enc">&ndash;</div><div class="lab">Possible ship-to-ship transfers awaiting review</div></div>
+  <div class="card"><div class="num" id="g-enc">&ndash;</div><div class="lab" id="g-enc-lab"><a href="discovery.html#en-h">Possible ship-to-ship transfers awaiting review</a></div></div>
 </section>
 
 <section aria-labelledby="ir-h">
@@ -320,6 +320,8 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   try {
     const encs = await get('data/encounters.json');
     $('g-enc').textContent = (encs.encounters || []).filter((x) => x.qualified).length;
+    const ruled = (encs.not_published || {}).approaches || 0;
+    if (ruled) $('g-enc-lab').firstChild.textContent = 'Possible transfers awaiting review; ' + ruled + ' close approaches ruled out';
   } catch (e) { $('g-enc').textContent = '0'; }
 
   // Charts
