@@ -141,7 +141,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
     <span>Dashed line: more than 24 hours of silence between two points</span>
     <span><i class="dot" style="background:transparent;border:2px solid var(--bad)"></i>Possible ship-to-ship transfer (unreviewed)</span>
     <label style="cursor:pointer"><input type="checkbox" id="show-others" checked> Show all sanctioned vessels</label>
-    <span><i class="dot" style="background:var(--radar);border-radius:2px;width:8px;height:8px"></i>Radar-detected ship with no AIS broadcast (Global Fishing Watch, about 5 days behind)</span>
+    <span><i class="dot" style="background:var(--radar);border-radius:2px;width:8px;height:8px"></i>Radar detection with no AIS broadcast, fishing boats filtered out where possible (Global Fishing Watch, about 5 days behind)</span>
     <label style="cursor:pointer"><input type="checkbox" id="show-enc" checked> Show possible transfers</label>
     <label style="cursor:pointer"><input type="checkbox" id="show-dark"> Show dark-ship radar detections</label>
   </div>
@@ -513,7 +513,10 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
     for (const z of Object.values(dk.zones || {})) {
       const [w, s0, e0, n] = z.bbox;
       L.rectangle([[s0, w], [n, e0]], {color: css('--radar'), weight: 1, dashArray: '4 4', fill: false})
-        .bindPopup(z.name + ': ' + z.detections + ' unmatched radar detections, ' + dk.window.start + ' to ' + dk.window.end).addTo(darkLayer);
+        .bindPopup(z.name + ': ' + (dk.non_fishing_only
+          ? z.detections + ' radar detections of likely non-fishing vessels with no AIS match (' + z.all_unmatched + ' unmatched in all, most of them small fishing boats)'
+          : z.detections + ' radar detections with no AIS match, including small boats that never carry AIS') +
+          ', ' + dk.window.start + ' to ' + dk.window.end + '. Busy waters always show some; what matters is change over time and clusters away from normal traffic.').addTo(darkLayer);
       for (const c of z.spots || []) {
         L.circleMarker([c.lat, c.lon], {radius: 2 + Math.min(6, Math.sqrt(c.detections)), color: css('--radar'), weight: 0, fillOpacity: 0.6})
           .bindPopup('Radar detections with no AIS match: ' + c.detections + ' on ' + c.days + ' day' + (c.days > 1 ? 's' : '') +

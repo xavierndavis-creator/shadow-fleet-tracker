@@ -26,6 +26,16 @@ API = "https://gateway.api.globalfishingwatch.org/v3/4wings/report"
 DATASET = "public-global-sar-presence:latest"
 LOOKBACK_DAYS = 35
 LAG_DAYS = 5
+BASE_FILTER = "matched='false'"
+# Global Fishing Watch has no length filter for radar detections, but its classifier
+# marks detections as likely non-fishing. Small fishing boats rarely carry AIS and
+# crowd busy waters, so the map shows only likely non-fishing detections when the
+# filter works. Spellings are tried in order, because the API documents the
+# thresholds but not the exact filter syntax.
+NON_FISHING_FILTERS = [
+    "matched='false' AND neural_vessel_type='Likely non-fishing'",
+    "matched='false' AND neural_vessel_type <= 0.1",
+]
 
 # Iran's main loading terminal plus ship-to-ship transfer areas named in public
 # reporting on Iran's oil trade.
@@ -45,10 +55,10 @@ def polygon(b):
     return {"type": "Polygon", "coordinates": [[[w, s], [e, s], [e, n], [w, n], [w, s]]]}
 
 
-def query(token, bbox, start, end):
+def query(token, bbox, start, end, flt=BASE_FILTER):
     params = {
         "spatial-resolution": "HIGH", "temporal-resolution": "DAILY", "format": "JSON",
-        "datasets[0]": DATASET, "filters[0]": "matched='false'",
+        "datasets[0]": DATASET, "filters[0]": flt,
         "date-range": f"{start},{end}",
     }
     url = API + "?" + urllib.parse.urlencode(params)
@@ -106,11 +116,29 @@ def main():
     end = today - dt.timedelta(days=LAG_DAYS)
     start = end - dt.timedelta(days=LOOKBACK_DAYS)
     zones, failed = {}, 0
+    nf = None  # the non-fishing filter spelling that works, once found
+    tried = False
     for zid, z in ZONES.items():
         try:
             rows = cells(query(token, z["bbox"], start.isoformat(), end.isoformat()))
-            zones[zid] = {**z, **summarise(rows), "spots": spots(rows)}
-            print(f"{zid}: {zones[zid]['detections']} unmatched detections")
+            total = summarise(rows)["detections"]
+            shown = rows
+            if nf is None and not tried and total:
+                tried = True
+                for flt in NON_FISHING_FILTERS:
+                    try:
+                        sub = cells(query(token, z["bbox"], start.isoformat(), end.isoformat(), flt))
+                    except Exception as e:
+                        print(f"filter not accepted ({getattr(e, 'code', type(e).__name__)}): {flt}", file=sys.stderr)
+                        continue
+                    # A filter that silently drops every detection is a misspelling, not a result.
+                    if summarise(sub)["detections"]:
+                        nf, shown = flt, sub
+                        break
+            elif nf:
+                shown = cells(query(token, z["bbox"], start.isoformat(), end.isoformat(), nf))
+            zones[zid] = {**z, **summarise(shown), "all_unmatched": total, "spots": spots(shown)}
+            print(f"{zid}: {total} unmatched detections, {zones[zid]['detections']} shown")
         except Exception as e:
             failed += 1
             msg = str(getattr(e, "code", "")) or type(e).__name__
@@ -127,6 +155,8 @@ def main():
         "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "window": {"start": start.isoformat(), "end": end.isoformat()},
         "source": "Global Fishing Watch, public-global-sar-presence (non-commercial use)",
+        "filter": nf or BASE_FILTER,
+        "non_fishing_only": bool(nf),
         "note": ("Each detection is a vessel seen by satellite radar that did not match any AIS "
                  "broadcast. It is a lead, not an identification: radar cannot read a ship's name."),
         "zones": zones}, indent=1) + "\n")
