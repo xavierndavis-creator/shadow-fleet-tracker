@@ -47,6 +47,9 @@ ZONES = {
     "eastern-johor": {"name": "Off eastern Johor, Malaysia", "bbox": [103.8, 1.0, 105.6, 2.6]},
     "south-china-sea-east-malaysia": {"name": "South China Sea, off Tanjung Pelepas to Pulau Tioman",
                                       "bbox": [103.9, 2.2, 105.0, 3.2]},
+    # Control: busy, well covered by AIS receivers, little reported sanctions activity.
+    # The share of detections with no AIS match here is the yardstick for the other areas.
+    "control-rotterdam": {"name": "Control area: Rotterdam approaches", "bbox": [3.3, 51.8, 4.1, 52.2], "control": True},
 }
 
 
@@ -58,7 +61,7 @@ def polygon(b):
 def query(token, bbox, start, end, flt=BASE_FILTER):
     params = {
         "spatial-resolution": "HIGH", "temporal-resolution": "DAILY", "format": "JSON",
-        "datasets[0]": DATASET, "filters[0]": flt,
+        "datasets[0]": DATASET, **({"filters[0]": flt} if flt else {}),
         "date-range": f"{start},{end}",
     }
     url = API + "?" + urllib.parse.urlencode(params)
@@ -137,8 +140,14 @@ def main():
                         break
             elif nf:
                 shown = cells(query(token, z["bbox"], start.isoformat(), end.isoformat(), nf))
-            zones[zid] = {**z, **summarise(shown), "all_unmatched": total, "spots": spots(shown)}
-            print(f"{zid}: {total} unmatched detections, {zones[zid]['detections']} shown")
+            try:
+                everything = summarise(cells(query(token, z["bbox"], start.isoformat(), end.isoformat(), None)))["detections"]
+            except Exception:
+                everything = None
+            share = round(total / everything, 3) if everything else None
+            zones[zid] = {**z, **summarise(shown), "all_unmatched": total, "all_detections": everything,
+                          "unmatched_share": share, "spots": spots(shown)}
+            print(f"{zid}: {everything} detections, {total} unmatched ({share}), {zones[zid]['detections']} shown")
         except Exception as e:
             failed += 1
             msg = str(getattr(e, "code", "")) or type(e).__name__

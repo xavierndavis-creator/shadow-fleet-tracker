@@ -110,7 +110,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
 <section class="tiles" aria-label="Global figures">
   <div class="card"><div class="num" id="g-listed">&ndash;</div><div class="lab">Vessels on official sanctions lists</div></div>
   <div class="card"><div class="num" id="g-heard">&ndash;</div><div class="lab">Of those, heard on AIS in the last 30 days</div></div>
-  <div class="card"><div class="num" id="g-cand">&ndash;</div><div class="lab"><a href="discovery.html">Not yet sanctioned, flagged as candidates</a></div></div>
+  <div class="card"><div class="num" id="g-cand">&ndash;</div><div class="lab"><a href="discovery.html">On other analysts' shadow fleet watchlists, not formally sanctioned</a></div></div>
   <div class="card"><div class="num" id="g-enc">&ndash;</div><div class="lab" id="g-enc-lab"><a href="discovery.html#en-h">Possible ship-to-ship transfers awaiting review</a></div></div>
 </section>
 
@@ -273,7 +273,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
     const disc = await get('data/discovery.json');
     const c = disc.counts || {};
     $('g-listed').textContent = (c.formally_sanctioned || 0).toLocaleString('en-US');
-    $('g-cand').textContent = (c.pipeline_candidates || 0) + (c.manual_candidates || 0);
+    $('g-cand').textContent = c.pipeline_candidates || 0;   // this project's own flags are counted above
     const cut = Date.now() - 30 * 864e5;
     $('g-heard').textContent = Object.values(heard).filter((r) => r.last_heard && new Date(r.last_heard).getTime() >= cut).length;
     const NAMES = {us_ofac_sdn: 'U.S.', eu_sanctions_map: 'EU', eu_fsf: 'EU', gb_fcdo_sanctions: 'UK', gb_hmt_sanctions: 'UK',
@@ -488,7 +488,16 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   }
   otherLayer.addTo(map);
   $('show-others').addEventListener('change', (e) => { if (e.target.checked) otherLayer.addTo(map); else map.removeLayer(otherLayer); });
-  if (others.length) $('map-status').textContent += ' ' + others.length + ' other sanctioned vessels have also been heard in the last 30 days.';
+  if (others.length) {
+    // Say where they were heard: the free feeds cover European waters far better than the Gulf.
+    const region = ({lat, lon}) => lat > 50 && lon > -15 && lon < 45 ? 'eu' : lat > 30 && lat <= 50 && lon > -10 && lon < 45 ? 'med'
+      : lat > 22 && lat < 31 && lon > 47 && lon < 60 ? 'gulf' : 'other';
+    const n = {eu: 0, med: 0, gulf: 0, other: 0};
+    for (const [, r] of others) n[region(r.track[r.track.length - 1])]++;
+    $('map-status').textContent += ' ' + others.length + ' other sanctioned vessels have also been heard in the last 30 days: ' +
+      n.eu + ' in the Baltic and northern Europe, ' + n.med + ' in the Mediterranean and Black Sea, ' + n.gulf + ' in the Persian Gulf and ' + n.other + ' elsewhere.' +
+      (n.eu + n.med > others.length / 2 ? ' Most of what the map shows live is Russia\'s shadow fleet, because the free feeds cover European waters far better than the Gulf, where Iran\'s fleet trades.' : '');
+  }
   // Possible ship-to-ship transfers detected by the listener (unreviewed leads).
   const encLayer = L.layerGroup();
   try {
@@ -512,13 +521,19 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   const darkLayer = L.layerGroup();
   try {
     const dk = await get('data/dark_detections.json');
-    for (const z of Object.values(dk.zones || {})) {
+    const zs = Object.values(dk.zones || {});
+    const ctl = zs.find((z) => z.control && z.unmatched_share != null);
+    const pct = (x) => Math.round(100 * x) + '%';
+    for (const z of zs) {
       const [w, s0, e0, n] = z.bbox;
-      L.rectangle([[s0, w], [n, e0]], {color: css('--radar'), weight: 1, dashArray: '4 4', fill: false})
-        .bindPopup(z.name + ': ' + (dk.non_fishing_only
-          ? z.detections + ' radar detections of likely non-fishing vessels with no AIS match (' + z.all_unmatched + ' unmatched in all, most of them small fishing boats)'
-          : z.detections + ' radar detections with no AIS match, including small boats that never carry AIS') +
-          ', ' + dk.window.start + ' to ' + dk.window.end + '. Busy waters always show some; what matters is change over time and clusters away from normal traffic.').addTo(darkLayer);
+      const lines = [z.name + ', ' + dk.window.start + ' to ' + dk.window.end + '.'];
+      if (z.all_detections != null) lines.push(z.all_detections + ' radar detections in all; ' + z.all_unmatched + ' (' + pct(z.unmatched_share) + ') had no AIS match.');
+      if (dk.non_fishing_only) lines.push('Shown: ' + z.detections + ' unmatched detections classed as likely non-fishing vessels; the rest are classed as fishing or unknown.');
+      if (z.control) lines.push('This is a control area of busy, well-covered traffic. Its unmatched share is the yardstick for the other areas.');
+      else if (ctl && z.unmatched_share != null) lines.push('Control area (Rotterdam approaches): ' + pct(ctl.unmatched_share) + ' unmatched. A share well above that is what makes an area stand out.');
+      const box = el('div');
+      lines.forEach((t) => box.append(el('div', t)));
+      L.rectangle([[s0, w], [n, e0]], {color: css('--radar'), weight: 1, dashArray: z.control ? '1 5' : '4 4', fill: false}).bindPopup(box).addTo(darkLayer);
       for (const c of z.spots || []) {
         L.circleMarker([c.lat, c.lon], {radius: 2 + Math.min(6, Math.sqrt(c.detections)), color: css('--radar'), weight: 0, fillOpacity: 0.6})
           .bindPopup('Radar detections with no AIS match: ' + c.detections + ' on ' + c.days + ' day' + (c.days > 1 ? 's' : '') +
