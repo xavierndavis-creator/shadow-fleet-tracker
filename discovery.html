@@ -231,8 +231,8 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
   $('built').textContent = 'Last checked ' + day(d.generated) + '.';
   const b = d.baseline;
   $('baseline').textContent = !b ? 'The baseline of allied-listed ships starts with the next weekly check.'
-    : 'Baseline: since ' + day(b.started) + ', ' + b.tracked + ' ships have been on an allied sanctions list but not the U.S. list. The U.S. has since added ' + b.us_added +
-      (b.us_added ? ' of them (' + Math.round(100 * b.share_added) + '%), a median of ' + b.median_days + ' days after they were first seen.' : ' of them.') +
+    : 'Baseline: tracking began on ' + day(b.started) + ' with ' + b.tracked + ' ships on an allied sanctions list but not the U.S. list' +
+      (b.us_added ? '. The U.S. has since added ' + b.us_added + ' of them (' + Math.round(100 * b.share_added) + '%), a median of ' + b.median_days + ' days after they were first seen.' : ', and the U.S. has not added any of them yet.') +
       ' A hand flag on an allied-listed ship is a good call only if it is designated sooner or more often than this.';
 
   try {

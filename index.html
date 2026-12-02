@@ -549,7 +549,9 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   if (!leads.length && !ships.length) { $('fb-take').textContent = 'No flags have been published yet.'; return; }
   $('fb-take').textContent = 'This project has named ' + leads.length + ' companies and ' + ships.length + ' ships as likely U.S. sanctions targets. ' +
     (hits ? 'The U.S. Treasury has designated ' + hits + ' of them so far.' : 'None has been designated by the U.S. so far.') +
-    (base && base.tracked ? ' For comparison, ' + base.us_added + ' of the ' + base.tracked + ' ships on allied sanctions lists alone have been added by the U.S. since ' + day(base.started) + '.' : '');
+    (base && base.tracked ? (base.us_added
+      ? ' For comparison, the U.S. has added ' + base.us_added + ' of the ' + base.tracked + ' ships that were on allied sanctions lists alone when tracking began on ' + day(base.started) + '.'
+      : ' The baseline began on ' + day(base.started) + ' with ' + base.tracked + ' ships on allied sanctions lists but not the U.S. list; how many the U.S. adds will show here as it happens.') : '');
 })();
 </script>
 </body>
