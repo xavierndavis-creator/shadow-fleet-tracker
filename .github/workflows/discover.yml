@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history, for the flag record check
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -29,6 +31,10 @@ jobs:
       - name: Check flagged companies against the Treasury SDN list
         continue-on-error: true
         run: python scripts/company_leads.py
+      - name: Record every flag ever made
+        id: flags
+        continue-on-error: true
+        run: python scripts/check_flags.py
       - name: Save results
         run: |
           git config user.name "github-actions[bot]"
@@ -36,7 +42,22 @@ jobs:
           git add data/discovery.json data/candidate_history.json data/sanctioned_vessels.json data/allied_baseline.json
           if [ -f data/iran_fleet.json ]; then git add data/iran_fleet.json; fi
           if [ -f data/company_leads.json ]; then git add data/company_leads.json; fi
+          if [ -f data/flag_record.json ]; then git add data/flag_record.json; fi
           git diff --cached --quiet && echo "nothing new" && exit 0
           git commit -m "Update discovery results"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push
+      - name: Timestamp the flag files with the Internet Archive
+        continue-on-error: true
+        run: |
+          python scripts/archive_flags.py
+          git add data/flag_snapshots.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Record Internet Archive snapshots of the flag files"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
+      - name: Fail the run if a flag vanished without a withdrawal record
+        if: steps.flags.outcome == 'failure'
+        run: |
+          echo "A flag was removed without an entry in data/withdrawn_flags.csv. See the 'Record every flag ever made' step."
+          exit 1

@@ -21,3 +21,13 @@ def test_match_by_imo_and_name_and_lead_days():
     by_imo["6507523"] = {"ofac_id": "1", "name": "AKARA NAVIGATION LLC", "programs": ["IRAN-EO13902"], "url": ""}
     rows, state = cl.check(leads, by_imo, by_name, state, "2027-01-15")
     assert rows[2]["lead_days"] == 45 and not rows[2]["listed_when_flagged"]
+
+
+def test_alias_is_a_hit_and_near_spelling_is_only_possible():
+    alt = '54883,1,"a.k.a.","GALERAN SERVICE CORPORATION",-0- \n'
+    by_imo, by_name = cl.sdn_entities(SDN, alt)
+    leads = [{"company": "Galeran Service Corp", "company_imo": "", "date_flagged": "2026-11-20"},
+             {"company": "Acme Navigaton LLC", "company_imo": "", "date_flagged": "2026-11-20"}]
+    rows, _ = cl.check(leads, by_imo, by_name, {}, "2026-12-07")
+    assert rows[0]["listed_seen"] and rows[0]["match"]["name"] == "BACKSTREET PALM CORP"
+    assert not rows[1]["listed_seen"] and rows[1]["possible"]["name"] == "ACME NAVIGATION L.L.C"

@@ -154,6 +154,7 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
   </table></div>
   <p class="muted" id="hits-empty"></p>
   <p class="muted" id="baseline"></p>
+  <p class="muted" id="record"></p>
 </section>
 
 <section aria-labelledby="pc-h">
@@ -213,6 +214,7 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
     return td;
   };
   const safeUrl = (u) => (/^https:\/\//.test(u || '') ? u : null);
+  const get = async (p) => { const r = await fetch(p + '?v=' + Date.now()); if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); };
   const link = (text, href) => { const a = el('a', text); const u = safeUrl(href); if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; } return a; };
   const day = (s) => s ? new Date(s).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}) : '';
   let d;
@@ -229,6 +231,25 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
   $('take').textContent = 'As of ' + day(d.generated) + ', ' + (c.pipeline_candidates || 0) + ' vessels sit on shadow fleet watchlists without being formally sanctioned, out of ' +
     (c.vessels_in_file || 0) + ' vessels in the sanctions data. ' + (c.hits ? c.hits + ' earlier candidates have since been sanctioned.' : 'No candidate has been sanctioned since tracking began.');
   $('built').textContent = 'Last checked ' + day(d.generated) + '.';
+  // Every flag ever made, withdrawals, and independent timestamps.
+  try {
+    const rec = await get('data/flag_record.json');
+    const gone = (rec.flags || []).filter((f) => f.status === 'withdrawn');
+    let snaps = [];
+    try { snaps = ((await get('data/flag_snapshots.json')).snapshots || []).filter((x) => x.archive_url); } catch (e) { /* first archive run pending */ }
+    const p = $('record');
+    p.append(document.createTextNode('Every flag ever made is kept: ' + rec.flags.length + ' so far, ' +
+      (gone.length ? gone.length + ' withdrawn (' + gone.map((f) => f.name + ' on ' + day(f.date_withdrawn) + ': ' + f.reason).join('; ') + ').' : 'none withdrawn.') +
+      ' A weekly check fails if a flag disappears from the files without a withdrawal record. '));
+    if (snaps.length) {
+      const last = snaps[snaps.length - 1];
+      p.append(document.createTextNode('Independent timestamps: the flag files are saved to the Internet Archive each week, pinned to the exact commit; latest copy '));
+      p.append(link(day(last.date), last.archive_url));
+      p.append(document.createTextNode('.'));
+    } else {
+      p.append(document.createTextNode('Independent timestamps from the Internet Archive start with the next weekly check.'));
+    }
+  } catch (e) { /* record not built yet */ }
   const b = d.baseline;
   $('baseline').textContent = !b ? 'The baseline of allied-listed ships starts with the next weekly check.'
     : 'Baseline: tracking began on ' + day(b.started) + ' with ' + b.tracked + ' ships on an allied sanctions list but not the U.S. list' +
@@ -247,6 +268,11 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
       const pill = el('span', null, 'pill ' + (x.listed_seen && !x.listed_when_flagged ? 'hit' : 'wait'));
       if (x.match && x.match.url) pill.append(link(status, x.match.url)); else pill.textContent = status;
       st.append(pill);
+      if (x.possible) {
+        const note = el('div', 'Possible match on the list, being checked by hand: ', 'also');
+        note.append(x.possible.url ? link(x.possible.name, x.possible.url) : document.createTextNode(x.possible.name));
+        st.append(note);
+      }
       tr.append(el('td', x.company, 'nw'), el('td', x.company_imo, 'nw'), el('td', x.country), el('td', x.role), evidence(x.evidence), el('td', day(x.date_flagged), 'nw'), st);
       return tr;
     }));
