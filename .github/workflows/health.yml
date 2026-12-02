@@ -1,0 +1,39 @@
+name: Health check
+
+# Daily check that every part of the pipeline is still publishing. If anything is
+# stale, it opens (or comments on) an issue labelled "pipeline-health", which
+# emails the repository owner. A silent failure stays silent no longer.
+on:
+  schedule:
+    - cron: "41 12 * * *"   # daily, 12:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check data ages
+        id: check
+        run: |
+          set +e
+          python scripts/health.py | tee report.txt
+          echo "status=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+      - name: Open or update an issue when something is stale
+        if: steps.check.outputs.status != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create pipeline-health --color B60205 --description "Data pipeline is stale" 2>/dev/null || true
+          body="$(printf 'The daily health check found stale data:\n\n```\n%s\n```\n\nRun log: %s/%s/actions/runs/%s' "$(cat report.txt)" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")"
+          open=$(gh issue list --label pipeline-health --state open --json number -q '.[0].number')
+          if [ -n "$open" ]; then gh issue comment "$open" --body "$body"; else gh issue create --title "Pipeline health: stale data" --label pipeline-health --body "$body"; fi
+          exit 1

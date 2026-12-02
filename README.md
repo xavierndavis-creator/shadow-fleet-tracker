@@ -115,3 +115,14 @@ Each listener run lasts about 5 hours 40 minutes. The workflow is triggered hour
 
 `data/company_leads.csv` lists owners and managers flagged by hand as likely U.S. designations, with their permanent company IMO number (from Equasis) and the date flagged. `scripts/company_leads.py` runs in the weekly discovery job, downloads Treasury's SDN list and looks for each company by that number and by name. A listing after the flag date is recorded in `data/company_leads.json` with the lead time; a company already listed on the first check is marked as such and not counted.
 
+
+## Licences
+
+- **Code** (scripts, workflows, pages): MIT licence, see [LICENSE](LICENSE).
+- **Data in `data/`** keeps the licence of its source, and the MIT licence does not apply to it:
+  - Sanctions data derived from [OpenSanctions](https://www.opensanctions.org/), CC BY-NC 4.0 (non-commercial use only, with attribution).
+  - Positions from [Fintraffic / digitraffic.fi](https://www.digitraffic.fi/), CC 4.0 BY; positions from aisstream.io under its terms of service.
+  - Radar detections from [Global Fishing Watch](https://globalfishingwatch.org/), non-commercial use with attribution.
+  - U.S. Treasury SDN data is a U.S. government work in the public domain.
+  - Hand-researched flags and evidence (`candidates.csv`, `company_leads.csv`) are the author's own work, published under CC BY 4.0. Registry details in them come from public registry pages read one at a time by hand.
+- **Bundled libraries and fonts in `vendor/`**: Leaflet (BSD-2-Clause), MapLibre GL JS and maplibre-gl-leaflet (BSD-3-Clause), IBM Plex and Oswald (SIL Open Font License 1.1). Their licence files are in the same folders.

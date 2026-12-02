@@ -5,10 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shadow Fleet Tracker</title>
 <meta name="description" content="An open-source tracker of sanctioned tankers worldwide, featuring the fleet that moves Iranian oil, with a live map and a public record of vessels flagged before they were sanctioned.">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
 <style>
 :root{--bg:#0a0a0b;--panel:#111113;--panel2:#17171a;--ink:#ebe7e0;--muted:#948f88;--line:#2a2a2e;--accent:#e5261c;--accent-text:#ff5a4f;--link:#ff5145;--fresh:#ff3b30;--stale:#f2a33a;--old:#6f6f76;--bad:#ff5a4f;--other:#85858d;--iran:#ff8a1f;--radar:#36c3d6;
 --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--head:"Oswald","Arial Narrow",Impact,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -31,6 +30,7 @@ main>section>h2::before,main>section>.row>h2::before{counter-increment:sec;conte
 p{margin:0 0 8px;max-width:72ch}
 a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:#fff}
+.warn{border:1px solid var(--accent);border-left-width:4px;background:var(--panel);padding:12px 16px;font:13px/1.55 var(--mono);color:var(--ink);margin:0 0 28px}
 .take{font-size:19px;line-height:1.45;color:var(--ink)}
 .muted{color:var(--muted);font-size:14px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
@@ -83,6 +83,8 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   <h1>Shadow Fleet <span>Tracker</span></h1>
   <p class="take">An open-source record of the tankers on official sanctions lists worldwide, featuring Iran's oil fleet, and of the ships and companies this project names before the U.S. Treasury sanctions them.</p>
 </header>
+
+<p class="warn" id="stale" hidden></p>
 
 <section aria-labelledby="fb-h">
   <h2 id="fb-h">Flagged before sanctions</h2>
@@ -218,9 +220,9 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
 <footer>Built by Xavier Davis. Vessel positions from aisstream.io; Source: Fintraffic / <a href="https://www.digitraffic.fi/">digitraffic.fi</a>, license <a href="https://creativecommons.org/licenses/by/4.0/">CC 4.0 BY</a> (positions filtered and merged with other feeds). Dark-ship radar detections from <a href="https://globalfishingwatch.org/">Global Fishing Watch</a>, non-commercial use. Map data from OpenStreetMap contributors; basemap by OpenFreeMap and OpenMapTiles. <span id="built"></span></footer>
 </main>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/maplibre/maplibre-gl.js"></script>
+<script src="vendor/maplibre/leaflet-maplibre-gl.js"></script>
 <script>
 (async function () {
   const $ = (id) => document.getElementById(id);
@@ -389,6 +391,9 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   // Map
   const runs = pos.runs || [];
   const lastRun = runs[runs.length - 1];
+  // Warn when the published positions are old, so a broken pipeline is visible to readers.
+  const ageH = pos.generated ? (Date.now() - Date.parse(pos.generated)) / 36e5 : Infinity;
+  if (ageH > 24) { const w = $('stale'); w.hidden = false; w.textContent = 'Data notice: the latest ship positions were published ' + (isFinite(ageH) ? Math.round(ageH) + ' hours ago' : 'at an unknown time') + '. The listener normally publishes every six hours, so recent movements may be missing.'; }
   $('map-status').textContent = !lastRun
     ? 'No listening run has finished yet. Positions appear here after the first run.'
     : tracked.length
