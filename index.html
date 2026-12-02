@@ -178,10 +178,10 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   <h2 id="m-h">Method</h2>
   <ul class="plain">
     <li>The watchlist is transcribed from U.S. Treasury and State Department releases. Every IMO number was checked against its check digit.</li>
-    <li>A listener connects to two free AIS feeds for about 45 minutes every hour: aisstream.io (volunteer stations worldwide) and Finland's Digitraffic service (Baltic Sea and Gulf of Finland). It recognises a watchlist vessel by the IMO number in its broadcast or by radio IDs found in public records, then follows that vessel's position reports.</li>
+    <li>A listener connects to two free AIS feeds in back-to-back runs of nearly six hours: aisstream.io (volunteer stations worldwide) and Finland's Digitraffic service (Baltic Sea and Gulf of Finland). It recognises a watchlist vessel by the IMO number in its broadcast or by radio IDs found in public records, then follows that vessel's position reports.</li>
     <li>It also recognises any of the roughly 2,000 vessels on official sanctions lists (from the weekly OpenSanctions check) by the IMO number in their own broadcast. Those appear as small purple dots. Their radio IDs are trusted only after the ship itself has broadcast its IMO number, so a reused or stale radio ID cannot put a sanctions label on the wrong ship.</li>
     <li>Weekly, the site pulls satellite radar (Sentinel-1) detections from Global Fishing Watch for Kharg Island, Iran's main crude loading terminal, and four transfer areas off Oman, Hormuz and Malaysia, keeping only detections that matched no AIS broadcast. Radar cannot read a ship's name, so these are leads about where dark activity happens, not identifications.</li>
-    <li>Because the listener runs about three-quarters of the time, short gaps in a track belong to the listener. Only silences longer than 24 hours are drawn as dashed lines.</li>
+    <li>GitHub's scheduler sometimes leaves gaps between runs, so the share of time actually spent listening is reported above the map. Short gaps in a track can belong to the listener, so only silences longer than 24 hours are drawn as dashed lines.</li>
     <li>Signs worth logging by hand: a deeper draught after a silent stretch (loaded), two tankers side by side at sea, a new name or flag, and a radio identity whose country prefix does not match the claimed flag.</li>
   </ul>
 </section>
@@ -368,6 +368,15 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
     : tracked.length
       ? tracked.length + ' of ' + watched.length + ' watched vessels have been heard so far. Last listening run ' + stamp(lastRun.started) + ' heard ' + lastRun.vessels_heard + '.'
       : 'The listener has run ' + runs.length + (runs.length === 1 ? ' time' : ' times') + ' and has not heard a watchlist vessel yet. Last run ' + stamp(lastRun.started) + '.';
+  // Report the real share of the last 7 days spent listening, since GitHub's scheduler skips runs.
+  if (lastRun) {
+    const weekAgo = Date.now() - 7 * 864e5;
+    const listened = runs.reduce((sum, r) => {
+      const a = Date.parse(r.started), b = a + (r.seconds || 0) * 1000;
+      return b > weekAgo ? sum + (b - Math.max(a, weekAgo)) : sum;
+    }, 0);
+    $('map-status').textContent += ' Over the last 7 days the listener was connected ' + Math.round(100 * listened / (7 * 864e5)) + '% of the time.';
+  }
   if (!window.L) { $('map').textContent = 'The map library could not be loaded.'; return; }
   const map = L.map('map', {worldCopyJump: true, scrollWheelZoom: false, minZoom: 2}).setView([22, 62], 4);
   // Dark basemap with English labels (OpenFreeMap, no key). Falls back to the

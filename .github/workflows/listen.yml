@@ -2,12 +2,16 @@ name: Listen for watchlist vessels
 
 on:
   schedule:
-    - cron: "17 * * * *"   # every hour
+    # Each run listens for nearly six hours. GitHub skips many scheduled triggers,
+    # so the hourly trigger is only there to keep one run queued: with the
+    # concurrency group below, a trigger that arrives during a run waits and starts
+    # as soon as that run ends, which keeps the listener close to continuous.
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       seconds:
         description: "How long to listen, in seconds"
-        default: "2700"
+        default: "20400"
 
 permissions:
   contents: write
@@ -19,7 +23,7 @@ concurrency:
 jobs:
   listen:
     runs-on: ubuntu-latest
-    timeout-minutes: 58
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -38,7 +42,7 @@ jobs:
       - name: Listen to aisstream and Finland's feed
         env:
           AISSTREAM_API_KEY: ${{ secrets.AISSTREAM_API_KEY }}
-          LISTEN_SECONDS: ${{ github.event.inputs.seconds || '2700' }}
+          LISTEN_SECONDS: ${{ github.event.inputs.seconds || '20400' }}
         run: python scripts/listen.py
       - name: Save listener state
         if: always()
@@ -46,16 +50,15 @@ jobs:
         with:
           path: .state
           key: listen-state-${{ github.run_id }}
-      - name: Publish what was heard (every other hour, and on manual runs)
+      - name: Publish what was heard
         run: |
-          hour=$(date -u +%H)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ $((10#$hour % 2)) -eq 1 ]; then
-            echo "odd hour: state kept in cache, publishing next hour"; exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/positions.json data/encounters.json
           git diff --cached --quiet && echo "nothing new" && exit 0
           git commit -m "Update vessel positions"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push
+          for attempt in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep $((attempt * 20))
+          done
+          exit 1
