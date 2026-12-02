@@ -33,7 +33,7 @@ a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:#fff}
 .take{font-size:19px;line-height:1.45;color:var(--ink)}
 .muted{color:var(--muted);font-size:14px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--accent);border-radius:0;padding:16px 16px 14px;min-width:0}
 .num{font:500 32px/1.1 var(--mono);font-variant-numeric:tabular-nums;min-height:36px;color:var(--ink)}
 .lab{color:var(--muted);font:500 11px/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-top:8px}
@@ -94,7 +94,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   <div class="card"><div class="num" id="fb-co">&ndash;</div><div class="lab">Companies flagged</div></div>
   <div class="card"><div class="num" id="fb-ship">&ndash;</div><div class="lab">Ships flagged by hand</div></div>
   <div class="card"><div class="num" id="fb-hit">&ndash;</div><div class="lab">Designated by the U.S. since</div></div>
-  <div class="card"><div class="num" id="fb-first">&ndash;</div><div class="lab">First flag dated</div></div>
+  <div class="card"><div class="num" id="fb-first">&ndash;</div><div class="lab" id="fb-first-lab">First flag dated</div></div>
 </section>
 
 <section aria-labelledby="how-h">
@@ -545,7 +545,9 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   $('fb-co').textContent = leads.length;
   $('fb-ship').textContent = ships.length;
   $('fb-hit').textContent = hits;
-  $('fb-first').textContent = first ? day(first) : 'None';
+  // Day and month as the figure, the year in the label, so the tile fits on a phone.
+  $('fb-first').textContent = first ? day(first).replace(/ \d{4}$/, '') : 'None';
+  if (first) $('fb-first-lab').textContent = 'First flag dated, ' + first.slice(0, 4);
   if (!leads.length && !ships.length) { $('fb-take').textContent = 'No flags have been published yet.'; return; }
   $('fb-take').textContent = 'This project has named ' + leads.length + ' companies and ' + ships.length + ' ships as likely U.S. sanctions targets. ' +
     (hits ? 'The U.S. Treasury has designated ' + hits + ' of them so far.' : 'None has been designated by the U.S. so far.') +
