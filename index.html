@@ -81,8 +81,31 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
 <header class="dossier">
   <div class="kicker"><span>Open-source intelligence project</span><a href="discovery.html">Discovery: vessels not yet sanctioned &rarr;</a></div>
   <h1>Shadow Fleet <span>Tracker</span></h1>
-  <p class="take">Following the tankers on official sanctions lists worldwide, with Iran's oil fleet as the featured case.</p>
+  <p class="take">An open-source record of the tankers on official sanctions lists worldwide, featuring Iran's oil fleet, and of the ships and companies this project names before the U.S. Treasury sanctions them.</p>
 </header>
+
+<section aria-labelledby="fb-h">
+  <h2 id="fb-h">Flagged before sanctions</h2>
+  <p class="take" id="fb-take">Loading the record.</p>
+  <p class="muted">Each flag is dated and checked against the U.S. Treasury sanctions list every Monday, so the lead time, or the miss, is on the public record. Flags follow <a href="discovery.html#rule-h">a written rule</a> and are measured against <a href="discovery.html#sb-h">a baseline</a> of how often the U.S. follows its allies' listings. A flag is a prediction, not a finding that anyone broke a law.</p>
+</section>
+
+<section class="tiles" aria-label="Flag record">
+  <div class="card"><div class="num" id="fb-co">&ndash;</div><div class="lab">Companies flagged</div></div>
+  <div class="card"><div class="num" id="fb-ship">&ndash;</div><div class="lab">Ships flagged by hand</div></div>
+  <div class="card"><div class="num" id="fb-hit">&ndash;</div><div class="lab">Designated by the U.S. since</div></div>
+  <div class="card"><div class="num" id="fb-first">&ndash;</div><div class="lab">First flag dated</div></div>
+</section>
+
+<section aria-labelledby="how-h">
+  <h2 id="how-h">How to read this site</h2>
+  <ul class="plain">
+    <li><b>AIS</b> is the radio system ships use to broadcast their identity and position. Free feeds pick it up mainly from shore stations, so ships far from land, or in waters with few receivers such as the Persian Gulf, are often not heard.</li>
+    <li><b>The IMO number</b> is a ship's permanent seven-digit number. Names and flags change; the IMO number does not, so it is how every ship here is identified.</li>
+    <li><b>The SDN list</b> is the U.S. Treasury's list of sanctioned people, companies and ships. "Designated" means added to it.</li>
+    <li><b>Dark ships</b> are ships seen by satellite radar with no matching AIS broadcast. Radar cannot read a name, so they are leads about where activity happens, not identifications.</li>
+  </ul>
+</section>
 
 <section class="tiles" aria-label="Global figures">
   <div class="card"><div class="num" id="g-listed">&ndash;</div><div class="lab">Vessels on official sanctions lists</div></div>
@@ -94,13 +117,14 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
 <section aria-labelledby="ir-h">
   <h2 id="ir-h">Featured case: Iran's oil fleet</h2>
   <p class="take" id="take"></p>
-  <p class="muted">The watchlist below is transcribed from U.S. Treasury and State Department designations, not independent findings. Flags and owners are as stated on the designation date and change often, which is the point of tracking them.</p>
+  <p class="muted">The watchlist below is the case study: tankers named in U.S. Treasury and State Department designations, reviewed by hand with their owners and alleged activity. It is transcribed, not independent findings, and flags and owners are as stated on the designation date. Every Iran-program ship on the Treasury list is covered further down in "The wider Iran fleet".</p>
+  <p class="muted">Most of these ships trade in the Persian Gulf and toward Asia, where the free AIS feeds used here have almost no receivers. Not hearing them is a gap in coverage, not evidence that they are hiding, which is why the map adds satellite radar for those waters.</p>
 </section>
 
 <section class="tiles" aria-label="Iran watchlist figures">
   <div class="card"><div class="num" id="n-vessels"></div><div class="lab">Sanctioned vessels on the watchlist</div></div>
-  <div class="card"><div class="num" id="n-heard"></div><div class="lab">Heard on AIS at least once</div></div>
-  <div class="card"><div class="num" id="n-recent"></div><div class="lab">Heard in the last 24 hours</div></div>
+  <div class="card"><div class="num" id="n-heard"></div><div class="lab">Heard on the free AIS feeds at least once</div></div>
+  <div class="card"><div class="num" id="n-fleet">&ndash;</div><div class="lab">Iran-program ships on the full Treasury list</div></div>
   <div class="card"><div class="num" id="n-share"></div><div class="lab" id="share-lab">Held through the top two owner jurisdictions</div></div>
 </section>
 
@@ -239,7 +263,6 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   const recent = tracked.filter((v) => hoursSince(heard[v.imo].last_heard) <= 24);
   $('n-vessels').textContent = live.length;
   $('n-heard').textContent = tracked.length;
-  $('n-recent').textContent = recent.length;
   $('n-share').textContent = Math.round(top2n / live.length * 100) + '%';
   $('share-lab').textContent = 'Held through ' + top2.map((o) => o.k).join(' or ') + ' companies';
   $('take').textContent = 'The ' + live.length + ' tankers on this watchlist sail under ' + flags + ' different flags, yet ' + top2n +
@@ -272,6 +295,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   // Wider Iran fleet from Treasury's SDN list: which of those ships the listener has heard.
   try {
     const fleet = await get('data/iran_fleet.json');
+    $('n-fleet').textContent = (fleet.count || (fleet.vessels || []).length).toLocaleString('en-US');
     const fl = fleet.vessels || [];
     const watchSet = new Set(vessels.map((v) => String(v.imo)));
     const norm = (x) => String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -499,6 +523,28 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   } catch (err) { /* radar pull not set up yet */ }
   $('show-dark').addEventListener('change', (ev) => { if (ev.target.checked) darkLayer.addTo(map); else map.removeLayer(darkLayer); });
   if (bounds.length) map.fitBounds(bounds, {padding: [40, 40], maxZoom: 6});
+})();
+</script>
+<script>
+(async function () {
+  const $ = (id) => document.getElementById(id);
+  const get = async (p) => { const r = await fetch(p + '?v=' + Date.now()); if (!r.ok) throw new Error(p); return r.json(); };
+  const day = (s) => s ? new Date(s + (s.length === 10 ? 'T00:00:00Z' : '')).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}) : '';
+  let leads = [], ships = [], base = null;
+  try { leads = (await get('data/company_leads.json')).leads || []; } catch (e) { /* not run yet */ }
+  try { const d = await get('data/discovery.json'); ships = d.manual_candidates || []; base = d.baseline || null; } catch (e) { /* not run yet */ }
+  const coHits = leads.filter((l) => l.listed_seen && !l.listed_when_flagged).length;
+  const shipHits = ships.filter((s) => s.sanctioned_now).length;
+  const hits = coHits + shipHits;
+  const first = [...leads, ...ships].map((x) => x.date_flagged).filter(Boolean).sort()[0];
+  $('fb-co').textContent = leads.length;
+  $('fb-ship').textContent = ships.length;
+  $('fb-hit').textContent = hits;
+  $('fb-first').textContent = first ? day(first) : 'None';
+  if (!leads.length && !ships.length) { $('fb-take').textContent = 'No flags have been published yet.'; return; }
+  $('fb-take').textContent = 'This project has named ' + leads.length + ' companies and ' + ships.length + ' ships as likely U.S. sanctions targets. ' +
+    (hits ? 'The U.S. Treasury has designated ' + hits + ' of them so far.' : 'None has been designated by the U.S. so far.') +
+    (base && base.tracked ? ' For comparison, ' + base.us_added + ' of the ' + base.tracked + ' ships on allied sanctions lists alone have been added by the U.S. since ' + day(base.started) + '.' : '');
 })();
 </script>
 </body>
