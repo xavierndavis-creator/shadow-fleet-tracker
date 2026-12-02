@@ -16,7 +16,7 @@ if [ "$(id -u)" -ne 0 ]; then echo "Run with sudo."; exit 1; fi
 
 echo "== Packages"
 apt-get update -qq
-apt-get install -y -qq git python3-venv python3-pip ca-certificates >/dev/null
+apt-get install -y -qq git python3-venv python3-pip ca-certificates >/dev/null </dev/null
 
 # 1 GB of swap so a 1 GB machine never runs out of memory.
 if ! swapon --show | grep -q /swapfile; then
@@ -27,6 +27,7 @@ fi
 echo "== Listener user and deploy key"
 id listener >/dev/null 2>&1 || useradd --create-home --shell /bin/bash listener
 sudo -u listener bash -c '
+  exec </dev/null
   mkdir -p ~/.ssh && chmod 700 ~/.ssh
   [ -f ~/.ssh/id_ed25519 ] || ssh-keygen -q -t ed25519 -N "" -C "shadow-fleet-listener" -f ~/.ssh/id_ed25519
   ssh-keyscan -t ed25519 github.com 2>/dev/null >> ~/.ssh/known_hosts
@@ -42,7 +43,9 @@ fi
 chmod 600 "$ENV_FILE"
 
 # GitHub's test login always exits non-zero, so check its message instead of its status.
-auth=$(sudo -u listener ssh -o BatchMode=yes -T git@github.com 2>&1 || true)
+# Every command that could read standard input gets </dev/null: this script is often
+# piped into bash, and a command reading stdin would swallow the rest of the script.
+auth=$(sudo -u listener ssh -o BatchMode=yes -T git@github.com </dev/null 2>&1 || true)
 if ! grep -q "successfully authenticated" <<<"$auth"; then
   echo
   echo "== Step for you: add this deploy key to GitHub, with write access"
@@ -63,11 +66,11 @@ fi
 
 echo "== Code"
 if [ ! -d "$APP/.git" ]; then
-  sudo -u listener git clone -q "$REPO_SSH" "$APP"
+  sudo -u listener git clone -q "$REPO_SSH" "$APP" </dev/null
 else
-  sudo -u listener git -C "$APP" pull -q --rebase origin main
+  sudo -u listener git -C "$APP" pull -q --rebase origin main </dev/null
 fi
-sudo -u listener bash -c "cd '$APP' && python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt"
+sudo -u listener bash -c "cd '$APP' && python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt" </dev/null
 chmod +x "$APP/deploy/listen-loop.sh"
 
 echo "== Service"
@@ -75,7 +78,7 @@ cp "$APP/deploy/shadow-fleet-listener.service" /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable --now shadow-fleet-listener
 sleep 5
-systemctl --no-pager --lines=5 status shadow-fleet-listener || true
+systemctl --no-pager --lines=5 status shadow-fleet-listener </dev/null || true
 echo
 echo "Done. The listener runs continuously and publishes every 3 hours."
 echo "Logs: sudo journalctl -u shadow-fleet-listener -f"
