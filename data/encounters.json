@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T18:47:02Z",
+ "generated": "2026-12-02T19:02:44Z",
  "rules": {
   "within_km": 0.4,
   "max_skew_min": 10,
@@ -9,13 +9,196 @@
   "keep_days": 90
  },
  "not_published": {
-  "approaches": 59,
+  "approaches": 114,
   "reasons": {
-   "seen once": 30,
-   "short": 36,
-   "other ship not a tanker": 51,
-   "near port": 56
+   "near port": 92,
+   "other ship not a tanker": 99,
+   "seen once": 31,
+   "short": 38
   }
  },
- "encounters": []
+ "encounters": [
+  {
+   "id": "8821761-7802110",
+   "target": {
+    "imo": "8821761",
+    "name": "Nimbus SPB",
+    "group": "sanctioned",
+    "sanctioned_by": [
+     "ca_dfatd_sema_sanctions",
+     "eu_sanctions_map",
+     "gb_fcdo_sanctions"
+    ],
+    "mmsi": 273350170,
+    "iran": false,
+    "name_broadcast": "NIMBUS SPB"
+   },
+   "other": {
+    "mmsi": 273538310,
+    "imo": "7802110",
+    "name": "ARIES",
+    "type": 83,
+    "status": "none"
+   },
+   "first_seen": "2026-12-02T15:50:07Z",
+   "last_seen": "2026-12-02T16:18:15Z",
+   "obs": 3,
+   "min_km": 0.352,
+   "samples": [
+    {
+     "t": "2026-12-02T15:50:07Z",
+     "lat": 54.0946,
+     "lon": 38.2337,
+     "km": 0.352
+    },
+    {
+     "t": "2026-12-02T15:57:05Z",
+     "lat": 54.0946,
+     "lon": 38.2337,
+     "km": 0.352
+    },
+    {
+     "t": "2026-12-02T16:18:15Z",
+     "lat": 54.0967,
+     "lon": 38.2247,
+     "km": 0.374
+    }
+   ],
+   "lat": 54.0967,
+   "lon": 38.2247,
+   "port_km": null,
+   "port_name": null,
+   "span_min": 28,
+   "qualified": true,
+   "not_qualified_because": []
+  },
+  {
+   "id": "8915548-9323986",
+   "target": {
+    "imo": "8915548",
+    "name": "Ryazan",
+    "group": "sanctioned",
+    "sanctioned_by": [
+     "ca_dfatd_sema_sanctions",
+     "eu_sanctions_map"
+    ],
+    "mmsi": 273357610,
+    "iran": false,
+    "name_broadcast": null
+   },
+   "other": {
+    "mmsi": 273129320,
+    "imo": "9323986",
+    "status": "sanctioned"
+   },
+   "first_seen": "2026-12-02T15:32:55Z",
+   "last_seen": "2026-12-02T15:57:54Z",
+   "obs": 5,
+   "min_km": 0.105,
+   "samples": [
+    {
+     "t": "2026-12-02T15:32:55Z",
+     "lat": 60.2322,
+     "lon": 28.7816,
+     "km": 0.204
+    },
+    {
+     "t": "2026-12-02T15:37:55Z",
+     "lat": 60.2218,
+     "lon": 28.7699,
+     "km": 0.174
+    },
+    {
+     "t": "2026-12-02T15:42:55Z",
+     "lat": 60.2105,
+     "lon": 28.757,
+     "km": 0.134
+    },
+    {
+     "t": "2026-12-02T15:47:55Z",
+     "lat": 60.1992,
+     "lon": 28.7439,
+     "km": 0.105
+    },
+    {
+     "t": "2026-12-02T15:57:54Z",
+     "lat": 60.1773,
+     "lon": 28.7175,
+     "km": 0.118
+    }
+   ],
+   "lat": 60.1773,
+   "lon": 28.7175,
+   "port_km": 58.7,
+   "port_name": "Vyborg",
+   "span_min": 25,
+   "qualified": true,
+   "not_qualified_because": []
+  },
+  {
+   "id": "8821761-m273349020",
+   "target": {
+    "imo": "8821761",
+    "name": "Nimbus SPB",
+    "group": "sanctioned",
+    "sanctioned_by": [
+     "ca_dfatd_sema_sanctions",
+     "eu_sanctions_map",
+     "gb_fcdo_sanctions"
+    ],
+    "mmsi": 273350170,
+    "iran": false,
+    "name_broadcast": "NIMBUS SPB"
+   },
+   "other": {
+    "mmsi": 273349020,
+    "name": "LOYA",
+    "type": 80,
+    "status": "none"
+   },
+   "first_seen": "2026-12-02T13:16:03Z",
+   "last_seen": "2026-12-02T14:41:29Z",
+   "obs": 5,
+   "min_km": 0.049,
+   "samples": [
+    {
+     "t": "2026-12-02T13:16:03Z",
+     "lat": 54.0939,
+     "lon": 38.2363,
+     "km": 0.106
+    },
+    {
+     "t": "2026-12-02T14:03:11Z",
+     "lat": 54.0973,
+     "lon": 38.2272,
+     "km": 0.131
+    },
+    {
+     "t": "2026-12-02T14:27:26Z",
+     "lat": 54.0956,
+     "lon": 38.2242,
+     "km": 0.049
+    },
+    {
+     "t": "2026-12-02T14:32:29Z",
+     "lat": 54.093,
+     "lon": 38.2249,
+     "km": 0.335
+    },
+    {
+     "t": "2026-12-02T14:41:29Z",
+     "lat": 54.093,
+     "lon": 38.2249,
+     "km": 0.225
+    }
+   ],
+   "lat": 54.093,
+   "lon": 38.2249,
+   "port_km": null,
+   "port_name": null,
+   "span_min": 85,
+   "qualified": true,
+   "not_qualified_because": []
+  }
+ ]
 }
