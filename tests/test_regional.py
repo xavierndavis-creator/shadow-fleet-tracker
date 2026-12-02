@@ -98,3 +98,18 @@ def test_public_encounters_hide_rejected(tmp_path, monkeypatch):
     assert "INNOCENT" not in pub and "LEAD" in pub
     assert json.loads(pub)["not_published"] == {"approaches": 1, "reasons": {"near port": 1, "seen once": 1}}
     assert "INNOCENT" in (tmp_path / ".state" / "full.json").read_text()
+
+
+def test_seeded_radio_id_is_unconfirmed_until_the_ship_broadcasts_its_imo():
+    import listen
+    state = {"vessels": {}}
+    watch = {9304356: {"group": "watch", "name": "YODAN"}}
+    m2i = {123456789: 9304356}   # from public records, not yet heard from the ship
+    pos = {"MessageType": "PositionReport", "MetaData": {"MMSI": 123456789, "latitude": 25.0, "longitude": 56.0},
+           "Message": {"PositionReport": {"Sog": 10}}}
+    listen.handle(pos, state, watch, m2i)
+    assert state["vessels"]["9304356"]["identity_unconfirmed"]
+    static = {"MessageType": "ShipStaticData", "MetaData": {"MMSI": 123456789, "latitude": 25.0, "longitude": 56.0},
+              "Message": {"ShipStaticData": {"ImoNumber": 9304356, "Name": "YODAN"}}}
+    listen.handle(static, state, watch, m2i)
+    assert "identity_unconfirmed" not in state["vessels"]["9304356"]

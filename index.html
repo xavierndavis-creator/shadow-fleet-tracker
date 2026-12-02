@@ -135,10 +135,11 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   <p class="muted" id="map-status">Loading positions.</p>
   <div id="map" role="application" aria-label="Map of the last position heard from each watchlist vessel, with its track"></div>
   <div class="legend">
-    <span><i class="dot" style="background:var(--fresh)"></i>Heard in the last 24 hours</span>
-    <span><i class="dot" style="background:var(--stale)"></i>Heard in the last 7 days</span>
-    <span><i class="dot" style="background:var(--old)"></i>Last heard more than 7 days ago</span>
-    <span><i class="dot" style="background:var(--iran);width:7px;height:7px"></i>Iran-linked on the U.S. Treasury list (not on the hand-checked watchlist)</span>
+    <span><i class="dot" style="background:var(--fresh);box-shadow:0 0 0 2px var(--ink)"></i>Watchlist ship heard in the last 24 hours (ringed)</span>
+    <span><i class="dot" style="background:var(--stale)"></i>Heard in the last 7 days (solid)</span>
+    <span><i class="dot" style="background:transparent;border:2px solid var(--old)"></i>Last heard more than 7 days ago (hollow)</span>
+    <span><i class="dot" style="background:transparent;border:2px dashed var(--muted)"></i>Dashed outline: identity not yet confirmed by the ship's own broadcast</span>
+    <span><i class="dot" style="background:var(--iran);width:8px;height:8px;box-shadow:0 0 0 1.5px var(--ink)"></i>Iran-linked on the U.S. Treasury list, not on the watchlist (ringed)</span>
     <span><i class="dot" style="background:var(--other);width:7px;height:7px"></i>Other sanctioned vessel</span>
     <span>Dashed line: more than 24 hours of silence between two points</span>
     <span><i class="dot" style="background:transparent;border:2px solid var(--bad)"></i>Possible ship-to-ship transfer (unreviewed)</span>
@@ -471,7 +472,14 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
     if (h.draught_m) box.append(el('div', 'Draught: ' + h.draught_m + ' m'));
     if (p.sog != null) box.append(el('div', 'Speed: ' + p.sog + ' kn'));
     box.append(el('div', v.flag + ' flag at designation, ' + v.vessel_class.toLowerCase()));
-    L.circleMarker([p.lat, p.lon], {radius: 7, color: '#0a0a0b', weight: 1.5, fillColor: c, fillOpacity: 1}).bindPopup(box).addTo(map);
+    if (h.identity_unconfirmed) box.append(el('div', 'Identity not yet confirmed: matched by a radio ID (MMSI) from public records. The ship has not broadcast its IMO number to this listener, and radio IDs are sometimes reused.'));
+    // Recency is shown by shape as well as colour: ringed (24 hours), solid (7 days), hollow (older).
+    const b = band(h.last_heard);
+    const style = b === 'fresh' ? {radius: 8, color: css('--ink'), weight: 2.5, fillColor: c, fillOpacity: 1}
+      : b === 'stale' ? {radius: 7, color: '#0a0a0b', weight: 1.5, fillColor: c, fillOpacity: 1}
+      : {radius: 6, color: c, weight: 2.5, fillColor: '#0a0a0b', fillOpacity: 1};
+    if (h.identity_unconfirmed) style.dashArray = '3 3';
+    L.circleMarker([p.lat, p.lon], style).bindPopup(box).addTo(map);
   }
   // Other sanctioned vessels: recognised by the IMO number in their own broadcast.
   const watchedImos = new Set(watched.map((v) => String(v.imo)));
@@ -489,7 +497,9 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
     box.append(el('div', 'Identified by the IMO number in its own AIS broadcast.'));
     const dc = r.iran ? css('--iran') : oc;
     if (r.iran) box.prepend(el('div', 'Iran-linked (U.S. Treasury list)'));
-    L.circleMarker([p.lat, p.lon], {radius: r.iran ? 5 : 4, color: dc, weight: 1, fillColor: dc, fillOpacity: 0.8}).bindPopup(box).addTo(otherLayer);
+    // Iran-linked ships carry a light ring so they differ from other vessels by shape, not just colour.
+    L.circleMarker([p.lat, p.lon], r.iran ? {radius: 5, color: css('--ink'), weight: 1.5, fillColor: dc, fillOpacity: 0.9}
+      : {radius: 4, color: dc, weight: 0, fillColor: dc, fillOpacity: 0.8}).bindPopup(box).addTo(otherLayer);
   }
   otherLayer.addTo(map);
   $('show-others').addEventListener('change', (e) => { if (e.target.checked) otherLayer.addTo(map); else map.removeLayer(otherLayer); });

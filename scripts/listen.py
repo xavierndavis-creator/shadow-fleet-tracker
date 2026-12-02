@@ -206,6 +206,7 @@ def handle(msg, state, watch, mmsi_to_imo, t=None, detector=None):
         if isinstance(draught, (int, float)) and draught > 0:
             rec["draught_m"] = round(float(draught), 1)
         rec["static_heard"] = iso(t)
+        rec.pop("identity_unconfirmed", None)   # the ship itself has now broadcast this IMO number
         if pos:
             add_point(rec, t, pos, None, msg.get("_feed") or "static")
         return imo
@@ -221,7 +222,14 @@ def handle(msg, state, watch, mmsi_to_imo, t=None, detector=None):
         if detector is not None:
             detector.update(mmsi, t, pos[0], pos[1], imo=imo)
         rec = state["vessels"].setdefault(str(imo), {})
-        add_point(rec, t, pos, pick(body, "Sog"), msg.get("_feed") or "position")
+        # A radio ID taken from public records (not yet confirmed by the ship's own IMO
+        # broadcast to this listener) could belong to another ship after reuse, so its
+        # positions are kept but marked as unconfirmed until the ship confirms it.
+        confirmed = int(mmsi) in {int(x) for x in rec.get("mmsi_seen", [])}
+        if not confirmed:
+            rec["identity_unconfirmed"] = True
+            rec["mmsi_unconfirmed"] = int(mmsi)
+        add_point(rec, t, pos, pick(body, "Sog"), (msg.get("_feed") or "position") + ("" if confirmed else "-unconfirmed"))
         return imo
     return None
 
