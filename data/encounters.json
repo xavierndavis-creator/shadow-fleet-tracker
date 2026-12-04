@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T05:30:40Z",
+ "generated": "2026-12-04T06:30:47Z",
  "rules": {
   "within_km": 0.4,
   "max_skew_min": 10,
@@ -9,15 +9,68 @@
   "keep_days": 90
  },
  "not_published": {
-  "approaches": 146,
+  "approaches": 149,
   "reasons": {
-   "near port": 104,
-   "other ship not a tanker": 129,
+   "near port": 106,
+   "other ship not a tanker": 133,
    "seen once": 46,
    "short": 54
   }
  },
  "encounters": [
+  {
+   "id": "8724779-8724793",
+   "target": {
+    "imo": "8724779",
+    "name": "Vanino",
+    "group": "sanctioned",
+    "sanctioned_by": [
+     "ca_dfatd_sema_sanctions",
+     "eu_sanctions_map"
+    ],
+    "mmsi": 273331620,
+    "iran": false,
+    "name_broadcast": "VANINO"
+   },
+   "other": {
+    "mmsi": 273353940,
+    "imo": "8724793",
+    "name": "KORSAKOV",
+    "type": 85,
+    "status": "sanctioned"
+   },
+   "first_seen": "2026-12-03T15:19:50Z",
+   "last_seen": "2026-12-04T06:20:00Z",
+   "obs": 3,
+   "min_km": 0.016,
+   "samples": [
+    {
+     "t": "2026-12-03T15:19:50Z",
+     "lat": 59.7719,
+     "lon": 28.4436,
+     "km": 0.179
+    },
+    {
+     "t": "2026-12-03T15:28:27Z",
+     "lat": 59.7719,
+     "lon": 28.4436,
+     "km": 0.016
+    },
+    {
+     "t": "2026-12-04T06:20:00Z",
+     "lat": 59.7719,
+     "lon": 28.4436,
+     "km": 0.016
+    }
+   ],
+   "lat": 59.7719,
+   "lon": 28.4436,
+   "port_km": 77.6,
+   "port_name": "Kronshtadt",
+   "span_min": 900,
+   "qualified": true,
+   "not_qualified_because": []
+  },
   {
    "id": "8821761-7802110",
    "target": {
