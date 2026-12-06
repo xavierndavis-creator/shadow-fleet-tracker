@@ -484,6 +484,9 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
     L.circleMarker([p.lat, p.lon], style).bindPopup(box).addTo(map);
   }
   // Other sanctioned vessels: recognised by the IMO number in their own broadcast.
+  let notes = {};
+  try { notes = (await get('data/vessel_notes.json')).notes || {}; } catch (e) { /* no notes */ }
+  const addNote = (box, imo) => { const n = notes[String(imo)]; if (!n) return; const d = el('div'); d.append(document.createTextNode('Context: ' + n.text + ' ')); const a = el('a', 'Source'); a.href = n.source; a.target = '_blank'; a.rel = 'noopener'; d.append(a); box.append(d); };
   const watchedImos = new Set(watched.map((v) => String(v.imo)));
   const others = Object.entries(heard).filter(([imo, r]) => r.group === 'sanctioned' && !watchedImos.has(imo) && (r.track || []).length);
   const otherLayer = L.layerGroup();
@@ -497,6 +500,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
     if (r.destination) box.append(el('div', 'Stated destination: ' + r.destination));
     box.append(el('div', 'Sanctions lists: ' + ((r.sanctioned_by || []).join(', ') || 'see OpenSanctions')));
     box.append(el('div', 'Identified by the IMO number in its own AIS broadcast.'));
+    addNote(box, imo);
     if (r.spoof_rejected) box.append(el('div', r.spoof_rejected + ' reported position' + (r.spoof_rejected === 1 ? '' : 's') + ' dropped as likely GPS spoofing (on land, or an impossible jump).'));
     const dc = r.iran ? css('--iran') : oc;
     if (r.iran) box.prepend(el('div', 'Iran-linked (U.S. Treasury list)'));
