@@ -3,9 +3,12 @@ name: Health check
 # Daily check that every part of the pipeline is still publishing. If anything is
 # stale, it opens (or comments on) an issue labelled "pipeline-health", which
 # emails the repository owner. A silent failure stays silent no longer.
+# It deliberately runs on GitHub rather than on the cloud listener: a watchdog on
+# the machine it watches would go quiet exactly when that machine fails. GitHub
+# often delays or skips scheduled runs, so it is scheduled twice a day.
 on:
   schedule:
-    - cron: "41 12 * * *"   # daily, 12:41 UTC
+    - cron: "41 0,12 * * *"   # 00:41 and 12:41 UTC
   workflow_dispatch:
 
 permissions:

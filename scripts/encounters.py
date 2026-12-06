@@ -15,6 +15,9 @@ shared berths). A qualifying encounter is a lead to check, not a finding.
 import datetime as dt
 import math
 
+import spoofing
+from landmask import inland
+
 ENCOUNTER_KM = 0.4        # two hulls alongside report positions well inside this
 MAX_SKEW_MIN = 10         # the two position reports must be this close in time
 OBS_GAP_MIN = 5           # count a new observation for a pair at most this often
@@ -23,6 +26,7 @@ QUALIFY_SPAN_MIN = 20     # first-to-last span needed to qualify
 PORT_KM = 8               # closer than this to a major port counts as port operations
 KEEP_DAYS = 90            # encounters not seen for this long are dropped
 MAX_SAMPLES = 20
+TRANSIT_KNOTS = 5         # ships moving faster than this together are passing in traffic, not transferring cargo
 CELL_DEG = 0.05           # grid cell size for neighbour lookups (about 5 km)
 
 
@@ -78,6 +82,8 @@ class Detector:
         self.grid = {}     # cell -> set of mmsi
         self.cell_of = {}  # mmsi -> cell
         self.new_obs = 0
+        self.spoof_skipped = 0
+        self.filters = {}  # mmsi -> spoofing.Filter
         # Re-check stored approaches against the current port list, so a place
         # added later (a shipyard, an anchorage) also clears older leads there.
         for e in self.encounters.values():
@@ -103,6 +109,12 @@ class Detector:
             return
         mmsi = int(mmsi)
         prev = self.latest.get(mmsi, {})
+        # Spoofed positions (see spoofing.py) never count. A transfer at sea cannot
+        # happen inland, so inland reports are ignored outright for this purpose.
+        last = {"t": prev["t"], "lat": prev["lat"], "lon": prev["lon"]} if prev.get("t") else None
+        if inland(lat, lon) or self.filters.setdefault(mmsi, spoofing.Filter()).check(last, t, lat, lon):
+            self.spoof_skipped += 1
+            return
         info = {"t": t, "lat": lat, "lon": lon,
                 "imo": int(imo) if imo else prev.get("imo"),
                 "name": name or prev.get("name"),
@@ -189,6 +201,14 @@ class Detector:
             reasons.append("near port")
         if not is_tanker(e["other"].get("type")) and e["other"].get("status") == "none":
             reasons.append("other ship not a tanker")
+        sm = e.get("samples", [])
+        if len(sm) >= 2:
+            hours = (parse(sm[-1]["t"]) - parse(sm[0]["t"])).total_seconds() / 3600
+            moved = sum(km(a["lat"], a["lon"], b["lat"], b["lon"]) for a, b in zip(sm, sm[1:]))
+            if hours > 0 and moved / 1.852 / hours > TRANSIT_KNOTS:
+                reasons.append("moving in traffic")
+        if any(inland(p["lat"], p["lon"]) for p in sm):
+            reasons.append("position on land (GPS spoofing)")
         e["span_min"] = round(span)
         e["qualified"] = not reasons
         e["not_qualified_because"] = reasons

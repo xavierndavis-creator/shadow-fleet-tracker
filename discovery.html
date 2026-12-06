@@ -136,7 +136,7 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
 
 <section aria-labelledby="en-h">
   <h2 id="en-h">Possible ship-to-ship transfers (unreviewed)</h2>
-  <p class="muted">Times the listener heard a sanctioned or watchlist ship within 400 metres of a tanker or gas carrier, repeatedly over at least 20 minutes, more than 8 km from a major port. Two tankers holding position side by side at sea is the classic sign of a cargo transfer, but anchorages, bunkering and repairs have the same look in AIS data. Each row is a lead to check against satellite imagery and ownership records, not a finding about either ship.</p>
+  <p class="muted">Times the listener heard a sanctioned or watchlist ship within 400 metres of a tanker or gas carrier, repeatedly over at least 20 minutes, more than 8 km from a major port, and not moving faster than 5 knots together (ships passing in a channel are traffic, not a transfer). Positions that GPS spoofing places on land, or that would need an impossible speed, are dropped first. Two tankers holding position side by side at sea is the classic sign of a cargo transfer, but anchorages, bunkering and repairs have the same look in AIS data. Each row is a lead to check against satellite imagery and ownership records, not a finding about either ship.</p>
   <div class="scroll"><table>
     <thead><tr><th>Listed ship</th><th>Other ship</th><th>Other ship status</th><th>Seen</th><th>Reports</th><th>Closest</th><th>Nearest major port</th><th>Check</th></tr></thead>
     <tbody id="enc"></tbody>
@@ -188,6 +188,10 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
 <section aria-labelledby="co-h">
   <h2 id="co-h">Corrections</h2>
   <p class="muted">If you represent a company or ship named here, or have evidence that an entry is wrong, please <a href="https://github.com/xavierndavis-creator/shadow-fleet-tracker/issues/new?title=Correction%20request">open a correction request on GitHub</a> with the entry and your evidence. Requests are reviewed against the registry records the entry relies on. An entry that turns out to be wrong is withdrawn with the date and reason in the public record above, never deleted silently, and a corrected detail is noted in the evidence. A flag on this page is a prediction from public records, not an allegation that any person or company broke a law.</p>
+  <h3>Correction log</h3>
+  <ul class="muted">
+    <li><b>6 December 2026, possible transfers.</b> Between 2 and 6 December this page listed 18 possible ship-to-ship transfers. Sixteen were GPS spoofing: ships in the Gulf of Finland broadcasting the same fake points far inland, near Tver and near Tula, so unrelated tankers appeared to meet there. One was two sanctioned tankers berthed together in the port waters of Ust-Luga, which was missing from the port list, and one was two ships passing in the channel to Primorsk. All 18 were withdrawn, the rules above were tightened to drop spoofed positions and moving traffic, and Ust-Luga, Primorsk and Vysotsk were added to the port list. The other ships in those approaches were never accused of anything and are not named here.</li>
+  </ul>
 </section>
 
 <footer>Built by Xavier Davis. Spotted an error? See <a href="#co-h">corrections</a>. Sanctions and watchlist data from <a href="https://www.opensanctions.org/datasets/maritime/">OpenSanctions</a>, licensed CC BY-NC 4.0. <span id="built"></span></footer>
@@ -344,9 +348,9 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
     return tr;
   }));
   const np = encs.not_published || {approaches: all.length - q.length, reasons: {}};
-  const RS = {'seen once': 'seen only once', 'short': 'too brief', 'near port': 'near a port', 'other ship not a tanker': 'other ship not a tanker'};
+  const RS = {'seen once': 'seen only once', 'short': 'too brief', 'near port': 'near a port', 'other ship not a tanker': 'other ship not a tanker', 'moving in traffic': 'moving together in traffic', 'position on land (GPS spoofing)': 'placed on land by GPS spoofing'};
   const rs = Object.entries(np.reasons || {}).sort((a, b) => b[1] - a[1]).map(([k, n]) => n + ' ' + (RS[k] || k)).join(', ');
-  $('enc-note').textContent = (q.length ? '' : 'None yet. ') + 'The listener has also logged ' + np.approaches +
+  $('enc-note').textContent = (q.length ? '' : 'None at the moment. ') + 'The listener has also logged ' + np.approaches +
     ' close approaches that did not meet these rules' + (rs ? ' (' + rs + ')' : '') + '. Those ships are not named here, because most are ordinary vessels near a port.' + (encs.generated ? ' Updated ' + stamp(encs.generated) + '.' : '');
 
   $('wcheck').replaceChildren(...(d.watchlist_check || []).map((w) => {

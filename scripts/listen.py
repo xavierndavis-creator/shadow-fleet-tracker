@@ -48,6 +48,10 @@ STATE_ENCOUNTERS = STATE_DIR / "encounters_full.json"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import encounters as enc  # noqa: E402
 import regional  # noqa: E402
+import spoofing  # noqa: E402
+SPOOF_FILTER_VERSION = 1   # bump to re-clean every stored track with the current rules
+_filters = {}              # imo -> spoofing.Filter (in memory, per run)
+SPOOF_STATS = {}           # rejections this run, by reason
 MAX_RUNS = 120           # run-log entries kept
 MAX_MMSI_FILTER = 50     # aisstream's per-subscription MMSI filter limit
 RESUBSCRIBE_MIN_S = 300  # minimum seconds between position-feed reconnects
@@ -129,12 +133,27 @@ def load_state():
                 s = cand
     s.setdefault("runs", [])
     s.setdefault("vessels", {})
+    if s.get("spoof_filter") != SPOOF_FILTER_VERSION:
+        # One-off clean of tracks recorded before the spoofing filter existed.
+        for rec in s["vessels"].values():
+            kept, dropped = spoofing.clean_track(rec.get("track", []))
+            if dropped:
+                rec["track"] = kept
+                rec["spoof_rejected"] = rec.get("spoof_rejected", 0) + dropped
+        s["spoof_filter"] = SPOOF_FILTER_VERSION
     return s
 
 
-def add_point(rec, t, pos, sog, src):
-    """Append a track point unless it barely differs from the last one."""
+def add_point(rec, t, pos, sog, src, key=None):
+    """Append a track point unless it barely differs from the last one or looks spoofed."""
     track = rec.setdefault("track", [])
+    f = _filters.setdefault(key or id(rec), spoofing.Filter())
+    why = f.check(track[-1] if track else None, t, pos[0], pos[1])
+    if why:
+        rec["spoof_rejected"] = rec.get("spoof_rejected", 0) + 1
+        rec["spoof_last"] = iso(t)
+        SPOOF_STATS[why] = SPOOF_STATS.get(why, 0) + 1
+        return False
     if track:
         last = track[-1]
         age = (t - dt.datetime.strptime(last["t"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)).total_seconds() / 60
@@ -208,7 +227,7 @@ def handle(msg, state, watch, mmsi_to_imo, t=None, detector=None):
         rec["static_heard"] = iso(t)
         rec.pop("identity_unconfirmed", None)   # the ship itself has now broadcast this IMO number
         if pos:
-            add_point(rec, t, pos, None, msg.get("_feed") or "static")
+            add_point(rec, t, pos, None, msg.get("_feed") or "static", key=imo)
         return imo
     if kind != "ShipStaticData" and "_pos_sample" not in state:
         # Diagnostic: keep one raw message from the position feed (public AIS data only).
@@ -229,7 +248,8 @@ def handle(msg, state, watch, mmsi_to_imo, t=None, detector=None):
         if not confirmed:
             rec["identity_unconfirmed"] = True
             rec["mmsi_unconfirmed"] = int(mmsi)
-        add_point(rec, t, pos, pick(body, "Sog"), (msg.get("_feed") or "position") + ("" if confirmed else "-unconfirmed"))
+        add_point(rec, t, pos, pick(body, "Sog"), (msg.get("_feed") or "position") + ("" if confirmed else "-unconfirmed"),
+                  key=imo)
         return imo
     return None
 
@@ -309,7 +329,8 @@ def save_encounters(detector, t):
     detector.prune(t)
     rows = sorted(detector.encounters.values(), key=lambda e: e["last_seen"], reverse=True)
     rules = {"within_km": enc.ENCOUNTER_KM, "max_skew_min": enc.MAX_SKEW_MIN, "min_obs": enc.QUALIFY_OBS,
-             "min_span_min": enc.QUALIFY_SPAN_MIN, "port_km": enc.PORT_KM, "keep_days": enc.KEEP_DAYS}
+             "min_span_min": enc.QUALIFY_SPAN_MIN, "port_km": enc.PORT_KM, "keep_days": enc.KEEP_DAYS,
+             "transit_knots": enc.TRANSIT_KNOTS, "spoofed_positions": "dropped"}
     STATE_DIR.mkdir(exist_ok=True)
     STATE_ENCOUNTERS.write_text(json.dumps({"generated": iso(t), "encounters": rows}, ensure_ascii=False) + "\n")
     public = [e for e in rows if e.get("qualified")]
@@ -398,9 +419,11 @@ async def main():
                           "position_sample": state.pop("_pos_sample", None),
                           "position_messages": c_pos["messages"],
                           "finland_messages": c_fi["messages"],
-                          "norway_messages": c_no["messages"],
-                          "vessels_heard": watch_heard,
+                          "norway_messages": c_no["messages"] if os.environ.get("FEED_NORWAY", "0") == "1" else "feed off",
+                          "watchlist_heard": watch_heard,
                           "sanctioned_heard": len(heard) - watch_heard,
+                          "spoofed_positions_dropped": dict(SPOOF_STATS),
+                          "spoofed_reports_ignored_by_detector": detector.spoof_skipped,
                           "encounter_observations": detector.new_obs,
                           "qualified_encounters_total": qualified,
                           "errors": c_static["errors"] + c_pos["errors"],

@@ -105,6 +105,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
     <li><b>AIS</b> is the radio system ships use to broadcast their identity and position. Free feeds pick it up mainly from shore stations, so ships far from land, or in waters with few receivers such as the Persian Gulf, are often not heard.</li>
     <li><b>The IMO number</b> is a ship's permanent seven-digit number. Names and flags change; the IMO number does not, so it is how every ship here is identified.</li>
     <li><b>The SDN list</b> is the U.S. Treasury's list of sanctioned people, companies and ships. "Designated" means added to it.</li>
+    <li><b>GPS spoofing</b> makes ships broadcast fake positions. Around Russia it often puts every ship nearby at the same point far inland, so this site drops positions that land deep inside a land mass or that would need an impossible speed, and never counts them as a meeting between ships.</li>
     <li><b>Dark ships</b> are ships seen by satellite radar with no matching AIS broadcast. Radar cannot read a name, so they are leads about where activity happens, not identifications.</li>
   </ul>
 </section>
@@ -398,7 +399,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   $('map-status').textContent = !lastRun
     ? 'No listening run has finished yet. Positions appear here after the first run.'
     : tracked.length
-      ? tracked.length + ' of ' + watched.length + ' watched vessels have been heard so far. Last listening run ' + stamp(lastRun.started) + ' heard ' + lastRun.vessels_heard + '.'
+      ? tracked.length + ' of ' + watched.length + ' watched vessels have been heard so far. Last listening run ' + stamp(lastRun.started) + ' heard ' + (lastRun.watchlist_heard ?? lastRun.vessels_heard) + '.'
       : 'The listener has run ' + runs.length + (runs.length === 1 ? ' time' : ' times') + ' and has not heard a watchlist vessel yet. Last run ' + stamp(lastRun.started) + '.';
   // Report the real share of the last 7 days spent listening, so any outage shows.
   if (lastRun) {
@@ -472,6 +473,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
     if (h.draught_m) box.append(el('div', 'Draught: ' + h.draught_m + ' m'));
     if (p.sog != null) box.append(el('div', 'Speed: ' + p.sog + ' kn'));
     box.append(el('div', v.flag + ' flag at designation, ' + v.vessel_class.toLowerCase()));
+    if (h.spoof_rejected) box.append(el('div', h.spoof_rejected + ' reported position' + (h.spoof_rejected === 1 ? '' : 's') + ' dropped as likely GPS spoofing (on land, or an impossible jump).'));
     if (h.identity_unconfirmed) box.append(el('div', 'Identity not yet confirmed: matched by a radio ID (MMSI) from public records. The ship has not broadcast its IMO number to this listener, and radio IDs are sometimes reused.'));
     // Recency is shown by shape as well as colour: ringed (24 hours), solid (7 days), hollow (older).
     const b = band(h.last_heard);
@@ -495,6 +497,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
     if (r.destination) box.append(el('div', 'Stated destination: ' + r.destination));
     box.append(el('div', 'Sanctions lists: ' + ((r.sanctioned_by || []).join(', ') || 'see OpenSanctions')));
     box.append(el('div', 'Identified by the IMO number in its own AIS broadcast.'));
+    if (r.spoof_rejected) box.append(el('div', r.spoof_rejected + ' reported position' + (r.spoof_rejected === 1 ? '' : 's') + ' dropped as likely GPS spoofing (on land, or an impossible jump).'));
     const dc = r.iran ? css('--iran') : oc;
     if (r.iran) box.prepend(el('div', 'Iran-linked (U.S. Treasury list)'));
     // Iran-linked ships carry a light ring so they differ from other vessels by shape, not just colour.
