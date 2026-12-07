@@ -1,19 +1,6 @@
 {
- "generated": "2026-12-07T13:44:27Z",
+ "generated": "2026-12-07T14:44:34Z",
  "runs": [
-  {
-   "started": "2026-11-30T18:59:19Z",
-   "seconds": 1500,
-   "static_messages": 33447,
-   "static_with_imo": 20568,
-   "position_sample": "{\"MetaData\": {\"MMSI\": 273277180, \"MMSI_String\": 273277180, \"ShipName\": \"SOGLASIYE           \", \"latitude\": 55.14068, \"longitude\": 10.99107, \"time_utc\": \"2026-11-30 19:01:06.224714123 +0000 UTC\"}, \"MessageType\": \"PositionReport\", \"Message\": {\"PositionReport\": {\"MessageID\": 1, \"RepeatIndicator\": 0, \"UserID\": 273277180, \"Valid\": true, \"NavigationalStatus\": 4, \"RateOfTurn\": 16, \"Sog\": 11.8, \"PositionAccuracy\": false, \"Longitude\": 10.991066666666667, \"Latitude\": 55.14068333333333, \"Cog\": 355, \"TrueHeading\": 1, \"Timestamp\": 5, \"SpecialManoeuvreIndicator\": 0, \"Spare\": 0, \"Raim\": false, \"CommunicationState\": 98535}}}",
-   "position_messages": 22,
-   "vessels_heard": 0,
-   "sanctioned_heard": 17,
-   "encounter_observations": 37,
-   "qualified_encounters_total": 0,
-   "errors": 0
-  },
   {
    "started": "2026-11-30T19:34:36Z",
    "seconds": 600,
@@ -1977,6 +1964,24 @@
    "qualified_encounters_total": 0,
    "errors": 0,
    "regional_errors": 0
+  },
+  {
+   "started": "2026-12-07T13:44:31Z",
+   "seconds": 3600,
+   "static_messages": 77239,
+   "static_with_imo": 52552,
+   "position_sample": "{\"MessageType\": \"PositionReport\", \"MetaData\": {\"MMSI\": 273353940, \"latitude\": 59.771983, \"longitude\": 28.443427}, \"Message\": {\"PositionReport\": {\"Sog\": 0.1}}, \"_feed\": \"fi\"}",
+   "position_messages": 19,
+   "finland_messages": 13460,
+   "norway_messages": "feed off",
+   "watchlist_heard": 0,
+   "sanctioned_heard": 64,
+   "spoofed_positions_dropped": {},
+   "spoofed_reports_ignored_by_detector": 19378,
+   "encounter_observations": 141,
+   "qualified_encounters_total": 0,
+   "errors": 0,
+   "regional_errors": 0
   }
  ],
  "vessels": {
@@ -2033,15 +2038,8 @@
    "name_broadcast": "TSIRKON",
    "destination": "BALTIC SEA FOR ORDER",
    "draught_m": 7.9,
-   "static_heard": "2026-12-07T13:41:25Z",
+   "static_heard": "2026-12-07T14:34:39Z",
    "track": [
-    {
-     "t": "2026-12-05T14:56:11Z",
-     "lat": 59.752,
-     "lon": 24.7251,
-     "src": "fi",
-     "sog": 13.1
-    },
     {
      "t": "2026-12-05T15:06:12Z",
      "lat": 59.7597,
@@ -2450,9 +2448,16 @@
      "lon": 25.6758,
      "src": "fi",
      "sog": 0.3
+    },
+    {
+     "t": "2026-12-07T13:48:57Z",
+     "lat": 59.8336,
+     "lon": 25.6767,
+     "src": "fi",
+     "sog": 1.0
     }
    ],
-   "last_heard": "2026-12-07T13:41:25Z"
+   "last_heard": "2026-12-07T14:36:58Z"
   },
   "9741724": {
    "group": "sanctioned",
@@ -2742,43 +2747,8 @@
    "name_broadcast": "CAMEL",
    "destination": "UST-LUGA",
    "draught_m": 8.2,
-   "static_heard": "2026-12-07T13:39:32Z",
+   "static_heard": "2026-12-07T14:39:40Z",
    "track": [
-    {
-     "t": "2026-12-05T01:21:12Z",
-     "lat": 60.0318,
-     "lon": 27.0662,
-     "src": "fi",
-     "sog": 0.0
-    },
-    {
-     "t": "2026-12-05T02:24:07Z",
-     "lat": 60.0316,
-     "lon": 27.0673,
-     "src": "fi",
-     "sog": 0.1
-    },
-    {
-     "t": "2026-12-05T03:24:11Z",
-     "lat": 60.0317,
-     "lon": 27.0667,
-     "src": "fi",
-     "sog": 0.0
-    },
-    {
-     "t": "2026-12-05T04:24:11Z",
-     "lat": 60.032,
-     "lon": 27.067,
-     "src": "fi",
-     "sog": 0.0
-    },
-    {
-     "t": "2026-12-05T05:27:13Z",
-     "lat": 60.0312,
-     "lon": 27.068,
-     "src": "fi",
-     "sog": 0.0
-    },
     {
      "t": "2026-12-05T06:30:06Z",
      "lat": 60.0311,
@@ -3162,9 +3132,44 @@
      "lon": 27.1279,
      "src": "fi",
      "sog": 6.5
+    },
+    {
+     "t": "2026-12-07T13:43:24Z",
+     "lat": 60.005,
+     "lon": 27.1684,
+     "src": "fi",
+     "sog": 6.3
+    },
+    {
+     "t": "2026-12-07T13:59:24Z",
+     "lat": 60.0108,
+     "lon": 27.219,
+     "src": "fi",
+     "sog": 6.7
+    },
+    {
+     "t": "2026-12-07T14:09:34Z",
+     "lat": 60.0179,
+     "lon": 27.2542,
+     "src": "fi",
+     "sog": 6.7
+    },
+    {
+     "t": "2026-12-07T14:19:34Z",
+     "lat": 60.0275,
+     "lon": 27.2862,
+     "src": "fi",
+     "sog": 6.7
+    },
+    {
+     "t": "2026-12-07T14:29:36Z",
+     "lat": 60.0374,
+     "lon": 27.3182,
+     "src": "fi",
+     "sog": 6.5
     }
    ],
-   "last_heard": "2026-12-07T13:39:24Z"
+   "last_heard": "2026-12-07T14:39:35Z"
   },
   "1010703": {
    "group": "sanctioned",
@@ -3182,7 +3187,7 @@
    "name_broadcast": "TANGO",
    "destination": "ES PMI",
    "draught_m": 3.7,
-   "static_heard": "2026-12-07T13:35:51Z",
+   "static_heard": "2026-12-07T14:17:54Z",
    "track": [
     {
      "t": "2026-12-04T10:47:46Z",
@@ -3545,7 +3550,7 @@
      "src": "static"
     }
    ],
-   "last_heard": "2026-12-07T13:35:51Z"
+   "last_heard": "2026-12-07T14:17:54Z"
   },
   "9378620": {
    "group": "sanctioned",
@@ -3565,7 +3570,7 @@
    "name_broadcast": "REGLAMENT",
    "destination": "FOR ORDERS",
    "draught_m": 7.4,
-   "static_heard": "2026-12-07T13:39:32Z",
+   "static_heard": "2026-12-07T14:04:34Z",
    "track": [
     {
      "t": "2026-12-04T07:05:49Z",
@@ -3985,7 +3990,7 @@
      "sog": 0.0
     }
    ],
-   "last_heard": "2026-12-07T13:38:29Z"
+   "last_heard": "2026-12-07T14:38:27Z"
   },
   "8817693": {
    "group": "sanctioned",
@@ -4003,7 +4008,7 @@
    "name_broadcast": "ALBATROS 1",
    "destination": "TURKIYE",
    "draught_m": 4.8,
-   "static_heard": "2026-12-07T13:34:48Z",
+   "static_heard": "2026-12-07T13:52:48Z",
    "track": [
     {
      "t": "2026-11-30T18:34:25Z",
@@ -4132,7 +4137,7 @@
      "src": "static"
     }
    ],
-   "last_heard": "2026-12-07T13:34:48Z"
+   "last_heard": "2026-12-07T13:52:48Z"
   },
   "9436006": {
    "group": "sanctioned",
@@ -4153,15 +4158,8 @@
    "name_broadcast": "GUSTAV",
    "destination": "RULED",
    "draught_m": 8.5,
-   "static_heard": "2026-12-07T13:19:30Z",
+   "static_heard": "2026-12-07T13:44:31Z",
    "track": [
-    {
-     "t": "2026-12-06T01:07:49Z",
-     "lat": 60.0509,
-     "lon": 27.3506,
-     "src": "fi",
-     "sog": 11.5
-    },
     {
      "t": "2026-12-06T01:17:50Z",
      "lat": 60.0672,
@@ -4574,9 +4572,16 @@
      "lon": 29.3268,
      "src": "fi",
      "sog": 0.4
+    },
+    {
+     "t": "2026-12-07T13:40:48Z",
+     "lat": 60.1046,
+     "lon": 29.327,
+     "src": "fi",
+     "sog": 0.3
     }
    ],
-   "last_heard": "2026-12-07T13:19:43Z"
+   "last_heard": "2026-12-07T14:34:44Z"
   },
   "8862935": {
    "group": "sanctioned",
@@ -4595,7 +4600,7 @@
    "name_broadcast": "SANRAYZ",
    "destination": "TR TUZ",
    "draught_m": 2.5,
-   "static_heard": "2026-12-07T13:38:30Z",
+   "static_heard": "2026-12-07T14:32:30Z",
    "track": [
     {
      "t": "2026-12-03T23:15:39Z",
@@ -4958,7 +4963,7 @@
      "src": "static"
     }
    ],
-   "last_heard": "2026-12-07T13:38:30Z"
+   "last_heard": "2026-12-07T14:32:30Z"
   },
   "9275763": {
    "group": "sanctioned",
@@ -5017,7 +5022,7 @@
    "name_broadcast": "MERIDIAN",
    "destination": "RU LED",
    "draught_m": 9.0,
-   "static_heard": "2026-12-07T12:44:25Z",
+   "static_heard": "2026-12-07T13:59:33Z",
    "track": [
     {
      "t": "2026-12-04T22:21:02Z",
@@ -5843,7 +5848,7 @@
    "name_broadcast": "JIN HUI",
    "destination": "BALTIC SEA",
    "draught_m": 6.9,
-   "static_heard": "2026-12-07T13:27:17Z",
+   "static_heard": "2026-12-07T14:09:18Z",
    "track": [
     {
      "t": "2026-12-03T08:33:09Z",
@@ -6206,7 +6211,7 @@
      "src": "static"
     }
    ],
-   "last_heard": "2026-12-07T13:27:17Z"
+   "last_heard": "2026-12-07T14:09:18Z"
   },
   "9323376": {
    "group": "sanctioned",
@@ -6226,14 +6231,8 @@
    "name_broadcast": "CHARIOT TIDE",
    "destination": "TR MER",
    "draught_m": 8.2,
-   "static_heard": "2026-12-07T12:04:41Z",
+   "static_heard": "2026-12-07T13:46:49Z",
    "track": [
-    {
-     "t": "2026-12-04T01:37:57Z",
-     "lat": 36.7736,
-     "lon": 34.7533,
-     "src": "static"
-    },
     {
      "t": "2026-12-04T03:26:04Z",
      "lat": 36.7736,
@@ -6587,9 +6586,15 @@
      "lat": 36.7294,
      "lon": 34.7681,
      "src": "static"
+    },
+    {
+     "t": "2026-12-07T13:46:49Z",
+     "lat": 36.7282,
+     "lon": 34.7677,
+     "src": "static"
     }
    ],
-   "last_heard": "2026-12-07T12:04:41Z"
+   "last_heard": "2026-12-07T13:46:49Z"
   },
   "9296377": {
    "group": "sanctioned",
@@ -6758,14 +6763,8 @@
    "name_broadcast": "TANZANIT",
    "destination": "TUZLA",
    "draught_m": 8.5,
-   "static_heard": "2026-12-07T09:05:02Z",
+   "static_heard": "2026-12-07T14:36:01Z",
    "track": [
-    {
-     "t": "2026-12-04T15:57:47Z",
-     "lat": 40.8433,
-     "lon": 29.2724,
-     "src": "static"
-    },
     {
      "t": "2026-12-04T17:06:34Z",
      "lat": 40.8433,
@@ -7155,9 +7154,16 @@
      "lon": 29.2723,
      "src": "position",
      "sog": 0.0
+    },
+    {
+     "t": "2026-12-07T14:31:55Z",
+     "lat": 40.8433,
+     "lon": 29.2723,
+     "src": "position",
+     "sog": 0.0
     }
    ],
-   "last_heard": "2026-12-07T13:28:57Z"
+   "last_heard": "2026-12-07T14:36:01Z"
   },
   "9266475": {
    "group": "sanctioned",
@@ -7537,15 +7543,8 @@
    "name_broadcast": "NEFRIT",
    "destination": "RU ULU",
    "draught_m": 8.0,
-   "static_heard": "2026-12-07T13:39:32Z",
+   "static_heard": "2026-12-07T14:39:40Z",
    "track": [
-    {
-     "t": "2026-12-04T05:20:41Z",
-     "lat": 60.1637,
-     "lon": 27.928,
-     "src": "fi",
-     "sog": 9.9
-    },
     {
      "t": "2026-12-04T05:30:01Z",
      "lat": 60.1574,
@@ -7958,9 +7957,16 @@
      "lon": 28.4285,
      "src": "fi",
      "sog": 0.4
+    },
+    {
+     "t": "2026-12-07T14:29:34Z",
+     "lat": 59.868,
+     "lon": 28.4275,
+     "src": "fi",
+     "sog": 0.9
     }
    ],
-   "last_heard": "2026-12-07T13:39:31Z"
+   "last_heard": "2026-12-07T14:39:34Z"
   },
   "9387279": {
    "group": "sanctioned",
@@ -7981,7 +7987,7 @@
    "name_broadcast": "ETHERA",
    "destination": "FOR ORDERS",
    "draught_m": 7.2,
-   "static_heard": "2026-12-07T13:41:18Z",
+   "static_heard": "2026-12-07T14:23:17Z",
    "track": [
     {
      "t": "2026-12-04T12:53:17Z",
@@ -8344,7 +8350,7 @@
      "src": "static"
     }
    ],
-   "last_heard": "2026-12-07T13:41:18Z",
+   "last_heard": "2026-12-07T14:23:17Z",
    "iran": true
   },
   "9308821": {
@@ -8365,15 +8371,8 @@
    "name_broadcast": "BERRA",
    "destination": "UST_LUGA",
    "draught_m": 8.0,
-   "static_heard": "2026-12-07T13:19:41Z",
+   "static_heard": "2026-12-07T13:44:31Z",
    "track": [
-    {
-     "t": "2026-12-03T08:13:25Z",
-     "lat": 59.9585,
-     "lon": 28.5196,
-     "src": "fi",
-     "sog": 1.3
-    },
     {
      "t": "2026-12-03T09:02:05Z",
      "lat": 59.9773,
@@ -8771,9 +8770,16 @@
      "lat": 59.8227,
      "lon": 28.4221,
      "src": "static"
+    },
+    {
+     "t": "2026-12-07T14:30:40Z",
+     "lat": 59.823,
+     "lon": 28.4215,
+     "src": "fi",
+     "sog": 0.3
     }
    ],
-   "last_heard": "2026-12-07T13:19:41Z"
+   "last_heard": "2026-12-07T14:30:40Z"
   },
   "8711289": {
    "group": "sanctioned",
@@ -8791,7 +8797,7 @@
    "name_broadcast": "RZK CONSTANTA",
    "destination": "RU LED",
    "draught_m": 7.1,
-   "static_heard": "2026-12-07T12:44:25Z",
+   "static_heard": "2026-12-07T13:44:31Z",
    "track": [
     {
      "t": "2026-12-06T12:54:40Z",
@@ -9234,7 +9240,7 @@
    "name_broadcast": "ODIN",
    "destination": "RULED=RUULU=RULED",
    "draught_m": 6.2,
-   "static_heard": "2026-12-07T12:44:25Z",
+   "static_heard": "2026-12-07T13:44:31Z",
    "track": [
     {
      "t": "2026-12-03T18:35:13Z",
@@ -9656,7 +9662,7 @@
    "name_broadcast": "SAPNA",
    "destination": "SGSIN",
    "draught_m": 15.3,
-   "static_heard": "2026-12-07T12:44:25Z",
+   "static_heard": "2026-12-07T13:44:31Z",
    "track": [
     {
      "t": "2026-12-06T09:08:59Z",
@@ -10094,50 +10100,8 @@
    "name_broadcast": "MIKHAIL LOMONOSOV",
    "destination": "RULED",
    "draught_m": 5.2,
-   "static_heard": "2026-12-07T13:39:32Z",
+   "static_heard": "2026-12-07T14:39:40Z",
    "track": [
-    {
-     "t": "2026-12-07T03:08:44Z",
-     "lat": 59.0779,
-     "lon": 21.743,
-     "src": "fi",
-     "sog": 10.9
-    },
-    {
-     "t": "2026-12-07T03:43:35Z",
-     "lat": 59.143,
-     "lon": 21.9106,
-     "src": "fi",
-     "sog": 10.9
-    },
-    {
-     "t": "2026-12-07T04:05:45Z",
-     "lat": 59.1849,
-     "lon": 22.0132,
-     "src": "fi",
-     "sog": 10.8
-    },
-    {
-     "t": "2026-12-07T04:22:05Z",
-     "lat": 59.2153,
-     "lon": 22.0887,
-     "src": "fi",
-     "sog": 10.9
-    },
-    {
-     "t": "2026-12-07T04:30:46Z",
-     "lat": 59.2315,
-     "lon": 22.1288,
-     "src": "fi",
-     "sog": 10.7
-    },
-    {
-     "t": "2026-12-07T04:37:24Z",
-     "lat": 59.2434,
-     "lon": 22.1601,
-     "src": "fi",
-     "sog": 10.9
-    },
     {
      "t": "2026-12-07T04:47:46Z",
      "lat": 59.2624,
@@ -10514,9 +10478,51 @@
      "lon": 24.8728,
      "src": "fi",
      "sog": 9.2
+    },
+    {
+     "t": "2026-12-07T13:43:26Z",
+     "lat": 59.7742,
+     "lon": 24.9175,
+     "src": "fi",
+     "sog": 9.3
+    },
+    {
+     "t": "2026-12-07T13:54:26Z",
+     "lat": 59.7805,
+     "lon": 24.9727,
+     "src": "fi",
+     "sog": 9.2
+    },
+    {
+     "t": "2026-12-07T14:04:24Z",
+     "lat": 59.7856,
+     "lon": 25.0228,
+     "src": "fi",
+     "sog": 9.3
+    },
+    {
+     "t": "2026-12-07T14:14:35Z",
+     "lat": 59.7904,
+     "lon": 25.0742,
+     "src": "fi",
+     "sog": 9.2
+    },
+    {
+     "t": "2026-12-07T14:24:35Z",
+     "lat": 59.7952,
+     "lon": 25.1242,
+     "src": "fi",
+     "sog": 9.1
+    },
+    {
+     "t": "2026-12-07T14:34:34Z",
+     "lat": 59.8,
+     "lon": 25.1734,
+     "src": "fi",
+     "sog": 9.0
     }
    ],
-   "last_heard": "2026-12-07T13:39:26Z"
+   "last_heard": "2026-12-07T14:39:34Z"
   },
   "9398046": {
    "group": "sanctioned",
@@ -10633,7 +10639,7 @@
    "name_broadcast": "ANATOLY KOLODKIN",
    "destination": "RU ULU",
    "draught_m": 13.6,
-   "static_heard": "2026-12-07T13:39:32Z",
+   "static_heard": "2026-12-07T14:39:40Z",
    "track": [
     {
      "t": "2026-12-04T14:35:48Z",
@@ -11074,15 +11080,8 @@
    "name_broadcast": "GELIOS",
    "destination": "FOR ORDERS",
    "draught_m": 15.0,
-   "static_heard": "2026-12-07T13:39:32Z",
+   "static_heard": "2026-12-07T14:39:40Z",
    "track": [
-    {
-     "t": "2026-12-03T14:25:35Z",
-     "lat": 59.8473,
-     "lon": 28.4021,
-     "src": "position",
-     "sog": 0.9
-    },
     {
      "t": "2026-12-03T15:26:58Z",
      "lat": 59.8468,
@@ -11495,9 +11494,16 @@
      "lon": 28.628,
      "src": "fi",
      "sog": 0.0
+    },
+    {
+     "t": "2026-12-07T14:08:04Z",
+     "lat": 59.9016,
+     "lon": 28.628,
+     "src": "fi",
+     "sog": 0.0
     }
    ],
-   "last_heard": "2026-12-07T13:35:01Z"
+   "last_heard": "2026-12-07T14:37:04Z"
   },
   "9255672": {
    "group": "sanctioned",
@@ -11518,15 +11524,8 @@
    "name_broadcast": "LEBRE",
    "destination": "RUULU",
    "draught_m": 8.3,
-   "static_heard": "2026-12-07T13:24:30Z",
+   "static_heard": "2026-12-07T14:39:40Z",
    "track": [
-    {
-     "t": "2026-12-04T18:17:43Z",
-     "lat": 60.0175,
-     "lon": 28.6521,
-     "src": "fi",
-     "sog": 0.8
-    },
     {
      "t": "2026-12-04T19:17:51Z",
      "lat": 60.0245,
@@ -11938,9 +11937,16 @@
      "lon": 28.6645,
      "src": "fi",
      "sog": 0.7
+    },
+    {
+     "t": "2026-12-07T13:54:32Z",
+     "lat": 59.9317,
+     "lon": 28.6649,
+     "src": "fi",
+     "sog": 0.4
     }
    ],
-   "last_heard": "2026-12-07T13:39:22Z"
+   "last_heard": "2026-12-07T14:38:48Z"
   },
   "9577082": {
    "group": "sanctioned",
@@ -12218,22 +12224,8 @@
    "name_broadcast": "SPESSARTIN",
    "destination": "EGSUZ",
    "draught_m": 15.0,
-   "static_heard": "2026-12-07T13:28:39Z",
+   "static_heard": "2026-12-07T14:40:41Z",
    "track": [
-    {
-     "t": "2026-12-05T13:10:54Z",
-     "lat": 59.2065,
-     "lon": 21.7697,
-     "src": "fi",
-     "sog": 11.6
-    },
-    {
-     "t": "2026-12-05T13:20:53Z",
-     "lat": 59.1869,
-     "lon": 21.7199,
-     "src": "fi",
-     "sog": 11.6
-    },
     {
      "t": "2026-12-05T13:30:53Z",
      "lat": 59.1674,
@@ -12628,9 +12620,21 @@
      "lat": 54.8527,
      "lon": 10.8358,
      "src": "static"
+    },
+    {
+     "t": "2026-12-07T13:58:50Z",
+     "lat": 54.9216,
+     "lon": 10.876,
+     "src": "static"
+    },
+    {
+     "t": "2026-12-07T14:40:41Z",
+     "lat": 55.0239,
+     "lon": 10.9927,
+     "src": "static"
     }
    ],
-   "last_heard": "2026-12-07T13:28:39Z"
+   "last_heard": "2026-12-07T14:40:41Z"
   },
   "9339337": {
    "group": "sanctioned",
@@ -13041,15 +13045,8 @@
    "name_broadcast": "RYMO",
    "destination": "EETLL",
    "draught_m": 8.1,
-   "static_heard": "2026-12-07T13:39:32Z",
+   "static_heard": "2026-12-07T14:39:40Z",
    "track": [
-    {
-     "t": "2026-12-04T23:26:46Z",
-     "lat": 59.9012,
-     "lon": 26.0695,
-     "src": "fi",
-     "sog": 0.1
-    },
     {
      "t": "2026-12-05T00:26:49Z",
      "lat": 59.9015,
@@ -13462,9 +13459,16 @@
      "lon": 26.0715,
      "src": "fi",
      "sog": 0.9
+    },
+    {
+     "t": "2026-12-07T14:09:02Z",
+     "lat": 59.9045,
+     "lon": 26.071,
+     "src": "fi",
+     "sog": 0.8
     }
    ],
-   "last_heard": "2026-12-07T13:39:02Z"
+   "last_heard": "2026-12-07T14:39:03Z"
   },
   "9290335": {
    "group": "sanctioned",
@@ -13484,15 +13488,8 @@
    "name_broadcast": "DOZOR",
    "destination": "RU VYS",
    "draught_m": 14.9,
-   "static_heard": "2026-12-07T13:39:32Z",
+   "static_heard": "2026-12-07T14:34:39Z",
    "track": [
-    {
-     "t": "2026-12-04T18:41:55Z",
-     "lat": 60.3271,
-     "lon": 28.0328,
-     "src": "fi",
-     "sog": 1.2
-    },
     {
      "t": "2026-12-04T19:18:05Z",
      "lat": 60.3273,
@@ -13905,9 +13902,16 @@
      "lon": 28.0342,
      "src": "fi",
      "sog": 0.0
+    },
+    {
+     "t": "2026-12-07T13:48:01Z",
+     "lat": 60.3271,
+     "lon": 28.0343,
+     "src": "fi",
+     "sog": 0.0
     }
    ],
-   "last_heard": "2026-12-07T13:36:00Z",
+   "last_heard": "2026-12-07T14:39:00Z",
    "spoof_rejected": 21,
    "spoof_last": "2026-12-07T04:32:41Z"
   },
@@ -13930,15 +13934,8 @@
    "name_broadcast": "SAGA",
    "destination": "RUMMK>>RUULU",
    "draught_m": 7.8,
-   "static_heard": "2026-12-07T13:39:32Z",
+   "static_heard": "2026-12-07T14:39:40Z",
    "track": [
-    {
-     "t": "2026-12-04T23:07:15Z",
-     "lat": 59.9221,
-     "lon": 28.6642,
-     "src": "fi",
-     "sog": 0.8
-    },
     {
      "t": "2026-12-05T00:07:16Z",
      "lat": 59.923,
@@ -14351,9 +14348,16 @@
      "lon": 28.6646,
      "src": "fi",
      "sog": 1.4
+    },
+    {
+     "t": "2026-12-07T13:56:36Z",
+     "lat": 59.9233,
+     "lon": 28.665,
+     "src": "fi",
+     "sog": 1.2
     }
    ],
-   "last_heard": "2026-12-07T13:38:35Z"
+   "last_heard": "2026-12-07T14:36:52Z"
   },
   "9332028": {
    "group": "sanctioned",
@@ -15707,22 +15711,8 @@
    "name_broadcast": "NOVAM",
    "destination": "RU ULU",
    "draught_m": 7.5,
-   "static_heard": "2026-12-07T12:59:27Z",
+   "static_heard": "2026-12-07T14:39:40Z",
    "track": [
-    {
-     "t": "2026-12-05T18:16:48Z",
-     "lat": 58.9665,
-     "lon": 20.8125,
-     "src": "fi",
-     "sog": 2.7
-    },
-    {
-     "t": "2026-12-05T18:51:48Z",
-     "lat": 58.9809,
-     "lon": 20.8341,
-     "src": "fi",
-     "sog": 1.8
-    },
     {
      "t": "2026-12-05T19:31:58Z",
      "lat": 58.9945,
@@ -16128,9 +16118,23 @@
      "lon": 20.851,
      "src": "fi",
      "sog": 2.2
+    },
+    {
+     "t": "2026-12-07T13:43:07Z",
+     "lat": 59.0089,
+     "lon": 20.8729,
+     "src": "fi",
+     "sog": 2.2
+    },
+    {
+     "t": "2026-12-07T14:14:28Z",
+     "lat": 59.0218,
+     "lon": 20.9017,
+     "src": "fi",
+     "sog": 2.2
     }
    ],
-   "last_heard": "2026-12-07T13:39:27Z"
+   "last_heard": "2026-12-07T14:39:38Z"
   },
   "9472634": {
    "group": "sanctioned",
@@ -16150,15 +16154,8 @@
    "name_broadcast": "GESSONIT",
    "destination": "UST LUGA",
    "draught_m": 14.2,
-   "static_heard": "2026-12-07T13:19:30Z",
+   "static_heard": "2026-12-07T14:19:36Z",
    "track": [
-    {
-     "t": "2026-12-05T02:14:14Z",
-     "lat": 59.9225,
-     "lon": 28.6354,
-     "src": "fi",
-     "sog": 0.1
-    },
     {
      "t": "2026-12-05T04:42:35Z",
      "lat": 59.9231,
@@ -16570,9 +16567,16 @@
      "lon": 28.4198,
      "src": "fi",
      "sog": 0.1
+    },
+    {
+     "t": "2026-12-07T13:47:34Z",
+     "lat": 59.8333,
+     "lon": 28.4196,
+     "src": "fi",
+     "sog": 0.0
     }
    ],
-   "last_heard": "2026-12-07T13:37:12Z"
+   "last_heard": "2026-12-07T14:36:07Z"
   },
   "9382712": {
    "group": "sanctioned",
@@ -16592,15 +16596,8 @@
    "name_broadcast": "MALVA",
    "destination": "PRIMORSK",
    "draught_m": 7.2,
-   "static_heard": "2026-12-07T13:29:31Z",
+   "static_heard": "2026-12-07T14:34:39Z",
    "track": [
-    {
-     "t": "2026-12-04T17:36:20Z",
-     "lat": 59.9284,
-     "lon": 28.6621,
-     "src": "fi",
-     "sog": 0.4
-    },
     {
      "t": "2026-12-04T18:42:22Z",
      "lat": 59.9288,
@@ -17013,9 +17010,16 @@
      "lon": 28.7306,
      "src": "fi",
      "sog": 0.0
+    },
+    {
+     "t": "2026-12-07T14:38:24Z",
+     "lat": 60.3207,
+     "lon": 28.7306,
+     "src": "fi",
+     "sog": 0.0
     }
    ],
-   "last_heard": "2026-12-07T13:35:24Z"
+   "last_heard": "2026-12-07T14:38:24Z"
   },
   "9304356": {
    "group": "sanctioned",
@@ -18261,15 +18265,8 @@
    "name_broadcast": "BOLTARIS",
    "destination": "UST LUGA",
    "draught_m": 8.6,
-   "static_heard": "2026-12-07T13:17:49Z",
+   "static_heard": "2026-12-07T13:44:31Z",
    "track": [
-    {
-     "t": "2026-12-04T12:06:44Z",
-     "lat": 60.1666,
-     "lon": 27.9179,
-     "src": "fi",
-     "sog": 12.6
-    },
     {
      "t": "2026-12-04T12:16:43Z",
      "lat": 60.1574,
@@ -18682,9 +18679,16 @@
      "lon": 28.4064,
      "src": "fi",
      "sog": 0.3
+    },
+    {
+     "t": "2026-12-07T14:05:55Z",
+     "lat": 59.8013,
+     "lon": 28.4059,
+     "src": "fi",
+     "sog": 0.5
     }
    ],
-   "last_heard": "2026-12-07T13:38:55Z"
+   "last_heard": "2026-12-07T14:38:55Z"
   },
   "9109081": {
    "group": "sanctioned",
@@ -19114,7 +19118,7 @@
    "name_broadcast": "ANGELUS LUCIS",
    "destination": "PRIMORSK",
    "draught_m": 13.0,
-   "static_heard": "2026-12-07T13:19:30Z",
+   "static_heard": "2026-12-07T14:39:40Z",
    "track": [
     {
      "t": "2026-12-01T06:50:49Z",
@@ -19972,7 +19976,7 @@
    "name_broadcast": "NERO",
    "destination": "PORT SAID EG",
    "draught_m": 15.0,
-   "static_heard": "2026-12-07T12:44:25Z",
+   "static_heard": "2026-12-07T13:44:31Z",
    "track": [
     {
      "t": "2026-12-06T15:50:04Z",
@@ -20702,15 +20706,8 @@
     "GIATSINT"
    ],
    "name_broadcast": "GIATSINT",
-   "static_heard": "2026-12-07T13:32:05Z",
+   "static_heard": "2026-12-07T14:38:16Z",
    "track": [
-    {
-     "t": "2026-12-04T22:14:06Z",
-     "lat": 40.8488,
-     "lon": 29.267,
-     "src": "position",
-     "sog": 0.0
-    },
     {
      "t": "2026-12-04T23:14:11Z",
      "lat": 40.8489,
@@ -21118,9 +21115,16 @@
      "lat": 40.8488,
      "lon": 29.267,
      "src": "static"
+    },
+    {
+     "t": "2026-12-07T14:33:34Z",
+     "lat": 40.8488,
+     "lon": 29.267,
+     "src": "position",
+     "sog": 0.0
     }
    ],
-   "last_heard": "2026-12-07T13:32:05Z",
+   "last_heard": "2026-12-07T14:44:24Z",
    "destination": "DE MALLORCA"
   },
   "9288746": {
@@ -21611,7 +21615,7 @@
    "name_broadcast": "AMAZON",
    "destination": "EGPSD",
    "draught_m": 14.9,
-   "static_heard": "2026-12-07T12:44:25Z",
+   "static_heard": "2026-12-07T13:44:31Z",
    "track": [
     {
      "t": "2026-12-06T08:08:56Z",
@@ -22047,15 +22051,8 @@
    "name_broadcast": "ZEVEN",
    "destination": "GULF OF FINLAND",
    "draught_m": 8.2,
-   "static_heard": "2026-12-07T13:39:32Z",
+   "static_heard": "2026-12-07T14:19:36Z",
    "track": [
-    {
-     "t": "2026-12-04T18:02:46Z",
-     "lat": 60.1764,
-     "lon": 27.74,
-     "src": "fi",
-     "sog": 13.7
-    },
     {
      "t": "2026-12-04T18:07:46Z",
      "lat": 60.1819,
@@ -22466,9 +22463,16 @@
      "lon": 28.425,
      "src": "fi",
      "sog": 0.2
+    },
+    {
+     "t": "2026-12-07T13:42:45Z",
+     "lat": 59.8533,
+     "lon": 28.4242,
+     "src": "fi",
+     "sog": 0.1
     }
    ],
-   "last_heard": "2026-12-07T13:38:24Z"
+   "last_heard": "2026-12-07T14:39:31Z"
   },
   "9377779": {
    "group": "sanctioned",
@@ -23372,15 +23376,8 @@
    "name_broadcast": "VULKAN",
    "destination": "RUPRI",
    "draught_m": 7.7,
-   "static_heard": "2026-12-07T13:39:32Z",
+   "static_heard": "2026-12-07T14:39:40Z",
    "track": [
-    {
-     "t": "2026-12-06T07:18:44Z",
-     "lat": 59.9689,
-     "lon": 28.4907,
-     "src": "fi",
-     "sog": 9.6
-    },
     {
      "t": "2026-12-06T07:28:34Z",
      "lat": 59.9484,
@@ -23793,9 +23790,16 @@
      "lon": 28.7039,
      "src": "fi",
      "sog": 0.4
+    },
+    {
+     "t": "2026-12-07T13:56:46Z",
+     "lat": 60.3317,
+     "lon": 28.7114,
+     "src": "fi",
+     "sog": 0.0
     }
    ],
-   "last_heard": "2026-12-07T13:39:29Z"
+   "last_heard": "2026-12-07T14:38:45Z"
   },
   "9412995": {
    "group": "sanctioned",
@@ -23918,7 +23922,7 @@
    "name_broadcast": "OSANA",
    "destination": "UST-LUGA",
    "draught_m": 14.6,
-   "static_heard": "2026-12-07T12:44:25Z",
+   "static_heard": "2026-12-07T14:04:34Z",
    "track": [
     {
      "t": "2026-12-02T12:59:21Z",
@@ -24260,9 +24264,16 @@
      "lon": 28.4122,
      "src": "fi",
      "sog": 0.9
+    },
+    {
+     "t": "2026-12-07T13:54:04Z",
+     "lat": 59.8137,
+     "lon": 28.412,
+     "src": "fi",
+     "sog": 1.3
     }
    ],
-   "last_heard": "2026-12-07T11:00:14Z"
+   "last_heard": "2026-12-07T14:36:12Z"
   },
   "8724779": {
    "group": "sanctioned",
@@ -24281,7 +24292,7 @@
    "name_broadcast": "VANINO",
    "destination": "UST-LUGA",
    "draught_m": 3.9,
-   "static_heard": "2026-12-07T12:44:25Z",
+   "static_heard": "2026-12-07T14:38:56Z",
    "track": [
     {
      "t": "2026-12-02T13:01:01Z",
@@ -24522,9 +24533,16 @@
      "lon": 28.4436,
      "src": "fi",
      "sog": 0.0
+    },
+    {
+     "t": "2026-12-07T14:19:14Z",
+     "lat": 59.7719,
+     "lon": 28.4436,
+     "src": "fi",
+     "sog": 0.0
     }
    ],
-   "last_heard": "2026-12-07T13:36:48Z",
+   "last_heard": "2026-12-07T14:39:39Z",
    "spoof_rejected": 6
   },
   "8821761": {
@@ -24545,7 +24563,7 @@
    "name_broadcast": "NIMBUS SPB",
    "destination": "RU ULU",
    "draught_m": 5.6,
-   "static_heard": "2026-12-07T12:44:25Z",
+   "static_heard": "2026-12-07T13:44:31Z",
    "track": [
     {
      "t": "2026-12-06T07:04:08Z",
@@ -25517,15 +25535,8 @@
    "name_broadcast": "IZUMRUD",
    "destination": "PRIMORSK",
    "draught_m": 8.0,
-   "static_heard": "2026-12-07T13:39:32Z",
+   "static_heard": "2026-12-07T14:39:40Z",
    "track": [
-    {
-     "t": "2026-12-05T00:23:05Z",
-     "lat": 59.8532,
-     "lon": 25.9276,
-     "src": "fi",
-     "sog": 0.0
-    },
     {
      "t": "2026-12-05T01:26:05Z",
      "lat": 59.8536,
@@ -25933,9 +25944,16 @@
      "lon": 25.9319,
      "src": "fi",
      "sog": 0.7
+    },
+    {
+     "t": "2026-12-07T14:14:29Z",
+     "lat": 59.855,
+     "lon": 25.9326,
+     "src": "fi",
+     "sog": 0.2
     }
    ],
-   "last_heard": "2026-12-07T13:38:31Z"
+   "last_heard": "2026-12-07T14:38:32Z"
   },
   "9337901": {
    "group": "sanctioned",
@@ -26389,7 +26407,7 @@
    "name_broadcast": "BIRTHE THERESI",
    "destination": "SPB",
    "draught_m": 4.1,
-   "static_heard": "2026-12-07T13:35:22Z",
+   "static_heard": "2026-12-07T14:31:25Z",
    "track": [
     {
      "t": "2026-12-02T12:41:45Z",
@@ -26615,9 +26633,15 @@
      "lat": 59.9133,
      "lon": 30.2285,
      "src": "static"
+    },
+    {
+     "t": "2026-12-07T14:31:25Z",
+     "lat": 59.9134,
+     "lon": 30.2285,
+     "src": "static"
     }
    ],
-   "last_heard": "2026-12-07T13:35:22Z"
+   "last_heard": "2026-12-07T14:31:25Z"
   },
   "9253234": {
    "group": "sanctioned",
@@ -27053,15 +27077,8 @@
    "name_broadcast": "BOBCAT",
    "destination": "RUVYS",
    "draught_m": 15.0,
-   "static_heard": "2026-12-07T13:34:32Z",
+   "static_heard": "2026-12-07T14:39:40Z",
    "track": [
-    {
-     "t": "2026-12-05T11:17:07Z",
-     "lat": 60.3364,
-     "lon": 28.6995,
-     "src": "fi",
-     "sog": 0.0
-    },
     {
      "t": "2026-12-05T12:20:10Z",
      "lat": 60.3364,
@@ -27474,9 +27491,16 @@
      "lon": 28.0464,
      "src": "fi",
      "sog": 0.0
+    },
+    {
+     "t": "2026-12-07T13:42:17Z",
+     "lat": 60.3369,
+     "lon": 28.0465,
+     "src": "fi",
+     "sog": 0.0
     }
    ],
-   "last_heard": "2026-12-07T13:39:17Z",
+   "last_heard": "2026-12-07T14:37:34Z",
    "spoof_rejected": 10,
    "spoof_last": "2026-12-07T05:22:56Z"
   },
@@ -27913,7 +27937,7 @@
    "name_broadcast": "OPHELIA",
    "destination": "PRIMORSK",
    "draught_m": 5.2,
-   "static_heard": "2026-12-07T12:44:25Z",
+   "static_heard": "2026-12-07T13:44:31Z",
    "track": [
     {
      "t": "2026-12-02T13:53:16Z",
@@ -28441,15 +28465,8 @@
    "name_broadcast": "KEMEROVO",
    "destination": "FOR ORDER",
    "draught_m": 8.5,
-   "static_heard": "2026-12-07T13:39:32Z",
+   "static_heard": "2026-12-07T14:39:40Z",
    "track": [
-    {
-     "t": "2026-12-05T06:50:07Z",
-     "lat": 59.993,
-     "lon": 26.7444,
-     "src": "fi",
-     "sog": 12.7
-    },
     {
      "t": "2026-12-05T07:00:07Z",
      "lat": 59.9875,
@@ -28862,9 +28879,16 @@
      "lon": 27.0938,
      "src": "fi",
      "sog": 0.5
+    },
+    {
+     "t": "2026-12-07T14:08:00Z",
+     "lat": 60.0426,
+     "lon": 27.0932,
+     "src": "fi",
+     "sog": 0.6
     }
    ],
-   "last_heard": "2026-12-07T13:37:58Z"
+   "last_heard": "2026-12-07T14:37:56Z"
   },
   "9306562": {
    "group": "sanctioned",
@@ -29399,36 +29423,8 @@
    "name_broadcast": "SHABDIS",
    "destination": "RUBNK",
    "draught_m": 11.6,
-   "static_heard": "2026-12-07T13:14:29Z",
+   "static_heard": "2026-12-07T14:39:40Z",
    "track": [
-    {
-     "t": "2026-12-07T07:38:21Z",
-     "lat": 59.9794,
-     "lon": 26.5173,
-     "src": "fi",
-     "sog": 16.2
-    },
-    {
-     "t": "2026-12-07T07:48:27Z",
-     "lat": 59.9905,
-     "lon": 26.6044,
-     "src": "fi",
-     "sog": 16.3
-    },
-    {
-     "t": "2026-12-07T07:53:32Z",
-     "lat": 59.9956,
-     "lon": 26.6487,
-     "src": "fi",
-     "sog": 16.3
-    },
-    {
-     "t": "2026-12-07T07:58:32Z",
-     "lat": 59.9965,
-     "lon": 26.6935,
-     "src": "fi",
-     "sog": 16.2
-    },
     {
      "t": "2026-12-07T08:03:32Z",
      "lat": 59.9938,
@@ -29820,9 +29816,37 @@
      "lon": 29.254,
      "src": "fi",
      "sog": 8.1
+    },
+    {
+     "t": "2026-12-07T13:42:48Z",
+     "lat": 60.0272,
+     "lon": 29.3127,
+     "src": "fi",
+     "sog": 6.9
+    },
+    {
+     "t": "2026-12-07T13:53:35Z",
+     "lat": 60.0263,
+     "lon": 29.3564,
+     "src": "fi",
+     "sog": 8.7
+    },
+    {
+     "t": "2026-12-07T14:03:44Z",
+     "lat": 60.05,
+     "lon": 29.3736,
+     "src": "fi",
+     "sog": 10.5
+    },
+    {
+     "t": "2026-12-07T14:14:57Z",
+     "lat": 60.0696,
+     "lon": 29.3724,
+     "src": "fi",
+     "sog": 5.7
     }
    ],
-   "last_heard": "2026-12-07T13:33:09Z"
+   "last_heard": "2026-12-07T14:14:57Z"
   },
   "9832547": {
    "group": "sanctioned",
@@ -29985,50 +30009,8 @@
    "name_broadcast": "FLANDRIA",
    "destination": "RULED",
    "draught_m": 5.4,
-   "static_heard": "2026-12-07T13:39:32Z",
+   "static_heard": "2026-12-07T14:29:38Z",
    "track": [
-    {
-     "t": "2026-12-07T04:07:37Z",
-     "lat": 59.2981,
-     "lon": 22.3643,
-     "src": "fi",
-     "sog": 10.6
-    },
-    {
-     "t": "2026-12-07T04:17:39Z",
-     "lat": 59.3166,
-     "lon": 22.412,
-     "src": "fi",
-     "sog": 11.0
-    },
-    {
-     "t": "2026-12-07T04:27:41Z",
-     "lat": 59.3354,
-     "lon": 22.4595,
-     "src": "fi",
-     "sog": 11.0
-    },
-    {
-     "t": "2026-12-07T04:37:41Z",
-     "lat": 59.354,
-     "lon": 22.5071,
-     "src": "fi",
-     "sog": 11.0
-    },
-    {
-     "t": "2026-12-07T04:47:51Z",
-     "lat": 59.3726,
-     "lon": 22.5562,
-     "src": "fi",
-     "sog": 11.1
-    },
-    {
-     "t": "2026-12-07T04:57:53Z",
-     "lat": 59.391,
-     "lon": 22.605,
-     "src": "fi",
-     "sog": 11.1
-    },
     {
      "t": "2026-12-07T05:07:55Z",
      "lat": 59.4038,
@@ -30404,9 +30386,51 @@
      "lon": 25.7571,
      "src": "fi",
      "sog": 11.7
+    },
+    {
+     "t": "2026-12-07T13:49:30Z",
+     "lat": 59.8697,
+     "lon": 25.8187,
+     "src": "fi",
+     "sog": 11.8
+    },
+    {
+     "t": "2026-12-07T13:59:32Z",
+     "lat": 59.8804,
+     "lon": 25.88,
+     "src": "fi",
+     "sog": 11.6
+    },
+    {
+     "t": "2026-12-07T14:09:34Z",
+     "lat": 59.891,
+     "lon": 25.9407,
+     "src": "fi",
+     "sog": 11.6
+    },
+    {
+     "t": "2026-12-07T14:19:35Z",
+     "lat": 59.902,
+     "lon": 26.0009,
+     "src": "fi",
+     "sog": 11.4
+    },
+    {
+     "t": "2026-12-07T14:29:37Z",
+     "lat": 59.9123,
+     "lon": 26.062,
+     "src": "fi",
+     "sog": 11.5
+    },
+    {
+     "t": "2026-12-07T14:39:39Z",
+     "lat": 59.9205,
+     "lon": 26.127,
+     "src": "fi",
+     "sog": 12.3
     }
    ],
-   "last_heard": "2026-12-07T13:39:32Z"
+   "last_heard": "2026-12-07T14:39:39Z"
   },
   "9388780": {
    "group": "sanctioned",
@@ -30889,15 +30913,8 @@
    "name_broadcast": "RAUKHTOPAZ",
    "destination": "UST-LUGA",
    "draught_m": 9.0,
-   "static_heard": "2026-12-07T13:39:32Z",
+   "static_heard": "2026-12-07T14:29:38Z",
    "track": [
-    {
-     "t": "2026-12-05T20:36:54Z",
-     "lat": 59.8335,
-     "lon": 25.7046,
-     "src": "fi",
-     "sog": 0.8
-    },
     {
      "t": "2026-12-05T21:36:56Z",
      "lat": 59.8336,
@@ -31310,9 +31327,16 @@
      "lon": 27.0719,
      "src": "fi",
      "sog": 0.2
+    },
+    {
+     "t": "2026-12-07T13:58:25Z",
+     "lat": 60.0237,
+     "lon": 27.0723,
+     "src": "fi",
+     "sog": 0.5
     }
    ],
-   "last_heard": "2026-12-07T13:37:24Z"
+   "last_heard": "2026-12-07T14:37:24Z"
   },
   "9544281": {
    "group": "sanctioned",
@@ -32027,7 +32051,7 @@
    "name_broadcast": "KORSAKOV",
    "destination": "USTLUGA SPB USTLUGA",
    "draught_m": 4.8,
-   "static_heard": "2026-12-07T12:44:25Z",
+   "static_heard": "2026-12-07T14:39:40Z",
    "track": [
     {
      "t": "2026-12-03T05:01:05Z",
@@ -32234,9 +32258,16 @@
      "lon": 28.4434,
      "src": "fi",
      "sog": 0.1
+    },
+    {
+     "t": "2026-12-07T14:23:00Z",
+     "lat": 59.772,
+     "lon": 28.4434,
+     "src": "fi",
+     "sog": 0.1
     }
    ],
-   "last_heard": "2026-12-07T13:21:19Z"
+   "last_heard": "2026-12-07T14:38:39Z"
   },
   "9387255": {
    "group": "sanctioned",
@@ -32975,7 +33006,7 @@
    ],
    "name_broadcast": "KATRAN",
    "destination": "GOF FOR ORDER",
-   "static_heard": "2026-12-07T13:14:29Z",
+   "static_heard": "2026-12-07T13:44:31Z",
    "track": [
     {
      "t": "2026-12-03T07:30:24Z",
@@ -33270,9 +33301,16 @@
      "lon": 29.4006,
      "src": "fi",
      "sog": 0.2
+    },
+    {
+     "t": "2026-12-07T14:33:04Z",
+     "lat": 60.0388,
+     "lon": 29.4003,
+     "src": "fi",
+     "sog": 0.4
     }
    ],
-   "last_heard": "2026-12-07T13:00:01Z"
+   "last_heard": "2026-12-07T14:33:04Z"
   },
   "9256602": {
    "group": "sanctioned",
@@ -33881,7 +33919,7 @@
    "name_broadcast": "G ROSSINI",
    "destination": "RU  SPB",
    "draught_m": 3.9,
-   "static_heard": "2026-12-07T13:27:22Z",
+   "static_heard": "2026-12-07T14:17:13Z",
    "track": [
     {
      "t": "2026-12-03T11:30:47Z",
@@ -34038,9 +34076,15 @@
      "lat": 59.9089,
      "lon": 30.2301,
      "src": "static"
+    },
+    {
+     "t": "2026-12-07T13:51:22Z",
+     "lat": 59.9089,
+     "lon": 30.2301,
+     "src": "static"
     }
    ],
-   "last_heard": "2026-12-07T13:27:22Z"
+   "last_heard": "2026-12-07T14:17:13Z"
   },
   "8920579": {
    "group": "sanctioned",
@@ -34059,7 +34103,7 @@
    "name_broadcast": "NAVIK",
    "destination": "RU ULU",
    "draught_m": 5.5,
-   "static_heard": "2026-12-07T12:59:27Z",
+   "static_heard": "2026-12-07T14:14:36Z",
    "track": [
     {
      "t": "2026-12-03T14:24:39Z",
@@ -34608,7 +34652,7 @@
    "name_broadcast": "VASILY LANOVOY",
    "destination": "RU LED FOR ORDER",
    "draught_m": 8.6,
-   "static_heard": "2026-12-07T12:44:25Z",
+   "static_heard": "2026-12-07T13:44:31Z",
    "track": [
     {
      "t": "2026-12-03T15:36:12Z",
@@ -36124,50 +36168,8 @@
    "name_broadcast": "AVIOR",
    "destination": "RU ULU",
    "draught_m": 6.8,
-   "static_heard": "2026-12-07T13:39:32Z",
+   "static_heard": "2026-12-07T14:39:40Z",
    "track": [
-    {
-     "t": "2026-12-05T06:15:02Z",
-     "lat": 60.5432,
-     "lon": 28.3868,
-     "src": "fi",
-     "sog": 0.4
-    },
-    {
-     "t": "2026-12-05T07:15:12Z",
-     "lat": 60.5427,
-     "lon": 28.3875,
-     "src": "fi",
-     "sog": 0.1
-    },
-    {
-     "t": "2026-12-05T08:15:21Z",
-     "lat": 60.5426,
-     "lon": 28.3876,
-     "src": "fi",
-     "sog": 0.0
-    },
-    {
-     "t": "2026-12-05T09:15:31Z",
-     "lat": 60.543,
-     "lon": 28.3874,
-     "src": "fi",
-     "sog": 0.1
-    },
-    {
-     "t": "2026-12-05T10:15:32Z",
-     "lat": 60.5428,
-     "lon": 28.3877,
-     "src": "fi",
-     "sog": 0.1
-    },
-    {
-     "t": "2026-12-05T11:15:41Z",
-     "lat": 60.5429,
-     "lon": 28.3875,
-     "src": "fi",
-     "sog": 0.0
-    },
     {
      "t": "2026-12-05T12:20:25Z",
      "lat": 60.5432,
@@ -36545,9 +36547,51 @@
      "lon": 28.3487,
      "src": "fi",
      "sog": 11.2
+    },
+    {
+     "t": "2026-12-07T13:49:26Z",
+     "lat": 60.059,
+     "lon": 28.3933,
+     "src": "fi",
+     "sog": 11.3
+    },
+    {
+     "t": "2026-12-07T13:59:25Z",
+     "lat": 60.0488,
+     "lon": 28.4503,
+     "src": "fi",
+     "sog": 11.5
+    },
+    {
+     "t": "2026-12-07T14:09:26Z",
+     "lat": 60.0413,
+     "lon": 28.5118,
+     "src": "fi",
+     "sog": 11.4
+    },
+    {
+     "t": "2026-12-07T14:19:35Z",
+     "lat": 60.0335,
+     "lon": 28.5734,
+     "src": "fi",
+     "sog": 11.2
+    },
+    {
+     "t": "2026-12-07T14:29:34Z",
+     "lat": 60.0095,
+     "lon": 28.6135,
+     "src": "fi",
+     "sog": 11.3
+    },
+    {
+     "t": "2026-12-07T14:39:26Z",
+     "lat": 59.9839,
+     "lon": 28.647,
+     "src": "fi",
+     "sog": 11.3
     }
    ],
-   "last_heard": "2026-12-07T13:39:25Z",
+   "last_heard": "2026-12-07T14:39:26Z",
    "spoof_rejected": 2
   },
   "9282481": {
@@ -36601,71 +36645,8 @@
    "name_broadcast": "ASTERI",
    "destination": "BALTIC SEA FOR ORDER",
    "draught_m": 6.7,
-   "static_heard": "2026-12-07T13:43:49Z",
+   "static_heard": "2026-12-07T14:39:40Z",
    "track": [
-    {
-     "t": "2026-12-07T06:38:15Z",
-     "lat": 59.1017,
-     "lon": 21.8162,
-     "src": "fi",
-     "sog": 13.7
-    },
-    {
-     "t": "2026-12-07T06:48:15Z",
-     "lat": 59.1277,
-     "lon": 21.8706,
-     "src": "fi",
-     "sog": 13.7
-    },
-    {
-     "t": "2026-12-07T06:53:16Z",
-     "lat": 59.1403,
-     "lon": 21.8985,
-     "src": "fi",
-     "sog": 13.7
-    },
-    {
-     "t": "2026-12-07T07:03:15Z",
-     "lat": 59.1645,
-     "lon": 21.9552,
-     "src": "fi",
-     "sog": 13.6
-    },
-    {
-     "t": "2026-12-07T07:08:16Z",
-     "lat": 59.1764,
-     "lon": 21.9836,
-     "src": "fi",
-     "sog": 13.5
-    },
-    {
-     "t": "2026-12-07T07:13:16Z",
-     "lat": 59.1883,
-     "lon": 22.0117,
-     "src": "fi",
-     "sog": 13.4
-    },
-    {
-     "t": "2026-12-07T07:18:16Z",
-     "lat": 59.2002,
-     "lon": 22.0397,
-     "src": "fi",
-     "sog": 13.3
-    },
-    {
-     "t": "2026-12-07T07:23:16Z",
-     "lat": 59.2121,
-     "lon": 22.0673,
-     "src": "fi",
-     "sog": 13.1
-    },
-    {
-     "t": "2026-12-07T07:33:15Z",
-     "lat": 59.2346,
-     "lon": 22.1203,
-     "src": "fi",
-     "sog": 12.6
-    },
     {
      "t": "2026-12-07T07:42:15Z",
      "lat": 59.2551,
@@ -37022,9 +37003,72 @@
      "lon": 24.4888,
      "src": "fi",
      "sog": 13.1
+    },
+    {
+     "t": "2026-12-07T13:49:25Z",
+     "lat": 59.752,
+     "lon": 24.5589,
+     "src": "fi",
+     "sog": 13.2
+    },
+    {
+     "t": "2026-12-07T13:54:25Z",
+     "lat": 59.7565,
+     "lon": 24.5943,
+     "src": "fi",
+     "sog": 13.3
+    },
+    {
+     "t": "2026-12-07T13:59:26Z",
+     "lat": 59.7608,
+     "lon": 24.6302,
+     "src": "fi",
+     "sog": 13.3
+    },
+    {
+     "t": "2026-12-07T14:04:26Z",
+     "lat": 59.7652,
+     "lon": 24.6659,
+     "src": "fi",
+     "sog": 13.2
+    },
+    {
+     "t": "2026-12-07T14:09:26Z",
+     "lat": 59.7693,
+     "lon": 24.7014,
+     "src": "fi",
+     "sog": 13.3
+    },
+    {
+     "t": "2026-12-07T14:14:35Z",
+     "lat": 59.7732,
+     "lon": 24.7386,
+     "src": "fi",
+     "sog": 13.4
+    },
+    {
+     "t": "2026-12-07T14:24:35Z",
+     "lat": 59.7813,
+     "lon": 24.8104,
+     "src": "fi",
+     "sog": 13.2
+    },
+    {
+     "t": "2026-12-07T14:29:35Z",
+     "lat": 59.7858,
+     "lon": 24.8457,
+     "src": "fi",
+     "sog": 13.2
+    },
+    {
+     "t": "2026-12-07T14:34:36Z",
+     "lat": 59.7903,
+     "lon": 24.8805,
+     "src": "fi",
+     "sog": 12.4
     }
    ],
-   "last_heard": "2026-12-07T13:43:49Z"
+   "last_heard": "2026-12-07T14:39:36Z"
   },
   "9759666": {
    "group": "sanctioned",
@@ -37820,7 +37864,7 @@
    "name_broadcast": "MANTA",
    "destination": "TR MER",
    "draught_m": 8.2,
-   "static_heard": "2026-12-07T11:56:50Z",
+   "static_heard": "2026-12-07T13:56:50Z",
    "track": [
     {
      "t": "2026-12-04T13:06:32Z",
@@ -38121,9 +38165,15 @@
      "lat": 36.7144,
      "lon": 34.74,
      "src": "static"
+    },
+    {
+     "t": "2026-12-07T13:56:50Z",
+     "lat": 36.7138,
+     "lon": 34.7398,
+     "src": "static"
     }
    ],
-   "last_heard": "2026-12-07T11:56:50Z"
+   "last_heard": "2026-12-07T13:56:50Z"
   },
   "9826902": {
    "group": "sanctioned",
@@ -38145,7 +38195,7 @@
    "name_broadcast": "GALAXY",
    "destination": "RU NJK>RU PGN",
    "draught_m": 9.0,
-   "static_heard": "2026-12-07T13:42:21Z",
+   "static_heard": "2026-12-07T13:54:21Z",
    "track": [
     {
      "t": "2026-12-04T14:03:27Z",
@@ -38424,7 +38474,7 @@
      "src": "static"
     }
    ],
-   "last_heard": "2026-12-07T13:42:21Z"
+   "last_heard": "2026-12-07T13:54:21Z"
   },
   "9142588": {
    "group": "sanctioned",
@@ -39631,14 +39681,8 @@
    "name_broadcast": "DORRY",
    "destination": "BALTIC FOR ORDERS",
    "draught_m": 6.8,
-   "static_heard": "2026-12-07T12:44:25Z",
+   "static_heard": "2026-12-07T13:44:31Z",
    "track": [
-    {
-     "t": "2026-12-04T23:58:57Z",
-     "lat": 57.5133,
-     "lon": 11.3119,
-     "src": "static"
-    },
     {
      "t": "2026-12-05T00:10:59Z",
      "lat": 57.4874,
@@ -40006,9 +40050,16 @@
      "lon": 20.6519,
      "src": "fi",
      "sog": 8.8
+    },
+    {
+     "t": "2026-12-07T14:29:40Z",
+     "lat": 58.8615,
+     "lon": 21.5144,
+     "src": "fi",
+     "sog": 9.2
     }
    ],
-   "last_heard": "2026-12-07T08:55:39Z"
+   "last_heard": "2026-12-07T14:29:40Z"
   },
   "9385142": {
    "group": "sanctioned",
@@ -40029,7 +40080,7 @@
    "name_broadcast": "ALMOND",
    "destination": "TRMER",
    "draught_m": 11.9,
-   "static_heard": "2026-12-07T13:37:39Z",
+   "static_heard": "2026-12-07T13:55:27Z",
    "track": [
     {
      "t": "2026-12-04T19:30:33Z",
@@ -40354,9 +40405,15 @@
      "lat": 36.7056,
      "lon": 34.746,
      "src": "static"
+    },
+    {
+     "t": "2026-12-07T13:49:42Z",
+     "lat": 36.7046,
+     "lon": 34.7452,
+     "src": "static"
     }
    ],
-   "last_heard": "2026-12-07T13:37:39Z"
+   "last_heard": "2026-12-07T13:55:27Z"
   },
   "9422964": {
    "group": "sanctioned",
@@ -40791,8 +40848,8 @@
    ],
    "name_broadcast": "VITUS BERING",
    "destination": "ANIVA BAY",
-   "draught_m": 7.0,
-   "static_heard": "2026-12-07T09:07:52Z",
+   "draught_m": 7.3,
+   "static_heard": "2026-12-07T13:57:33Z",
    "track": [
     {
      "t": "2026-12-04T22:01:57Z",
@@ -41039,9 +41096,15 @@
      "lat": 46.6746,
      "lon": 142.6104,
      "src": "static"
+    },
+    {
+     "t": "2026-12-07T13:57:33Z",
+     "lat": 46.6496,
+     "lon": 142.6461,
+     "src": "static"
     }
    ],
-   "last_heard": "2026-12-07T09:07:52Z"
+   "last_heard": "2026-12-07T13:57:33Z"
   },
   "9969821": {
    "group": "sanctioned",
@@ -42775,7 +42838,7 @@
    "name_broadcast": "MEZEN",
    "destination": "RUMMK",
    "draught_m": 9.6,
-   "static_heard": "2026-12-07T13:18:37Z",
+   "static_heard": "2026-12-07T14:37:11Z",
    "track": [
     {
      "t": "2026-12-05T14:28:40Z",
@@ -43040,9 +43103,21 @@
      "lat": 57.6838,
      "lon": 11.1311,
      "src": "static"
+    },
+    {
+     "t": "2026-12-07T14:00:50Z",
+     "lat": 57.7965,
+     "lon": 10.9582,
+     "src": "static"
+    },
+    {
+     "t": "2026-12-07T14:37:11Z",
+     "lat": 57.8514,
+     "lon": 10.779,
+     "src": "static"
     }
    ],
-   "last_heard": "2026-12-07T13:18:37Z"
+   "last_heard": "2026-12-07T14:37:11Z"
   },
   "9311622": {
    "group": "sanctioned",
@@ -43216,7 +43291,7 @@
    "name_broadcast": "GENNADIY NEVELSKOY",
    "destination": "LUN-A OIL FIELD",
    "draught_m": 7.7,
-   "static_heard": "2026-12-07T13:21:08Z",
+   "static_heard": "2026-12-07T13:52:26Z",
    "track": [
     {
      "t": "2026-12-05T19:09:07Z",
@@ -43337,9 +43412,15 @@
      "lat": 46.5338,
      "lon": 142.7144,
      "src": "static"
+    },
+    {
+     "t": "2026-12-07T13:52:26Z",
+     "lat": 46.4685,
+     "lon": 142.79,
+     "src": "static"
     }
    ],
-   "last_heard": "2026-12-07T13:21:08Z"
+   "last_heard": "2026-12-07T13:52:26Z"
   },
   "9171876": {
    "group": "sanctioned",
@@ -43512,7 +43593,7 @@
    "name_broadcast": "FLINT WIND",
    "destination": "TRMER",
    "draught_m": 8.2,
-   "static_heard": "2026-12-07T13:28:38Z",
+   "static_heard": "2026-12-07T14:04:41Z",
    "track": [
     {
      "t": "2026-12-06T03:55:34Z",
@@ -43675,9 +43756,15 @@
      "lat": 36.7585,
      "lon": 34.6975,
      "src": "static"
+    },
+    {
+     "t": "2026-12-07T14:04:41Z",
+     "lat": 36.777,
+     "lon": 34.6906,
+     "src": "static"
     }
    ],
-   "last_heard": "2026-12-07T13:28:38Z"
+   "last_heard": "2026-12-07T14:04:41Z"
   },
   "9413559": {
    "group": "sanctioned",
@@ -44133,7 +44220,7 @@
    "name_broadcast": "SMYRTOS",
    "destination": "EGPSD",
    "draught_m": 14.6,
-   "static_heard": "2026-12-07T08:58:14Z",
+   "static_heard": "2026-12-07T14:28:14Z",
    "track": [
     {
      "t": "2026-12-06T11:22:09Z",
@@ -44164,9 +44251,15 @@
      "lat": 50.5663,
      "lon": -2.3818,
      "src": "static"
+    },
+    {
+     "t": "2026-12-07T14:28:14Z",
+     "lat": 50.5653,
+     "lon": -2.3814,
+     "src": "static"
     }
    ],
-   "last_heard": "2026-12-07T08:58:14Z"
+   "last_heard": "2026-12-07T14:28:14Z"
   },
   "9283291": {
    "group": "sanctioned",
@@ -44759,16 +44852,22 @@
    "name_broadcast": "TEWEST",
    "destination": "TRMER",
    "draught_m": 11.6,
-   "static_heard": "2026-12-07T09:07:17Z",
+   "static_heard": "2026-12-07T14:20:15Z",
    "track": [
     {
      "t": "2026-12-07T09:07:17Z",
      "lat": 36.5102,
      "lon": 34.6747,
      "src": "static"
+    },
+    {
+     "t": "2026-12-07T14:20:15Z",
+     "lat": 36.6994,
+     "lon": 34.7123,
+     "src": "static"
     }
    ],
-   "last_heard": "2026-12-07T09:07:17Z"
+   "last_heard": "2026-12-07T14:20:15Z"
   },
   "9202053": {
    "group": "sanctioned",
@@ -44833,7 +44932,7 @@
    "name_broadcast": "ORAKUL",
    "destination": "TR TUZLA",
    "draught_m": 6.4,
-   "static_heard": "2026-12-07T13:41:50Z",
+   "static_heard": "2026-12-07T14:36:09Z",
    "track": [
     {
      "t": "2026-12-07T09:44:25Z",
@@ -44854,7 +44953,7 @@
      "src": "static"
     }
    ],
-   "last_heard": "2026-12-07T13:41:50Z"
+   "last_heard": "2026-12-07T14:36:09Z"
   },
   "9297541": {
    "group": "sanctioned",
