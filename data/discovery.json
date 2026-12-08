@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-02",
+ "generated": "2026-12-08",
  "source": {
   "name": "OpenSanctions maritime export",
   "license": "CC BY-NC 4.0",
-  "version": "20261202150307-bjd",
-  "url": "https://data.opensanctions.org/artifacts/maritime/20261202150307-bjd/maritime.csv"
+  "version": "20261207150306-les",
+  "url": "https://data.opensanctions.org/artifacts/maritime/20261207150306-les/maritime.csv"
  },
  "counts": {
-  "vessels_in_file": 9516,
+  "vessels_in_file": 9531,
   "formally_sanctioned": 2019,
   "pipeline_candidates": 349,
   "manual_candidates": 6,
@@ -2187,7 +2187,8 @@
    "datasets": [
     "black_sea_mou_detention",
     "ua_war_sanctions",
-    "tokyo_mou_detention"
+    "tokyo_mou_detention",
+    "ext_tokyo_mou_psc"
    ],
    "aliases": [],
    "first_seen_unsanctioned": "2026-11-30"
@@ -2950,7 +2951,8 @@
     "tag:mare.shadow"
    ],
    "datasets": [
-    "ua_war_sanctions"
+    "ua_war_sanctions",
+    "tokyo_mou_detention"
    ],
    "aliases": [
     "Aegean Angel",
@@ -6701,22 +6703,22 @@
  },
  "diagnostics": {
   "risk_values": {
-   "mare.detained;reg.warn": 623,
-   "mare.detained": 6465,
+   "mare.detained;reg.warn": 619,
+   "mare.detained": 6486,
    "poi": 588,
    "reg.warn": 147,
    "sanction": 2019,
    "mare.shadow;poi": 896,
-   "(none)": 403
+   "(none)": 404
   },
   "top_datasets": {
-   "tokyo_mou_detention": 5686,
-   "ext_tokyo_mou_psc": 4251,
+   "tokyo_mou_detention": 5700,
+   "ext_tokyo_mou_psc": 4266,
    "us_ofac_sdn": 1557,
    "us_trade_csl": 1557,
    "ua_war_sanctions": 1484,
-   "black_sea_mou_detention": 1259,
-   "ext_abuja_mou_psc": 994,
+   "black_sea_mou_detention": 1262,
+   "ext_abuja_mou_psc": 999,
    "eu_journal_sanctions": 733,
    "ca_dfatd_sema_sanctions": 731,
    "eu_sanctions_map": 713,
