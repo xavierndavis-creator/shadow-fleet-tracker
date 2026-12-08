@@ -193,6 +193,8 @@ def handle(msg, state, watch, mmsi_to_imo, t=None, detector=None):
             detector.update(mmsi, t, pos[0], pos[1], imo=imo or None,
                             name=clean(pick(body, "Name") or pick(meta, "ShipName")) or None,
                             ship_type=pick(body, "Type"))
+        if detector is not None and mmsi is not None:
+            detector.static(mmsi, t, pick(body, "MaximumStaticDraught"))
         if imo > 0:
             # Diagnostic: proves the feed's IMO field is being read at all.
             state["_imo_seen"] = state.get("_imo_seen", 0) + 1
@@ -223,7 +225,10 @@ def handle(msg, state, watch, mmsi_to_imo, t=None, detector=None):
             rec["destination"] = dest
         draught = pick(body, "MaximumStaticDraught")
         if isinstance(draught, (int, float)) and draught > 0:
-            rec["draught_m"] = round(float(draught), 1)
+            m = round(float(draught), 1)
+            if rec.get("draught_m") != m:
+                rec["draught_history"] = (rec.get("draught_history", []) + [{"t": iso(t), "m": m}])[-20:]
+            rec["draught_m"] = m
         rec["static_heard"] = iso(t)
         rec.pop("identity_unconfirmed", None)   # the ship itself has now broadcast this IMO number
         if pos:

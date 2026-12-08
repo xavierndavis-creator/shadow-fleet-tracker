@@ -26,6 +26,7 @@ QUALIFY_SPAN_MIN = 20     # first-to-last span needed to qualify
 PORT_KM = 8               # closer than this to a major port counts as port operations
 KEEP_DAYS = 90            # encounters not seen for this long are dropped
 MAX_SAMPLES = 20
+DRAUGHT_FOLLOW_H = 48     # keep recording draught changes this long after two ships part
 TRANSIT_KNOTS = 5         # ships moving faster than this together are passing in traffic, not transferring cargo
 CELL_DEG = 0.05           # grid cell size for neighbour lookups (about 5 km)
 
@@ -83,6 +84,7 @@ class Detector:
         self.cell_of = {}  # mmsi -> cell
         self.new_obs = 0
         self.spoof_skipped = 0
+        self.draughts = {}  # mmsi -> (time, metres) from the latest static broadcast
         self.filters = {}  # mmsi -> spoofing.Filter
         # Re-check stored approaches against the current port list, so a place
         # added later (a shipyard, an anchorage) also clears older leads there.
@@ -150,6 +152,31 @@ class Detector:
                     else:
                         self._record(b_target, other, mmsi, t, o["lat"], o["lon"], d)
 
+    def static(self, mmsi, t, draught):
+        """Note a ship's broadcast draught. A change during or soon after an approach is
+        the best free sign that cargo moved: the ship giving oil rises, the one taking it sinks."""
+        if mmsi is None or not isinstance(draught, (int, float)) or draught <= 0:
+            return
+        mmsi, m = int(mmsi), round(float(draught), 1)
+        old = self.draughts.get(mmsi)
+        self.draughts[mmsi] = (t, m)
+        if old and old[1] == m:
+            return
+        for e in self.encounters.values():
+            if (t - parse(e["last_seen"])).total_seconds() > DRAUGHT_FOLLOW_H * 3600:
+                continue
+            for side in ("target", "other"):
+                if e[side].get("mmsi") == mmsi:
+                    self._draught(e, side, t, m)
+
+    @staticmethod
+    def _draught(e, side, t, m):
+        h = e.setdefault("draughts", {}).setdefault(side, [])
+        if h and h[-1]["m"] == m:
+            return
+        h.append({"t": iso(t), "m": m})
+        del h[:-10]
+
     def _status(self, info):
         imo = info.get("imo")
         if imo in self.targets:
@@ -186,6 +213,9 @@ class Detector:
         pk, pname = self.ports.nearest(lat, lon)
         e["port_km"] = None if pk is None else round(pk, 1)
         e["port_name"] = pname
+        for side, mm in (("target", target_mmsi), ("other", other_mmsi)):
+            if mm in self.draughts:
+                self._draught(e, side, *self.draughts[mm])
         self._qualify(e)
         self.new_obs += 1
 

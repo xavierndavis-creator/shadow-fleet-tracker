@@ -521,6 +521,21 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
       (n.eu + n.med > others.length / 2 ? ' Most of what the map shows live is Russia\'s shadow fleet, because the free feeds cover European waters far better than the Gulf, where Iran\'s fleet trades.' : '');
   }
   // Possible ship-to-ship transfers detected by the listener (unreviewed leads).
+  const draftText = (e, side) => {
+    const h = (e.draughts || {})[side] || [];
+    if (!h.length) return '';
+    const a = h[0].m, b = h[h.length - 1].m;
+    if (h.length === 1 || a === b) return 'Draft ' + b + ' m';
+    return 'Draft ' + a + ' m to ' + b + ' m (' + (b < a ? 'lighter' : 'deeper') + ')';
+  };
+  const cargoText = (e) => {
+    const d = e.draughts || {}, t = d.target || [], o = d.other || [];
+    if (t.length < 2 || o.length < 2) return '';
+    const dt = t[t.length - 1].m - t[0].m, dO = o[o.length - 1].m - o[0].m;
+    if (dt < -0.5 && dO > 0.5) return 'Drafts moved in opposite directions, consistent with cargo moving from the listed ship to the other ship.';
+    if (dt > 0.5 && dO < -0.5) return 'Drafts moved in opposite directions, consistent with cargo moving from the other ship to the listed ship.';
+    return '';
+  };
   const encLayer = L.layerGroup();
   try {
     const encs = await get('data/encounters.json');
@@ -531,6 +546,8 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
         el('div', (e.target.name || 'IMO ' + e.target.imo) + ' (listed) and ' + (e.other.name || 'MMSI ' + e.other.mmsi)),
         el('div', e.obs + ' reports, closest ' + Math.round(e.min_km * 1000) + ' m'),
         el('div', stamp(e.first_seen) + ' to ' + stamp(e.last_seen)));
+      for (const [side, nm] of [['target', e.target.name], ['other', e.other.name || 'Other ship']]) if (draftText(e, side)) box.append(el('div', nm + ': ' + draftText(e, side)));
+      if (cargoText(e)) box.append(el('div', cargoText(e)));
       const a = el('a', 'Details on the discovery page');
       a.href = 'discovery.html#en-h';
       box.append(a);

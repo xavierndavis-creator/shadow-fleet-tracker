@@ -136,7 +136,7 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
 
 <section aria-labelledby="en-h">
   <h2 id="en-h">Possible ship-to-ship transfers (unreviewed)</h2>
-  <p class="muted">Times the listener heard a sanctioned or watchlist ship within 400 metres of a tanker or gas carrier, repeatedly over at least 20 minutes, more than 8 km from a major port, and not moving faster than 5 knots together (ships passing in a channel are traffic, not a transfer). Positions that GPS spoofing places on land, or that would need an impossible speed, are dropped first. Two tankers holding position side by side at sea is the classic sign of a cargo transfer, but anchorages, bunkering and repairs have the same look in AIS data. Each row is a lead to check against satellite imagery and ownership records, not a finding about either ship.</p>
+  <p class="muted">Times the listener heard a sanctioned or watchlist ship within 400 metres of a tanker or gas carrier, repeatedly over at least 20 minutes, more than 8 km from a major port, and not moving faster than 5 knots together (ships passing in a channel are traffic, not a transfer). Positions that GPS spoofing places on land, or that would need an impossible speed, are dropped first. Each ship's broadcast draft (how deep it sits in the water) is recorded during the approach and for two days after: a listed ship that rises while the other ship sinks is the clearest sign in free data that cargo actually moved, though crews do not always update the figure. Two tankers holding position side by side at sea is the classic sign of a cargo transfer, but anchorages, bunkering and repairs have the same look in AIS data. Each row is a lead to check against satellite imagery and ownership records, not a finding about either ship.</p>
   <div class="scroll"><table>
     <thead><tr><th>Listed ship</th><th>Other ship</th><th>Other ship status</th><th>Seen</th><th>Reports</th><th>Closest</th><th>Nearest major port</th><th>Check</th></tr></thead>
     <tbody id="enc"></tbody>
@@ -326,6 +326,21 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
   let encs = {encounters: []};
   try { const r = await fetch('data/encounters.json?v=' + Date.now()); if (r.ok) encs = await r.json(); } catch (e) {}
   const all = encs.encounters || [];
+  const draftText = (e, side) => {
+    const h = (e.draughts || {})[side] || [];
+    if (!h.length) return '';
+    const a = h[0].m, b = h[h.length - 1].m;
+    if (h.length === 1 || a === b) return 'Draft ' + b + ' m';
+    return 'Draft ' + a + ' m to ' + b + ' m (' + (b < a ? 'lighter' : 'deeper') + ')';
+  };
+  const cargoText = (e) => {
+    const d = e.draughts || {}, t = d.target || [], o = d.other || [];
+    if (t.length < 2 || o.length < 2) return '';
+    const dt = t[t.length - 1].m - t[0].m, dO = o[o.length - 1].m - o[0].m;
+    if (dt < -0.5 && dO > 0.5) return 'Drafts moved in opposite directions, consistent with cargo moving from the listed ship to the other ship.';
+    if (dt > 0.5 && dO < -0.5) return 'Drafts moved in opposite directions, consistent with cargo moving from the other ship to the listed ship.';
+    return '';
+  };
   const q = all.filter((e) => e.qualified);
   const stamp = (s) => s ? new Date(s).toLocaleString('en-GB', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'UTC'}) + ' UTC' : '';
   const statusText = {sanctioned: 'Also sanctioned', watch: 'On this tracker', watchlist: 'On a shadow fleet watchlist', none: 'Not listed'};
@@ -335,8 +350,11 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
     tgt.append(el('b', e.target.name || ('IMO ' + e.target.imo)), document.createTextNode(' (IMO ' + e.target.imo + ')'));
     if (e.target.name_broadcast && e.target.name_broadcast !== e.target.name) tgt.append(el('div', 'Broadcasting as ' + e.target.name_broadcast, 'muted'));
     if (e.target.iran) tgt.append(el('div', 'Iran-linked on the U.S. Treasury list', 'muted'));
+    if (draftText(e, 'target')) tgt.append(el('div', draftText(e, 'target'), 'muted'));
+    if (cargoText(e)) tgt.append(el('div', cargoText(e)));
     const oth = el('td');
     oth.append(el('b', e.other.name || 'Unnamed'), document.createTextNode(e.other.imo ? ' (IMO ' + e.other.imo + ')' : ' (MMSI ' + e.other.mmsi + ')'));
+    if (draftText(e, 'other')) oth.append(el('div', draftText(e, 'other'), 'muted'));
     const check = el('td', null, 'nw');
     const dayIso = (e.last_seen || '').slice(0, 10);
     check.append(link('Satellite', 'https://browser.dataspace.copernicus.eu/?zoom=14&lat=' + e.lat + '&lng=' + e.lon +
