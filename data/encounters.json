@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T06:47:07Z",
+ "generated": "2026-12-08T07:47:15Z",
  "rules": {
   "within_km": 0.4,
   "max_skew_min": 10,
@@ -21,5 +21,53 @@
    "position on land (GPS spoofing)": 82
   }
  },
- "encounters": []
+ "encounters": [
+  {
+   "id": "9337327-9724673",
+   "target": {
+    "imo": "9337327",
+    "name": "West Horizon",
+    "group": "sanctioned",
+    "sanctioned_by": [
+     "ca_dfatd_sema_sanctions",
+     "gb_fcdo_sanctions"
+    ],
+    "mmsi": 667002062,
+    "iran": false,
+    "name_broadcast": "TEWEST"
+   },
+   "other": {
+    "mmsi": 249744000,
+    "imo": "9724673",
+    "name": "PANTHERLIGHT",
+    "type": 89,
+    "status": "none"
+   },
+   "first_seen": "2026-12-08T07:02:38Z",
+   "last_seen": "2026-12-08T07:47:03Z",
+   "obs": 2,
+   "min_km": 0.066,
+   "samples": [
+    {
+     "t": "2026-12-08T07:02:38Z",
+     "lat": 36.7692,
+     "lon": 34.7311,
+     "km": 0.066
+    },
+    {
+     "t": "2026-12-08T07:47:03Z",
+     "lat": 36.7692,
+     "lon": 34.7311,
+     "km": 0.066
+    }
+   ],
+   "lat": 36.7692,
+   "lon": 34.7311,
+   "port_km": 8.6,
+   "port_name": "Mersin",
+   "span_min": 44,
+   "qualified": true,
+   "not_qualified_because": []
+  }
+ ]
 }
