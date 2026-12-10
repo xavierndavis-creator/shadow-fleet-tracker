@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T21:33:51Z",
+ "generated": "2026-12-10T22:34:06Z",
  "rules": {
   "within_km": 0.4,
   "max_skew_min": 10,
@@ -11,17 +11,77 @@
   "spoofed_positions": "dropped"
  },
  "not_published": {
-  "approaches": 597,
+  "approaches": 596,
   "reasons": {
    "near port": 415,
    "other ship not a tanker": 468,
-   "seen once": 195,
-   "short": 241,
+   "seen once": 194,
+   "short": 240,
    "moving in traffic": 20,
    "position on land (GPS spoofing)": 82
   }
  },
  "encounters": [
+  {
+   "id": "9422457-9630028",
+   "target": {
+    "imo": "9422457",
+    "name": "Blossom",
+    "group": "sanctioned",
+    "sanctioned_by": [
+     "ca_dfatd_sema_sanctions",
+     "eu_sanctions_map",
+     "gb_fcdo_sanctions"
+    ],
+    "mmsi": 461000234,
+    "iran": false,
+    "name_broadcast": null
+   },
+   "other": {
+    "mmsi": 461001004,
+    "imo": "9630028",
+    "status": "sanctioned"
+   },
+   "first_seen": "2026-12-10T18:51:05Z",
+   "last_seen": "2026-12-10T22:27:57Z",
+   "obs": 2,
+   "min_km": 0.168,
+   "samples": [
+    {
+     "t": "2026-12-10T18:51:05Z",
+     "lat": 60.4921,
+     "lon": 27.8617,
+     "km": 0.168
+    },
+    {
+     "t": "2026-12-10T22:27:57Z",
+     "lat": 60.4682,
+     "lon": 27.8571,
+     "km": 0.391
+    }
+   ],
+   "lat": 60.4682,
+   "lon": 27.8571,
+   "port_km": 42.5,
+   "port_name": "Vysotsk oil and coal terminals (missing from Natural Earth)",
+   "draughts": {
+    "target": [
+     {
+      "t": "2026-12-10T18:53:22Z",
+      "m": 15.0
+     }
+    ],
+    "other": [
+     {
+      "t": "2026-12-10T18:53:22Z",
+      "m": 9.5
+     }
+    ]
+   },
+   "span_min": 217,
+   "qualified": true,
+   "not_qualified_because": []
+  },
   {
    "id": "9337327-9724673",
    "target": {
