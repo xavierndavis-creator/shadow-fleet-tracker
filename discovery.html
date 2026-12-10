@@ -335,10 +335,15 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
   };
   const cargoText = (e) => {
     const d = e.draughts || {}, t = d.target || [], o = d.other || [];
-    if (t.length < 2 || o.length < 2) return '';
-    const dt = t[t.length - 1].m - t[0].m, dO = o[o.length - 1].m - o[0].m;
+    const ch = (h) => h.length < 2 ? 0 : h[h.length - 1].m - h[0].m;
+    const dt = ch(t), dO = ch(o);
     if (dt < -0.5 && dO > 0.5) return 'Drafts moved in opposite directions, consistent with cargo moving from the listed ship to the other ship.';
     if (dt > 0.5 && dO < -0.5) return 'Drafts moved in opposite directions, consistent with cargo moving from the other ship to the listed ship.';
+    const still = ' The other ship\'s broadcast draft has not changed; crews do not always update it.';
+    if (dO < -0.5 && Math.abs(dt) <= 0.5) return 'The other ship became ' + (-dO).toFixed(1) + ' m lighter while alongside, consistent with it unloading cargo, possibly into the listed ship.' + still.replace('other ship', 'listed ship');
+    if (dO > 0.5 && Math.abs(dt) <= 0.5) return 'The other ship became ' + dO.toFixed(1) + ' m deeper while alongside, consistent with it taking on cargo, possibly from the listed ship.' + still.replace('other ship', 'listed ship');
+    if (dt < -0.5 && Math.abs(dO) <= 0.5) return 'The listed ship became ' + (-dt).toFixed(1) + ' m lighter while alongside, consistent with it unloading cargo, possibly into the other ship.' + still;
+    if (dt > 0.5 && Math.abs(dO) <= 0.5) return 'The listed ship became ' + dt.toFixed(1) + ' m deeper while alongside, consistent with it taking on cargo, possibly from the other ship.' + still;
     return '';
   };
   const q = all.filter((e) => e.qualified);
