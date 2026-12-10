@@ -140,7 +140,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
     <span><i class="dot" style="background:var(--stale)"></i>Heard in the last 7 days (solid)</span>
     <span><i class="dot" style="background:transparent;border:2px solid var(--old)"></i>Last heard more than 7 days ago (hollow)</span>
     <span><i class="dot" style="background:transparent;border:2px dashed var(--muted)"></i>Dashed outline: identity not yet confirmed by the ship's own broadcast</span>
-    <span><i class="dot" style="background:var(--iran);width:8px;height:8px;box-shadow:0 0 0 1.5px var(--ink)"></i>Iran-linked on the U.S. Treasury list, not on the watchlist (ringed)</span>
+    <span><i class="dot" style="background:var(--iran);width:8px;height:8px;box-shadow:0 0 0 1.5px var(--ink)"></i>Listed by the U.S. under an Iran program, not on the watchlist (ringed; many also move Russian oil)</span>
     <span><i class="dot" style="background:var(--other);width:7px;height:7px"></i>Other sanctioned vessel</span>
     <span>Dashed line: more than 24 hours of silence between two points</span>
     <span><i class="dot" style="background:transparent;border:2px solid var(--bad)"></i>Possible ship-to-ship transfer (unreviewed)</span>
@@ -491,6 +491,16 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   const others = Object.entries(heard).filter(([imo, r]) => r.group === 'sanctioned' && !watchedImos.has(imo) && (r.track || []).length);
   const otherLayer = L.layerGroup();
   const oc = css('--other');
+  const LIST_NAMES = {us_ofac_sdn: 'U.S.', eu_sanctions_map: 'EU', eu_fsf: 'EU', gb_fcdo_sanctions: 'UK', gb_hmt_sanctions: 'UK',
+    ca_dfatd_sema_sanctions: 'Canada', au_dfat_sanctions: 'Australia', nz_russia_sanctions: 'New Zealand', ch_seco_sanctions: 'Switzerland', jp_mof_sanctions: 'Japan',
+    ua_war_sanctions: 'Ukraine'};
+  const listNames = (ids) => [...new Set((ids || []).map((d) => LIST_NAMES[d] || d))];
+  // Most Iran-program ships seen near Europe are working the Russian trade: the shadow fleet is one pool of ships.
+  const iranLabel = (ids) => {
+    const others = listNames(ids).filter((n) => n !== 'U.S.');
+    return 'Listed by the U.S. under an Iran sanctions program' +
+      (others.length ? '. Also sanctioned by ' + others.join(', ').replace(/, ([^,]*)$/, ' and $1') + ', whose lists target Russian oil, so it may now be carrying Russian cargo.' : '.');
+  };
   for (const [imo, r] of others) {
     const p = r.track[r.track.length - 1];
     const box = el('div');
@@ -498,12 +508,12 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
       el('div', 'Last heard ' + stamp(r.last_heard)));
     if (r.name_broadcast && r.name_broadcast !== r.list_name) box.append(el('div', 'Broadcasting as ' + r.name_broadcast));
     if (r.destination) box.append(el('div', 'Stated destination: ' + r.destination));
-    box.append(el('div', 'Sanctions lists: ' + ((r.sanctioned_by || []).join(', ') || 'see OpenSanctions')));
+    box.append(el('div', 'Sanctioned by: ' + (listNames(r.sanctioned_by).join(', ') || 'see OpenSanctions')));
     box.append(el('div', 'Identified by the IMO number in its own AIS broadcast.'));
     addNote(box, imo);
     if (r.spoof_rejected) box.append(el('div', r.spoof_rejected + ' reported position' + (r.spoof_rejected === 1 ? '' : 's') + ' dropped as likely GPS spoofing (on land, or an impossible jump).'));
     const dc = r.iran ? css('--iran') : oc;
-    if (r.iran) box.prepend(el('div', 'Iran-linked (U.S. Treasury list)'));
+    if (r.iran) box.prepend(el('div', iranLabel(r.sanctioned_by)));
     // Iran-linked ships carry a light ring so they differ from other vessels by shape, not just colour.
     L.circleMarker([p.lat, p.lon], r.iran ? {radius: 5, color: css('--ink'), weight: 1.5, fillColor: dc, fillOpacity: 0.9}
       : {radius: 4, color: dc, weight: 0, fillColor: dc, fillOpacity: 0.8}).bindPopup(box).addTo(otherLayer);
