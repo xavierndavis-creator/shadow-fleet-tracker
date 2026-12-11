@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T03:35:03Z",
+ "generated": "2026-12-11T04:35:20Z",
  "rules": {
   "within_km": 0.4,
   "max_skew_min": 10,
@@ -11,13 +11,13 @@
   "spoofed_positions": "dropped"
  },
  "not_published": {
-  "approaches": 603,
+  "approaches": 604,
   "reasons": {
-   "near port": 414,
-   "other ship not a tanker": 472,
+   "near port": 415,
+   "other ship not a tanker": 473,
+   "seen once": 199,
+   "short": 248,
    "moving in traffic": 23,
-   "seen once": 198,
-   "short": 247,
    "position on land (GPS spoofing)": 82
   }
  },
@@ -43,9 +43,9 @@
     "status": "sanctioned"
    },
    "first_seen": "2026-12-10T18:51:05Z",
-   "last_seen": "2026-12-10T22:27:57Z",
-   "obs": 2,
-   "min_km": 0.168,
+   "last_seen": "2026-12-11T04:24:24Z",
+   "obs": 5,
+   "min_km": 0.093,
    "samples": [
     {
      "t": "2026-12-10T18:51:05Z",
@@ -58,11 +58,29 @@
      "lat": 60.4682,
      "lon": 27.8571,
      "km": 0.391
+    },
+    {
+     "t": "2026-12-11T03:40:12Z",
+     "lat": 60.4983,
+     "lon": 28.0422,
+     "km": 0.12
+    },
+    {
+     "t": "2026-12-11T03:53:01Z",
+     "lat": 60.5244,
+     "lon": 27.9518,
+     "km": 0.29
+    },
+    {
+     "t": "2026-12-11T04:24:24Z",
+     "lat": 60.4647,
+     "lon": 28.0514,
+     "km": 0.093
     }
    ],
-   "lat": 60.4682,
-   "lon": 27.8571,
-   "port_km": 42.5,
+   "lat": 60.4647,
+   "lon": 28.0514,
+   "port_km": 33.2,
    "port_name": "Vysotsk oil and coal terminals (missing from Natural Earth)",
    "draughts": {
     "target": [
@@ -78,7 +96,7 @@
      }
     ]
    },
-   "span_min": 217,
+   "span_min": 573,
    "qualified": true,
    "not_qualified_because": []
   },
