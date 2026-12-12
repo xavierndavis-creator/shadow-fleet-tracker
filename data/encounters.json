@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T00:38:12Z",
+ "generated": "2026-12-12T01:38:20Z",
  "rules": {
   "within_km": 0.4,
   "max_skew_min": 10,
@@ -11,17 +11,79 @@
   "spoofed_positions": "dropped"
  },
  "not_published": {
-  "approaches": 629,
+  "approaches": 628,
   "reasons": {
    "near port": 430,
    "other ship not a tanker": 492,
    "moving in traffic": 25,
-   "seen once": 211,
-   "short": 261,
+   "seen once": 209,
+   "short": 259,
    "position on land (GPS spoofing)": 82
   }
  },
  "encounters": [
+  {
+   "id": "9422457-9281578",
+   "target": {
+    "imo": "9422457",
+    "name": "Blossom",
+    "group": "sanctioned",
+    "sanctioned_by": [
+     "ca_dfatd_sema_sanctions",
+     "eu_sanctions_map",
+     "gb_fcdo_sanctions"
+    ],
+    "mmsi": 461000234,
+    "iran": false,
+    "name_broadcast": null
+   },
+   "other": {
+    "mmsi": 538010578,
+    "imo": "9281578",
+    "name": "HENDA",
+    "type": 80,
+    "status": "none"
+   },
+   "first_seen": "2026-12-11T06:00:13Z",
+   "last_seen": "2026-12-12T00:40:44Z",
+   "obs": 2,
+   "min_km": 0.229,
+   "samples": [
+    {
+     "t": "2026-12-11T06:00:13Z",
+     "lat": 60.5241,
+     "lon": 27.9435,
+     "km": 0.229
+    },
+    {
+     "t": "2026-12-12T00:40:44Z",
+     "lat": 60.497,
+     "lon": 27.8659,
+     "km": 0.326
+    }
+   ],
+   "lat": 60.497,
+   "lon": 27.8659,
+   "port_km": 40.8,
+   "port_name": "Vysotsk oil and coal terminals (missing from Natural Earth)",
+   "draughts": {
+    "target": [
+     {
+      "t": "2026-12-11T05:35:40Z",
+      "m": 15.0
+     }
+    ],
+    "other": [
+     {
+      "t": "2026-12-11T06:00:48Z",
+      "m": 9.7
+     }
+    ]
+   },
+   "span_min": 1121,
+   "qualified": true,
+   "not_qualified_because": []
+  },
   {
    "id": "9337327-9724673",
    "target": {
