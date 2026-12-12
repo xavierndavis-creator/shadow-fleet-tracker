@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T04:38:52Z",
+ "generated": "2026-12-12T05:39:10Z",
  "rules": {
   "within_km": 0.4,
   "max_skew_min": 10,
@@ -11,17 +11,248 @@
   "spoofed_positions": "dropped"
  },
  "not_published": {
-  "approaches": 632,
+  "approaches": 633,
   "reasons": {
-   "near port": 432,
-   "other ship not a tanker": 495,
+   "near port": 434,
+   "other ship not a tanker": 496,
+   "short": 263,
    "moving in traffic": 26,
-   "seen once": 212,
-   "short": 262,
+   "seen once": 211,
    "position on land (GPS spoofing)": 82
   }
  },
  "encounters": [
+  {
+   "id": "9422457-9630028",
+   "target": {
+    "imo": "9422457",
+    "name": "Blossom",
+    "group": "sanctioned",
+    "sanctioned_by": [
+     "ca_dfatd_sema_sanctions",
+     "eu_sanctions_map",
+     "gb_fcdo_sanctions"
+    ],
+    "mmsi": 461000234,
+    "iran": false,
+    "name_broadcast": null
+   },
+   "other": {
+    "mmsi": 461001004,
+    "imo": "9630028",
+    "status": "sanctioned"
+   },
+   "first_seen": "2026-12-10T18:51:05Z",
+   "last_seen": "2026-12-12T05:19:04Z",
+   "obs": 37,
+   "min_km": 0.031,
+   "samples": [
+    {
+     "t": "2026-12-11T13:26:34Z",
+     "lat": 60.4799,
+     "lon": 28.0534,
+     "km": 0.235
+    },
+    {
+     "t": "2026-12-11T13:46:38Z",
+     "lat": 60.4684,
+     "lon": 27.857,
+     "km": 0.237
+    },
+    {
+     "t": "2026-12-11T13:56:34Z",
+     "lat": 60.4709,
+     "lon": 28.0534,
+     "km": 0.101
+    },
+    {
+     "t": "2026-12-11T14:11:44Z",
+     "lat": 60.5129,
+     "lon": 27.8911,
+     "km": 0.234
+    },
+    {
+     "t": "2026-12-11T14:16:45Z",
+     "lat": 60.4487,
+     "lon": 27.8721,
+     "km": 0.24
+    },
+    {
+     "t": "2026-12-11T14:21:45Z",
+     "lat": 60.4317,
+     "lon": 27.9988,
+     "km": 0.241
+    },
+    {
+     "t": "2026-12-11T14:35:03Z",
+     "lat": 60.4269,
+     "lon": 27.9434,
+     "km": 0.045
+    },
+    {
+     "t": "2026-12-11T14:41:44Z",
+     "lat": 60.5104,
+     "lon": 27.8857,
+     "km": 0.098
+    },
+    {
+     "t": "2026-12-11T14:56:46Z",
+     "lat": 60.4952,
+     "lon": 28.0454,
+     "km": 0.184
+    },
+    {
+     "t": "2026-12-11T15:06:47Z",
+     "lat": 60.5072,
+     "lon": 28.03,
+     "km": 0.18
+    },
+    {
+     "t": "2026-12-11T15:36:07Z",
+     "lat": 60.4735,
+     "lon": 28.0537,
+     "km": 0.033
+    },
+    {
+     "t": "2026-12-11T16:26:53Z",
+     "lat": 60.5075,
+     "lon": 28.0295,
+     "km": 0.18
+    },
+    {
+     "t": "2026-12-11T17:17:03Z",
+     "lat": 60.4374,
+     "lon": 27.8927,
+     "km": 0.236
+    },
+    {
+     "t": "2026-12-11T19:12:24Z",
+     "lat": 60.4453,
+     "lon": 28.0328,
+     "km": 0.249
+    },
+    {
+     "t": "2026-12-11T19:17:25Z",
+     "lat": 60.5101,
+     "lon": 28.0247,
+     "km": 0.242
+    },
+    {
+     "t": "2026-12-11T19:22:28Z",
+     "lat": 60.5137,
+     "lon": 27.8933,
+     "km": 0.379
+    },
+    {
+     "t": "2026-12-11T20:07:34Z",
+     "lat": 60.4827,
+     "lon": 27.857,
+     "km": 0.325
+    },
+    {
+     "t": "2026-12-11T20:41:04Z",
+     "lat": 60.4282,
+     "lon": 27.9297,
+     "km": 0.36
+    },
+    {
+     "t": "2026-12-12T05:03:59Z",
+     "lat": 60.5013,
+     "lon": 27.871,
+     "km": 0.265
+    },
+    {
+     "t": "2026-12-12T05:19:04Z",
+     "lat": 60.5109,
+     "lon": 28.023,
+     "km": 0.398
+    }
+   ],
+   "lat": 60.5109,
+   "lon": 28.023,
+   "port_km": 32.3,
+   "port_name": "Vysotsk oil and coal terminals (missing from Natural Earth)",
+   "draughts": {
+    "target": [
+     {
+      "t": "2026-12-10T18:53:22Z",
+      "m": 15.0
+     }
+    ],
+    "other": [
+     {
+      "t": "2026-12-10T18:53:22Z",
+      "m": 9.5
+     }
+    ]
+   },
+   "span_min": 2068,
+   "qualified": true,
+   "not_qualified_because": []
+  },
+  {
+   "id": "9630028-9281578",
+   "target": {
+    "imo": "9630028",
+    "name": "Perle",
+    "group": "sanctioned",
+    "sanctioned_by": [
+     "ca_dfatd_sema_sanctions",
+     "eu_sanctions_map",
+     "gb_fcdo_sanctions",
+     "us_ofac_sdn"
+    ],
+    "mmsi": 461001004,
+    "iran": false,
+    "name_broadcast": null
+   },
+   "other": {
+    "mmsi": 538010578,
+    "imo": "9281578",
+    "name": "HENDA",
+    "type": 80,
+    "status": "none"
+   },
+   "first_seen": "2026-12-12T01:53:22Z",
+   "last_seen": "2026-12-12T05:18:04Z",
+   "obs": 2,
+   "min_km": 0.109,
+   "samples": [
+    {
+     "t": "2026-12-12T01:53:22Z",
+     "lat": 60.4827,
+     "lon": 28.0529,
+     "km": 0.109
+    },
+    {
+     "t": "2026-12-12T05:18:04Z",
+     "lat": 60.4503,
+     "lon": 28.0397,
+     "km": 0.261
+    }
+   ],
+   "lat": 60.4503,
+   "lon": 28.0397,
+   "port_km": 34.6,
+   "port_name": "Vysotsk oil and coal terminals (missing from Natural Earth)",
+   "draughts": {
+    "target": [
+     {
+      "t": "2026-12-12T01:53:31Z",
+      "m": 9.5
+     }
+    ],
+    "other": [
+     {
+      "t": "2026-12-12T01:43:29Z",
+      "m": 9.7
+     }
+    ]
+   },
+   "span_min": 205,
+   "qualified": true,
+   "not_qualified_because": []
+  },
   {
    "id": "9422457-9281578",
    "target": {
