@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T19:48:35Z",
+ "generated": "2026-12-14T20:48:50Z",
  "rules": {
   "within_km": 0.4,
   "max_skew_min": 10,
@@ -11,91 +11,17 @@
   "spoofed_positions": "dropped"
  },
  "not_published": {
-  "approaches": 699,
+  "approaches": 700,
   "reasons": {
    "near port": 467,
    "other ship not a tanker": 544,
-   "moving in traffic": 32,
+   "moving in traffic": 33,
    "seen once": 239,
    "short": 303,
    "position on land (GPS spoofing)": 82
   }
  },
  "encounters": [
-  {
-   "id": "9413547-9365362",
-   "target": {
-    "imo": "9413547",
-    "name": "Altair",
-    "group": "sanctioned",
-    "sanctioned_by": [
-     "ca_dfatd_sema_sanctions",
-     "eu_sanctions_map",
-     "gb_fcdo_sanctions"
-    ],
-    "mmsi": 461000238,
-    "iran": false,
-    "name_broadcast": null
-   },
-   "other": {
-    "mmsi": 372777000,
-    "imo": "9365362",
-    "name": "WINDAR",
-    "type": 80,
-    "status": "none"
-   },
-   "first_seen": "2026-12-14T17:58:15Z",
-   "last_seen": "2026-12-14T19:43:44Z",
-   "obs": 4,
-   "min_km": 0.067,
-   "samples": [
-    {
-     "t": "2026-12-14T17:58:15Z",
-     "lat": 60.4944,
-     "lon": 27.864,
-     "km": 0.205
-    },
-    {
-     "t": "2026-12-14T18:13:23Z",
-     "lat": 60.518,
-     "lon": 28.0029,
-     "km": 0.069
-    },
-    {
-     "t": "2026-12-14T18:18:23Z",
-     "lat": 60.5039,
-     "lon": 27.8749,
-     "km": 0.067
-    },
-    {
-     "t": "2026-12-14T19:43:44Z",
-     "lat": 60.5027,
-     "lon": 27.8726,
-     "km": 0.124
-    }
-   ],
-   "lat": 60.5027,
-   "lon": 27.8726,
-   "port_km": 40.3,
-   "port_name": "Vysotsk oil and coal terminals (missing from Natural Earth)",
-   "draughts": {
-    "target": [
-     {
-      "t": "2026-12-14T17:58:22Z",
-      "m": 14.4
-     }
-    ],
-    "other": [
-     {
-      "t": "2026-12-14T17:58:22Z",
-      "m": 11.0
-     }
-    ]
-   },
-   "span_min": 105,
-   "qualified": true,
-   "not_qualified_because": []
-  },
   {
    "id": "9422457-9365362",
    "target": {
@@ -119,8 +45,8 @@
     "status": "none"
    },
    "first_seen": "2026-12-14T17:41:58Z",
-   "last_seen": "2026-12-14T19:38:37Z",
-   "obs": 2,
+   "last_seen": "2026-12-14T20:18:46Z",
+   "obs": 3,
    "min_km": 0.174,
    "samples": [
     {
@@ -134,11 +60,17 @@
      "lat": 60.5122,
      "lon": 28.02,
      "km": 0.174
+    },
+    {
+     "t": "2026-12-14T20:18:46Z",
+     "lat": 60.4814,
+     "lon": 28.0531,
+     "km": 0.201
     }
    ],
-   "lat": 60.5122,
-   "lon": 28.02,
-   "port_km": 32.4,
+   "lat": 60.4814,
+   "lon": 28.0531,
+   "port_km": 32.2,
    "port_name": "Vysotsk oil and coal terminals (missing from Natural Earth)",
    "draughts": {
     "target": [
@@ -154,7 +86,7 @@
      }
     ]
    },
-   "span_min": 117,
+   "span_min": 157,
    "qualified": true,
    "not_qualified_because": []
   },
@@ -179,8 +111,8 @@
     "status": "sanctioned"
    },
    "first_seen": "2026-12-13T20:30:14Z",
-   "last_seen": "2026-12-14T19:08:36Z",
-   "obs": 9,
+   "last_seen": "2026-12-14T20:18:46Z",
+   "obs": 10,
    "min_km": 0.033,
    "samples": [
     {
@@ -236,11 +168,17 @@
      "lat": 60.4267,
      "lon": 27.9518,
      "km": 0.056
+    },
+    {
+     "t": "2026-12-14T20:18:46Z",
+     "lat": 60.4822,
+     "lon": 28.0525,
+     "km": 0.095
     }
    ],
-   "lat": 60.4267,
-   "lon": 27.9518,
-   "port_km": 40.1,
+   "lat": 60.4822,
+   "lon": 28.0525,
+   "port_km": 32.2,
    "port_name": "Vysotsk oil and coal terminals (missing from Natural Earth)",
    "draughts": {
     "target": [
@@ -256,7 +194,7 @@
      }
     ]
    },
-   "span_min": 1358,
+   "span_min": 1429,
    "qualified": true,
    "not_qualified_because": []
   },
