@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T10:51:17Z",
+ "generated": "2026-12-15T11:51:29Z",
  "rules": {
   "within_km": 0.4,
   "max_skew_min": 10,
@@ -11,17 +11,77 @@
   "spoofed_positions": "dropped"
  },
  "not_published": {
-  "approaches": 725,
+  "approaches": 726,
   "reasons": {
-   "near port": 476,
-   "other ship not a tanker": 565,
-   "short": 324,
-   "moving in traffic": 35,
+   "near port": 478,
+   "other ship not a tanker": 567,
    "seen once": 257,
+   "short": 325,
+   "moving in traffic": 35,
    "position on land (GPS spoofing)": 82
   }
  },
  "encounters": [
+  {
+   "id": "9797577-9016870",
+   "target": {
+    "imo": "9797577",
+    "name": "BAKHTEMIR",
+    "group": "sanctioned",
+    "sanctioned_by": [
+     "us_ofac_sdn"
+    ],
+    "mmsi": 273418880,
+    "iran": false,
+    "name_broadcast": "BAKHTEMIR"
+   },
+   "other": {
+    "mmsi": 273213390,
+    "imo": "9016870",
+    "name": "AMMOLIT",
+    "type": 80,
+    "status": "none"
+   },
+   "first_seen": "2026-12-15T08:48:31Z",
+   "last_seen": "2026-12-15T11:18:28Z",
+   "obs": 2,
+   "min_km": 0.067,
+   "samples": [
+    {
+     "t": "2026-12-15T08:48:31Z",
+     "lat": 46.6245,
+     "lon": 142.4978,
+     "km": 0.067
+    },
+    {
+     "t": "2026-12-15T11:18:28Z",
+     "lat": 46.6243,
+     "lon": 142.4979,
+     "km": 0.07
+    }
+   ],
+   "lat": 46.6243,
+   "lon": 142.4979,
+   "port_km": 19.9,
+   "port_name": "Korsakov",
+   "draughts": {
+    "other": [
+     {
+      "t": "2026-12-15T08:45:42Z",
+      "m": 5.8
+     }
+    ],
+    "target": [
+     {
+      "t": "2026-12-15T08:48:31Z",
+      "m": 4.2
+     }
+    ]
+   },
+   "span_min": 150,
+   "qualified": true,
+   "not_qualified_because": []
+  },
   {
    "id": "9413547-9365362",
    "target": {
