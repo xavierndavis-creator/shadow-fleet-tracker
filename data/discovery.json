@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-08",
+ "generated": "2026-12-15",
  "source": {
   "name": "OpenSanctions maritime export",
   "license": "CC BY-NC 4.0",
-  "version": "20261207150306-les",
-  "url": "https://data.opensanctions.org/artifacts/maritime/20261207150306-les/maritime.csv"
+  "version": "20261214150305-csh",
+  "url": "https://data.opensanctions.org/artifacts/maritime/20261214150305-csh/maritime.csv"
  },
  "counts": {
-  "vessels_in_file": 9531,
-  "formally_sanctioned": 2019,
-  "pipeline_candidates": 349,
+  "vessels_in_file": 9556,
+  "formally_sanctioned": 2012,
+  "pipeline_candidates": 351,
   "manual_candidates": 6,
   "hits": 0
  },
@@ -3175,6 +3175,28 @@
    "first_seen_unsanctioned": "2026-11-30"
   },
   {
+   "imo": "9171357",
+   "name": "MAYA",
+   "flag": "ga",
+   "mmsi": "",
+   "url": "https://www.opensanctions.org/entities/imo-vsl-9171357",
+   "watchlists": [
+    "ua_war_sanctions",
+    "tag:mare.shadow"
+   ],
+   "datasets": [
+    "ua_war_sanctions",
+    "tokyo_mou_detention"
+   ],
+   "aliases": [
+    "Dev Shakti",
+    "Divine Power",
+    "Dp 7",
+    "Nounou"
+   ],
+   "first_seen_unsanctioned": "2026-12-15"
+  },
+  {
    "imo": "6603177",
    "name": "MEE",
    "flag": "ru",
@@ -4252,8 +4274,7 @@
     "tag:mare.shadow"
    ],
    "datasets": [
-    "ua_war_sanctions",
-    "ext_tokyo_mou_psc"
+    "ua_war_sanctions"
    ],
    "aliases": [
     "Ajax",
@@ -5448,6 +5469,30 @@
     "Flores I"
    ],
    "first_seen_unsanctioned": "2026-11-30"
+  },
+  {
+   "imo": "9248485",
+   "name": "URANUS",
+   "flag": "tz",
+   "mmsi": "",
+   "url": "https://www.opensanctions.org/entities/imo-vsl-9248485",
+   "watchlists": [
+    "ua_war_sanctions",
+    "tag:mare.shadow"
+   ],
+   "datasets": [
+    "ua_war_sanctions"
+   ],
+   "aliases": [
+    "Ads Stratus",
+    "Aztec",
+    "Calliop",
+    "Calliope",
+    "Front Stratus",
+    "Hermes",
+    "Ondina"
+   ],
+   "first_seen_unsanctioned": "2026-12-15"
   },
   {
    "imo": "9297369",
@@ -6696,29 +6741,29 @@
   "started": "2026-12-02",
   "weeks": 1,
   "tracked": 462,
-  "us_added": 0,
-  "still_allied_only": 462,
-  "share_added": 0.0,
-  "median_days": null
+  "us_added": 1,
+  "still_allied_only": 461,
+  "share_added": 0.0022,
+  "median_days": 13
  },
  "diagnostics": {
   "risk_values": {
-   "mare.detained;reg.warn": 619,
-   "mare.detained": 6486,
+   "mare.detained;reg.warn": 621,
+   "mare.detained": 6512,
    "poi": 588,
-   "reg.warn": 147,
-   "sanction": 2019,
+   "reg.warn": 148,
+   "sanction": 2012,
    "mare.shadow;poi": 896,
-   "(none)": 404
+   "(none)": 403
   },
   "top_datasets": {
-   "tokyo_mou_detention": 5700,
-   "ext_tokyo_mou_psc": 4266,
-   "us_ofac_sdn": 1557,
-   "us_trade_csl": 1557,
+   "tokyo_mou_detention": 5725,
+   "ext_tokyo_mou_psc": 4234,
+   "us_ofac_sdn": 1551,
+   "us_trade_csl": 1551,
    "ua_war_sanctions": 1484,
-   "black_sea_mou_detention": 1262,
-   "ext_abuja_mou_psc": 999,
+   "black_sea_mou_detention": 1266,
+   "ext_abuja_mou_psc": 1001,
    "eu_journal_sanctions": 733,
    "ca_dfatd_sema_sanctions": 731,
    "eu_sanctions_map": 713,
@@ -6726,7 +6771,7 @@
    "kp_rusi_reports": 527,
    "abuja_mou_detention": 214,
    "ch_seco_sanctions": 169,
-   "paris_mou_banned": 147,
+   "paris_mou_banned": 148,
    "un_1718_vessels": 58,
    "fr_tresor_gels_avoir": 41,
    "eu_fsf": 2
