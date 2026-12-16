@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T01:53:37Z",
+ "generated": "2026-12-16T02:53:43Z",
  "rules": {
   "within_km": 0.4,
   "max_skew_min": 10,
@@ -14,14 +14,83 @@
   "approaches": 741,
   "reasons": {
    "near port": 483,
-   "other ship not a tanker": 578,
+   "other ship not a tanker": 579,
+   "seen once": 267,
    "short": 335,
-   "seen once": 266,
    "moving in traffic": 34,
    "position on land (GPS spoofing)": 82
   }
  },
  "encounters": [
+  {
+   "id": "9255244-9451707",
+   "target": {
+    "imo": "9255244",
+    "name": "White Condor I",
+    "group": "sanctioned",
+    "sanctioned_by": [
+     "ca_dfatd_sema_sanctions",
+     "ch_seco_sanctions",
+     "eu_sanctions_map",
+     "gb_fcdo_sanctions"
+    ],
+    "mmsi": 631010144,
+    "iran": false,
+    "name_broadcast": "WHITE CONDOR I"
+   },
+   "other": {
+    "mmsi": 538008732,
+    "imo": "9451707",
+    "name": "SEA LEOPARD",
+    "type": 80,
+    "status": "none"
+   },
+   "first_seen": "2026-12-16T00:14:46Z",
+   "last_seen": "2026-12-16T02:46:44Z",
+   "obs": 3,
+   "min_km": 0.266,
+   "samples": [
+    {
+     "t": "2026-12-16T00:14:46Z",
+     "lat": -23.9187,
+     "lon": -46.3631,
+     "km": 0.266
+    },
+    {
+     "t": "2026-12-16T00:22:44Z",
+     "lat": -23.9187,
+     "lon": -46.3631,
+     "km": 0.266
+    },
+    {
+     "t": "2026-12-16T02:46:44Z",
+     "lat": -23.9186,
+     "lon": -46.3631,
+     "km": 0.269
+    }
+   ],
+   "lat": -23.9186,
+   "lon": -46.3631,
+   "port_km": 8.5,
+   "port_name": "Santos",
+   "draughts": {
+    "target": [
+     {
+      "t": "2026-12-16T00:10:44Z",
+      "m": 12.2
+     }
+    ],
+    "other": [
+     {
+      "t": "2026-12-15T23:56:50Z",
+      "m": 10.8
+     }
+    ]
+   },
+   "span_min": 152,
+   "qualified": true,
+   "not_qualified_because": []
+  },
   {
    "id": "9797577-9016870",
    "target": {
