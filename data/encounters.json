@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T00:57:02Z",
+ "generated": "2026-12-17T01:57:08Z",
  "rules": {
   "within_km": 0.4,
   "max_skew_min": 10,
@@ -22,6 +22,62 @@
   }
  },
  "encounters": [
+  {
+   "id": "9255244-m710100009",
+   "target": {
+    "imo": "9255244",
+    "name": "White Condor I",
+    "group": "sanctioned",
+    "sanctioned_by": [
+     "ca_dfatd_sema_sanctions",
+     "ch_seco_sanctions",
+     "eu_sanctions_map",
+     "gb_fcdo_sanctions"
+    ],
+    "mmsi": 631010144,
+    "iran": false,
+    "name_broadcast": "WHITE CONDOR I"
+   },
+   "other": {
+    "mmsi": 710100009,
+    "name": "PAP0ULA",
+    "type": 80,
+    "status": "none"
+   },
+   "first_seen": "2026-12-17T01:07:13Z",
+   "last_seen": "2026-12-17T01:40:44Z",
+   "obs": 2,
+   "min_km": 0.226,
+   "samples": [
+    {
+     "t": "2026-12-17T01:07:13Z",
+     "lat": -23.9187,
+     "lon": -46.3631,
+     "km": 0.293
+    },
+    {
+     "t": "2026-12-17T01:40:44Z",
+     "lat": -23.9186,
+     "lon": -46.3631,
+     "km": 0.226
+    }
+   ],
+   "lat": -23.9186,
+   "lon": -46.3631,
+   "port_km": 8.5,
+   "port_name": "Santos",
+   "draughts": {
+    "target": [
+     {
+      "t": "2026-12-17T01:04:44Z",
+      "m": 12.2
+     }
+    ]
+   },
+   "span_min": 34,
+   "qualified": true,
+   "not_qualified_because": []
+  },
   {
    "id": "9255244-9451707",
    "target": {
@@ -46,8 +102,8 @@
     "status": "none"
    },
    "first_seen": "2026-12-16T00:14:46Z",
-   "last_seen": "2026-12-17T00:08:53Z",
-   "obs": 7,
+   "last_seen": "2026-12-17T01:14:49Z",
+   "obs": 8,
    "min_km": 0.266,
    "samples": [
     {
@@ -91,6 +147,12 @@
      "lat": -23.9186,
      "lon": -46.3631,
      "km": 0.269
+    },
+    {
+     "t": "2026-12-17T01:14:49Z",
+     "lat": -23.9186,
+     "lon": -46.3631,
+     "km": 0.269
     }
    ],
    "lat": -23.9186,
@@ -111,7 +173,7 @@
      }
     ]
    },
-   "span_min": 1434,
+   "span_min": 1500,
    "qualified": true,
    "not_qualified_because": []
   },
