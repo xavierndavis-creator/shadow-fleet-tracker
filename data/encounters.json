@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T14:32:01Z",
+ "generated": "2026-12-18T15:32:11Z",
  "rules": {
   "within_km": 0.4,
   "max_skew_min": 10,
@@ -11,17 +11,83 @@
   "spoofed_positions": "dropped"
  },
  "not_published": {
-  "approaches": 894,
+  "approaches": 896,
   "reasons": {
-   "near port": 578,
-   "other ship not a tanker": 695,
-   "short": 412,
+   "near port": 579,
+   "other ship not a tanker": 696,
+   "seen once": 327,
+   "short": 410,
    "moving in traffic": 45,
-   "seen once": 328,
    "position on land (GPS spoofing)": 81
   }
  },
  "encounters": [
+  {
+   "id": "9252967-9587831",
+   "target": {
+    "imo": "9252967",
+    "name": "Gracep",
+    "group": "sanctioned",
+    "sanctioned_by": [
+     "ca_dfatd_sema_sanctions",
+     "eu_sanctions_map",
+     "gb_fcdo_sanctions"
+    ],
+    "mmsi": 667002372,
+    "iran": false,
+    "name_broadcast": null
+   },
+   "other": {
+    "mmsi": 511101398,
+    "imo": "9587831",
+    "name": "ZAPHIRA",
+    "type": 80,
+    "status": "watchlist"
+   },
+   "first_seen": "2026-12-16T08:49:48Z",
+   "last_seen": "2026-12-18T15:22:14Z",
+   "obs": 2,
+   "min_km": 0.079,
+   "samples": [
+    {
+     "t": "2026-12-16T08:49:48Z",
+     "lat": 60.0807,
+     "lon": 28.4143,
+     "km": 0.079
+    },
+    {
+     "t": "2026-12-18T15:22:14Z",
+     "lat": 59.8529,
+     "lon": 28.4315,
+     "km": 0.341
+    }
+   ],
+   "lat": 59.8529,
+   "lon": 28.4315,
+   "port_km": 8.7,
+   "port_name": "Luga Bay anchorages, Ust-Luga port waters, including the port's designated fuel transfer anchorage",
+   "draughts": {
+    "target": [
+     {
+      "t": "2026-12-16T08:39:47Z",
+      "m": 8.2
+     }
+    ],
+    "other": [
+     {
+      "t": "2026-12-16T08:49:49Z",
+      "m": 6.9
+     },
+     {
+      "t": "2026-12-18T06:11:02Z",
+      "m": 11.4
+     }
+    ]
+   },
+   "span_min": 3272,
+   "qualified": true,
+   "not_qualified_because": []
+  },
   {
    "id": "9255244-9451707",
    "target": {
