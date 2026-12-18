@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T20:33:12Z",
+ "generated": "2026-12-18T21:33:20Z",
  "rules": {
   "within_km": 0.4,
   "max_skew_min": 10,
@@ -15,9 +15,9 @@
   "reasons": {
    "near port": 595,
    "other ship not a tanker": 716,
+   "short": 420,
    "moving in traffic": 50,
-   "seen once": 338,
-   "short": 423,
+   "seen once": 334,
    "position on land (GPS spoofing)": 81
   }
  },
@@ -43,8 +43,8 @@
     "status": "none"
    },
    "first_seen": "2026-12-18T17:18:20Z",
-   "last_seen": "2026-12-18T20:27:41Z",
-   "obs": 2,
+   "last_seen": "2026-12-18T21:28:15Z",
+   "obs": 6,
    "min_km": 0.046,
    "samples": [
     {
@@ -58,10 +58,34 @@
      "lat": 59.8739,
      "lon": 30.2006,
      "km": 0.046
+    },
+    {
+     "t": "2026-12-18T20:38:01Z",
+     "lat": 59.8739,
+     "lon": 30.2006,
+     "km": 0.06
+    },
+    {
+     "t": "2026-12-18T21:08:01Z",
+     "lat": 59.8739,
+     "lon": 30.2005,
+     "km": 0.06
+    },
+    {
+     "t": "2026-12-18T21:13:14Z",
+     "lat": 59.8739,
+     "lon": 30.2005,
+     "km": 0.06
+    },
+    {
+     "t": "2026-12-18T21:28:15Z",
+     "lat": 59.8739,
+     "lon": 30.2005,
+     "km": 0.134
     }
    ],
    "lat": 59.8739,
-   "lon": 30.2006,
+   "lon": 30.2005,
    "port_km": 8.3,
    "port_name": "Sankt-Peterburg",
    "draughts": {
@@ -75,10 +99,14 @@
      {
       "t": "2026-12-18T16:32:34Z",
       "m": 5.4
+     },
+     {
+      "t": "2026-12-18T21:18:32Z",
+      "m": 6.5
      }
     ]
    },
-   "span_min": 189,
+   "span_min": 250,
    "qualified": true,
    "not_qualified_because": []
   },
