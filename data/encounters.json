@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T19:32:56Z",
+ "generated": "2026-12-18T20:33:12Z",
  "rules": {
   "within_km": 0.4,
   "max_skew_min": 10,
@@ -11,17 +11,77 @@
   "spoofed_positions": "dropped"
  },
  "not_published": {
-  "approaches": 918,
+  "approaches": 922,
   "reasons": {
-   "near port": 593,
-   "other ship not a tanker": 712,
-   "seen once": 336,
+   "near port": 595,
+   "other ship not a tanker": 716,
+   "moving in traffic": 50,
+   "seen once": 338,
    "short": 423,
-   "moving in traffic": 49,
    "position on land (GPS spoofing)": 81
   }
  },
  "encounters": [
+  {
+   "id": "9216482-6920147",
+   "target": {
+    "imo": "9216482",
+    "name": "MIKHAIL LOMONOSOV",
+    "group": "sanctioned",
+    "sanctioned_by": [
+     "us_ofac_sdn"
+    ],
+    "mmsi": 273343810,
+    "iran": false,
+    "name_broadcast": null
+   },
+   "other": {
+    "mmsi": 273333320,
+    "imo": "6920147",
+    "name": "ARCTICA",
+    "type": 80,
+    "status": "none"
+   },
+   "first_seen": "2026-12-18T17:18:20Z",
+   "last_seen": "2026-12-18T20:27:41Z",
+   "obs": 2,
+   "min_km": 0.046,
+   "samples": [
+    {
+     "t": "2026-12-18T17:18:20Z",
+     "lat": 59.8739,
+     "lon": 30.2005,
+     "km": 0.05
+    },
+    {
+     "t": "2026-12-18T20:27:41Z",
+     "lat": 59.8739,
+     "lon": 30.2006,
+     "km": 0.046
+    }
+   ],
+   "lat": 59.8739,
+   "lon": 30.2006,
+   "port_km": 8.3,
+   "port_name": "Sankt-Peterburg",
+   "draughts": {
+    "target": [
+     {
+      "t": "2026-12-18T16:32:34Z",
+      "m": 5.2
+     }
+    ],
+    "other": [
+     {
+      "t": "2026-12-18T16:32:34Z",
+      "m": 5.4
+     }
+    ]
+   },
+   "span_min": 189,
+   "qualified": true,
+   "not_qualified_because": []
+  },
   {
    "id": "9252967-9587831",
    "target": {
