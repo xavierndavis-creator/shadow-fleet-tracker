@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T04:34:25Z",
+ "generated": "2026-12-19T05:34:33Z",
  "rules": {
   "within_km": 0.4,
   "max_skew_min": 10,
@@ -11,17 +11,80 @@
   "spoofed_positions": "dropped"
  },
  "not_published": {
-  "approaches": 932,
+  "approaches": 931,
   "reasons": {
    "near port": 596,
    "other ship not a tanker": 724,
-   "seen once": 342,
-   "short": 428,
+   "seen once": 341,
+   "short": 427,
    "moving in traffic": 51,
    "position on land (GPS spoofing)": 81
   }
  },
  "encounters": [
+  {
+   "id": "9255244-9274317",
+   "target": {
+    "imo": "9255244",
+    "name": "White Condor I",
+    "group": "sanctioned",
+    "sanctioned_by": [
+     "ca_dfatd_sema_sanctions",
+     "ch_seco_sanctions",
+     "eu_sanctions_map",
+     "gb_fcdo_sanctions"
+    ],
+    "mmsi": 631010144,
+    "iran": false,
+    "name_broadcast": "WHITE CONDOR I"
+   },
+   "other": {
+    "mmsi": 636016710,
+    "imo": "9274317",
+    "name": "STOLT VIRTUE",
+    "type": 82,
+    "status": "none"
+   },
+   "first_seen": "2026-12-17T22:37:44Z",
+   "last_seen": "2026-12-19T04:46:04Z",
+   "obs": 2,
+   "min_km": 0.269,
+   "samples": [
+    {
+     "t": "2026-12-17T22:37:44Z",
+     "lat": -23.9186,
+     "lon": -46.3631,
+     "km": 0.269
+    },
+    {
+     "t": "2026-12-19T04:46:04Z",
+     "lat": -23.9186,
+     "lon": -46.3631,
+     "km": 0.269
+    }
+   ],
+   "lat": -23.9186,
+   "lon": -46.3631,
+   "port_km": 8.5,
+   "port_name": "Santos",
+   "draughts": {
+    "other": [
+     {
+      "t": "2026-12-17T22:32:15Z",
+      "m": 7.6
+     }
+    ],
+    "target": [
+     {
+      "t": "2026-12-17T22:37:44Z",
+      "m": 12.2
+     }
+    ]
+   },
+   "span_min": 1808,
+   "qualified": true,
+   "not_qualified_because": []
+  },
   {
    "id": "9216482-6920147",
    "target": {
