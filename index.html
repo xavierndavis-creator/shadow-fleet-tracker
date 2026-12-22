@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shadow Fleet Tracker</title>
-<meta name="description" content="An open-source tracker of sanctioned tankers worldwide, featuring the fleet that moves Iranian oil, with a live map and a public record of vessels flagged before they were sanctioned.">
+<meta name="description" content="Tracks sanctioned oil tankers worldwide on a live map, with a closer look at the ships that carry Iranian oil and a dated record of ships and companies flagged before the U.S. sanctioned them.">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
 <link rel="stylesheet" href="vendor/fonts/fonts.css">
@@ -81,7 +81,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
 <header class="dossier">
   <div class="kicker"><span>Open-source intelligence project</span><a href="discovery.html">Discovery: vessels not yet sanctioned &rarr;</a></div>
   <h1>Shadow Fleet <span>Tracker</span></h1>
-  <p class="take">An open-source record of the tankers on official sanctions lists worldwide, featuring Iran's oil fleet, and of the ships and companies this project names before the U.S. Treasury sanctions them.</p>
+  <p class="take">This site tracks tankers on government sanctions lists, with a closer look at Iran's oil fleet. It also names ships and companies the U.S. Treasury has not sanctioned yet but may, and records the date of each prediction.</p>
 </header>
 
 <p class="warn" id="stale" hidden></p>
@@ -89,7 +89,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
 <section aria-labelledby="fb-h">
   <h2 id="fb-h">Flagged before sanctions</h2>
   <p class="take" id="fb-take">Loading the record.</p>
-  <p class="muted">Each flag is dated and checked against the U.S. Treasury sanctions list every Monday, so the lead time, or the miss, is on the public record. Flags follow <a href="discovery.html#rule-h">a written rule</a> and are measured against <a href="discovery.html#sb-h">a baseline</a> of how often the U.S. follows its allies' listings. A flag is a prediction, not a finding that anyone broke a law.</p>
+  <p class="muted">Each flag has a date, and every Monday the flags are checked against the U.S. Treasury sanctions list, so anyone can see how early each call came, or whether it was wrong. Flags follow <a href="discovery.html#rule-h">a written rule</a> and are compared with <a href="discovery.html#sb-h">a baseline</a>: how often the U.S. adds ships its allies have already sanctioned. A flag is a prediction. It does not say that anyone broke a law.</p>
 </section>
 
 <section class="tiles" aria-label="Flag record">
@@ -102,11 +102,11 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
 <section aria-labelledby="how-h">
   <h2 id="how-h">How to read this site</h2>
   <ul class="plain">
-    <li><b>AIS</b> is the radio system ships use to broadcast their identity and position. Free feeds pick it up mainly from shore stations, so ships far from land, or in waters with few receivers such as the Persian Gulf, are often not heard.</li>
-    <li><b>The IMO number</b> is a ship's permanent seven-digit number. Names and flags change; the IMO number does not, so it is how every ship here is identified.</li>
-    <li><b>The SDN list</b> is the U.S. Treasury's list of sanctioned people, companies and ships. "Designated" means added to it.</li>
-    <li><b>GPS spoofing</b> makes ships broadcast fake positions. Around Russia it often puts every ship nearby at the same point far inland, so this site drops positions that land deep inside a land mass or that would need an impossible speed, and never counts them as a meeting between ships.</li>
-    <li><b>Dark ships</b> are ships seen by satellite radar with no matching AIS broadcast. Radar cannot read a name, so they are leads about where activity happens, not identifications.</li>
+    <li>AIS is the radio system ships use to broadcast their identity and position. Free feeds pick it up mainly from shore stations, so ships far from land, or in waters with few receivers such as the Persian Gulf, are often not heard.</li>
+    <li>The IMO number is a ship's permanent seven-digit number. Ships change names and flags but keep this number, so this site uses it to identify every ship.</li>
+    <li>The SDN list is the U.S. Treasury's list of sanctioned people, companies and ships. "Designated" means added to it.</li>
+    <li>GPS spoofing makes ships broadcast fake positions. Near Russia it often places every ship in an area at the same point far inland. This site drops any position deep inside a land mass, or one a ship could only reach at an impossible speed, and never counts such positions as a meeting between ships.</li>
+    <li>Dark ships are ships that satellite radar detects but that send no matching AIS broadcast. Radar cannot read a ship's name, so a detection shows where ships are operating without saying which ships they are.</li>
   </ul>
 </section>
 
@@ -118,10 +118,10 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
 </section>
 
 <section aria-labelledby="ir-h">
-  <h2 id="ir-h">Featured case: Iran's oil fleet</h2>
+  <h2 id="ir-h">Iran's oil fleet</h2>
   <p class="take" id="take"></p>
-  <p class="muted">The watchlist below is the case study: tankers named in U.S. Treasury and State Department designations, reviewed by hand with their owners and alleged activity. It is transcribed, not independent findings, and flags and owners are as stated on the designation date. Every Iran-program ship on the Treasury list is covered further down in "The wider Iran fleet".</p>
-  <p class="muted">Most of these ships trade in the Persian Gulf and toward Asia, where the free AIS feeds used here have almost no receivers. Not hearing them is a gap in coverage, not evidence that they are hiding, which is why the map adds satellite radar for those waters.</p>
+  <p class="muted">The watchlist below lists tankers named in U.S. Treasury and State Department designations, with the owners and activity those designations allege. It is copied from the official releases, and each ship's flag and owner are given as of its designation date. "The wider Iran fleet", further down, covers every ship on the Treasury list under an Iran program.</p>
+  <p class="muted">Most of these ships trade in the Persian Gulf and on routes to Asia, where the free AIS feeds this site uses have almost no receivers. When the site does not hear one of them, the usual reason is that no receiver was in range, and it is no evidence that the ship is hiding. The map adds satellite radar for those waters to help fill the gap.</p>
 </section>
 
 <section class="tiles" aria-label="Iran watchlist figures">
@@ -149,7 +149,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
     <label style="cursor:pointer"><input type="checkbox" id="show-enc" checked> Show possible transfers</label>
     <label style="cursor:pointer"><input type="checkbox" id="show-dark"> Show dark-ship radar detections</label>
   </div>
-  <p class="muted" style="margin-top:8px">Silence is not proof of anything. The free feeds rely mostly on shore stations, so a ship far from land is not heard even with its transponder on, and positions are what the ship chose to broadcast.</p>
+  <p class="muted" style="margin-top:8px">A ship that goes silent has not necessarily switched off its transponder. The free feeds rely mostly on shore stations, so ships far from land go unheard, and every position shown is the one the ship itself broadcast.</p>
 </section>
 
 <section class="charts" aria-label="Breakdowns">
@@ -160,7 +160,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
 
 <section aria-labelledby="wl-h">
   <div class="row"><h2 id="wl-h">Watchlist</h2><select id="pick" aria-label="Vessel class"></select></div>
-  <p class="muted">The IMO number is the one identifier that survives renaming and reflagging. Each IMO links to the vessel's public AIS page. "Broadcast name" is what the ship itself is transmitting, which can differ from the name it was sanctioned under.</p>
+  <p class="muted">Each IMO number links to the ship's public AIS page. "Broadcast name" is the name the ship is transmitting now, which can differ from the name it was sanctioned under.</p>
   <div class="scroll"><table>
     <thead><tr><th>Vessel</th><th>IMO</th><th>Last heard</th><th>Broadcast name</th><th>Stated destination</th><th>Flag</th><th>Class</th><th>Owner or manager</th><th>Jurisdiction</th><th>Alleged activity</th><th>Designated</th><th>Source</th></tr></thead>
     <tbody id="rows"></tbody>
@@ -183,19 +183,19 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
 
 <section aria-labelledby="dl-h">
   <h2 id="dl-h">Removed from the list</h2>
-  <p class="muted">Treasury delisted these tankers on 8 October 2026 after they were sold out of the fleet. Delistings show what an exit from the shadow fleet looks like.</p>
+  <p class="muted">Treasury removed these tankers from its list on 8 October 2026 after they were sold to owners outside the fleet.</p>
   <ul class="plain" id="delisted"></ul>
 </section>
 
 <section aria-labelledby="w-h">
   <h2 id="w-h">Also watching</h2>
-  <p class="muted">Vessels under observation that are not part of the confirmed designations above. Their status comes from unofficial sources until confirmed.</p>
+  <p class="muted">Ships this site follows that are not among the designations above. What is said about them comes from unofficial sources and has not been confirmed.</p>
   <ul class="plain" id="watching"></ul>
 </section>
 
 <section aria-labelledby="id-h">
   <h2 id="id-h">Identity changes seen</h2>
-  <p class="muted">Flags and radio identities (MMSI) recorded for watchlist and Iran-linked ships in public sources, with the date each was seen. A ship that keeps the same IMO number but changes flag or radio identity after being sanctioned is a classic evasion signal. Records from commercial tracker sites are leads, not confirmed facts.</p>
+  <p class="muted">Flags and radio identities (MMSI) that public sources have recorded for watchlist and Iran-linked ships, with the date each was seen. Sanctioned ships often change flag or radio identity while keeping the same IMO number, which makes them harder to match to a sanctions list. Records from commercial tracker sites have not been confirmed and are best read as leads.</p>
   <div class="scroll"><table>
     <thead><tr><th>Vessel</th><th>IMO</th><th>Flag claimed</th><th>Radio ID (MMSI)</th><th>Seen</th><th>Source</th></tr></thead>
     <tbody id="idrows"></tbody>
@@ -205,12 +205,12 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
 <section aria-labelledby="m-h">
   <h2 id="m-h">Method</h2>
   <ul class="plain">
-    <li>The watchlist is transcribed from U.S. Treasury and State Department releases. Every IMO number was checked against its check digit.</li>
+    <li>The watchlist is copied from U.S. Treasury and State Department releases, and every IMO number was verified with its check digit.</li>
     <li>A listener on a small cloud server stays connected around the clock to two free AIS feeds: aisstream.io (volunteer stations worldwide) and Finland's Digitraffic service (Baltic Sea and Gulf of Finland). It recognises a watchlist vessel by the IMO number in its broadcast or by radio IDs found in public records, then follows that vessel's position reports.</li>
-    <li>It also recognises any of the roughly 2,000 vessels on official sanctions lists (from the weekly OpenSanctions check) by the IMO number in their own broadcast. Those appear as small purple dots. Their radio IDs are trusted only after the ship itself has broadcast its IMO number, so a reused or stale radio ID cannot put a sanctions label on the wrong ship.</li>
-    <li>Weekly, the site pulls satellite radar (Sentinel-1) detections from Global Fishing Watch for Kharg Island, Iran's main crude loading terminal, and four transfer areas off Oman, Hormuz and Malaysia, keeping only detections that matched no AIS broadcast. Radar cannot read a ship's name, so these are leads about where dark activity happens, not identifications.</li>
-    <li>The share of time actually spent listening is reported above the map, so outages are visible. Short gaps in a track can belong to the listener, so only silences longer than 24 hours are drawn as dashed lines.</li>
-    <li>Signs worth logging by hand: a deeper draught after a silent stretch (loaded), two tankers side by side at sea, a new name or flag, and a radio identity whose country prefix does not match the claimed flag.</li>
+    <li>It also recognises any of the roughly 2,000 vessels on official sanctions lists (from the weekly OpenSanctions check) by the IMO number in their own broadcast. Those appear as small grey dots, or orange ones for ships listed under an Iran program. Their radio IDs are trusted only after the ship itself has broadcast its IMO number, so a reused or stale radio ID cannot put a sanctions label on the wrong ship.</li>
+    <li>Once a week the site pulls satellite radar (Sentinel-1) detections from Global Fishing Watch for Kharg Island, Iran's main crude loading terminal, and four transfer areas off Oman, Hormuz and Malaysia, keeping only detections that matched no AIS broadcast. Radar cannot read a ship's name, so these detections show where unidentified ships operate without saying which ships they are.</li>
+    <li>The text above the map gives the share of time the listener was actually connected, so outages show. A short gap in a track may be the listener's own downtime, so only silences longer than 24 hours are drawn as dashed lines.</li>
+    <li>Signs worth logging by hand: a deeper draft after a silent stretch (loaded), two tankers side by side at sea, a new name or flag, and a radio identity whose country prefix does not match the claimed flag.</li>
   </ul>
 </section>
 
@@ -269,8 +269,8 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
   $('n-heard').textContent = tracked.length;
   $('n-share').textContent = Math.round(top2n / live.length * 100) + '%';
   $('share-lab').textContent = 'Held through ' + top2.map((o) => o.k).join(' or ') + ' companies';
-  $('take').textContent = 'The ' + live.length + ' tankers on this watchlist sail under ' + flags + ' different flags, yet ' + top2n +
-    ' of them are held through companies in just two jurisdictions: ' + top2.map((o) => o.k).join(' and ') + '.';
+  $('take').textContent = 'The ' + live.length + ' tankers on this watchlist fly ' + flags + ' different flags, but ' + top2n +
+    ' of them are owned through companies in two jurisdictions: ' + top2.map((o) => o.k).join(' and ') + '.';
 
   // Global figures and the Iran-Russia overlap (from the weekly discovery job).
   try {
@@ -294,7 +294,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
     });
     $('ov-rows').replaceChildren(...rows);
     const ua = overlap.filter((w) => (w.watchlists || []).includes('ua_war_sanctions')).length;
-    $('ov-take').textContent = ua + ' of the ' + (disc.watchlist_check || []).length + ' watchlist tankers are also on Ukraine\'s register of vessels carrying Russian oil, so the two fleets share hulls, not just methods.';
+    $('ov-take').textContent = ua + ' of the ' + (disc.watchlist_check || []).length + ' watchlist tankers are also on Ukraine\'s register of vessels carrying Russian oil, so some of the same ships work in both trades.';
   } catch (e) { $('ov-take').textContent = 'Overlap data not available yet.'; }
   // Wider Iran fleet from Treasury's SDN list: which of those ships the listener has heard.
   try {
@@ -470,7 +470,7 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
     box.append(el('b', v.name), el('div', 'IMO ' + v.imo + (h.mmsi ? ', MMSI ' + h.mmsi : '')), el('div', 'Last heard ' + stamp(h.last_heard)));
     if (h.name_broadcast && h.name_broadcast !== v.name) box.append(el('div', 'Broadcasting as ' + h.name_broadcast));
     if (h.destination) box.append(el('div', 'Stated destination: ' + h.destination));
-    if (h.draught_m) box.append(el('div', 'Draught: ' + h.draught_m + ' m'));
+    if (h.draught_m) box.append(el('div', 'Draft: ' + h.draught_m + ' m'));
     if (p.sog != null) box.append(el('div', 'Speed: ' + p.sog + ' kn'));
     box.append(el('div', v.flag + ' flag at designation, ' + v.vessel_class.toLowerCase()));
     if (h.spoof_rejected) box.append(el('div', h.spoof_rejected + ' reported position' + (h.spoof_rejected === 1 ? '' : 's') + ' dropped as likely GPS spoofing (on land, or an impossible jump).'));
@@ -583,8 +583,8 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
       const lines = [z.name + ', ' + dk.window.start + ' to ' + dk.window.end + '.'];
       if (z.all_detections != null) lines.push(z.all_detections + ' radar detections in all; ' + z.all_unmatched + ' (' + pct(z.unmatched_share) + ') had no AIS match.');
       if (dk.non_fishing_only) lines.push('Shown: ' + z.detections + ' unmatched detections classed as likely non-fishing vessels; the rest are classed as fishing or unknown.');
-      if (z.control) lines.push('This is a control area of busy, well-covered traffic. Its unmatched share is the yardstick for the other areas.');
-      else if (ctl && z.unmatched_share != null) lines.push('Control area (Rotterdam approaches): ' + pct(ctl.unmatched_share) + ' unmatched. A share well above that is what makes an area stand out.');
+      if (z.control) lines.push('This is a control area with heavy traffic and good AIS coverage, for comparison with the other areas.');
+      else if (ctl && z.unmatched_share != null) lines.push('Control area (Rotterdam approaches): ' + pct(ctl.unmatched_share) + ' unmatched. An area well above that share stands out.');
       const box = el('div');
       lines.forEach((t) => box.append(el('div', t)));
       L.rectangle([[s0, w], [n, e0]], {color: css('--radar'), weight: 1, dashArray: z.control ? '1 5' : '4 4', fill: false}).bindPopup(box).addTo(darkLayer);

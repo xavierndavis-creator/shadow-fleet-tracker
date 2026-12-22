@@ -89,10 +89,10 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
 <body>
 <main>
 <header class="dossier">
-  <div class="kicker"><span>Discovery layer</span><a href="./">&larr; Shadow Fleet Tracker</a></div>
+  <div class="kicker"><span>Discovery</span><a href="./">&larr; Shadow Fleet Tracker</a></div>
   <h1>Vessels not yet <span>sanctioned</span></h1>
   <p class="take" id="take">Loading.</p>
-  <p class="muted">No ship or company listed here is sanctioned by the United States as of the date shown, except where the tables mark it as already listed when it was flagged; those are not counted as predictions. Some hand-flagged ships are already on EU, UK or other countries' lists, which the tables say. Appearing here means a ship or company shows risk indicators or sits on an unofficial watchlist. It is not a finding that anyone broke any law.</p>
+  <p class="muted">As of the date shown, the United States has not sanctioned any ship or company on this page, except those the tables mark as already listed when flagged; those are not counted as predictions. Some hand-flagged ships are already on EU, UK or other countries' lists, and the tables say which. A ship or company appears here because it shows risk indicators or is on an unofficial watchlist. Being listed here does not mean anyone broke a law.</p>
 </header>
 
 <section class="tiles" aria-label="Headline figures">
@@ -104,13 +104,13 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
 
 <section aria-labelledby="rule-h">
   <h2 id="rule-h">How a flag is made</h2>
-  <p class="muted">These are the tests every hand flag must pass. They were written down on 2 December 2026; the flags made before then applied the same tests by hand, and every flag from now on is held to this text, so a later designation can be judged against a rule fixed in advance.</p>
+  <p class="muted">Every hand flag must pass these tests. They were written down on 2 December 2026. Flags made before then used the same tests without a written text, and every later flag is held to this wording, so a designation can be judged against a rule set in advance.</p>
   <ul class="plain">
-    <li><b>A ship is flagged</b> when ship registry records tie it to a tanker the U.S. Treasury has designated, through the same ISM manager, ship manager or registered owner, and it is not itself on the U.S. list.</li>
-    <li><b>Score high</b> when there are two or more ties (for example the same manager chain and an owner that moved in step with a designated ship); <b>score medium</b> when there is one tie, such as a shared ISM manager.</li>
-    <li><b>A company is flagged</b> when it is, or recently was, the registered owner, ship manager or ISM manager of a U.S.-designated tanker or of a ship flagged under the test above, and it is not itself on the U.S. list.</li>
-    <li><b>Not enough on its own:</b> a ship's age, its flag, a name change or a missing insurer. These can raise a score but never create a flag.</li>
-    <li><b>Never flagged:</b> individual people.</li>
+    <li>A ship is flagged when ship registry records tie it to a tanker the U.S. Treasury has designated, through the same ISM manager, ship manager or registered owner, and it is not itself on the U.S. list.</li>
+    <li>A flag scores high with two or more ties (for example the same manager chain and an owner that changed in step with a designated ship) and medium with one tie, such as a shared ISM manager.</li>
+    <li>A company is flagged when it is, or recently was, the registered owner, ship manager or ISM manager of a U.S.-designated tanker or of a ship flagged under the test above, and it is not itself on the U.S. list.</li>
+    <li>A ship's age, its flag, a name change or a missing insurer can raise a score but never creates a flag by itself.</li>
+    <li>Individual people are never flagged.</li>
   </ul>
 </section>
 
@@ -136,7 +136,7 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
 
 <section aria-labelledby="en-h">
   <h2 id="en-h">Possible ship-to-ship transfers (unreviewed)</h2>
-  <p class="muted">Times the listener heard a sanctioned or watchlist ship within 400 metres of a tanker or gas carrier, repeatedly over at least 20 minutes, more than 8 km from a major port, and not moving faster than 5 knots together (ships passing in a channel are traffic, not a transfer). Positions that GPS spoofing places on land, or that would need an impossible speed, are dropped first. Each ship's broadcast draft (how deep it sits in the water) is recorded during the approach and for two days after: a listed ship that rises while the other ship sinks is the clearest sign in free data that cargo actually moved, though crews do not always update the figure. Two tankers holding position side by side at sea is the classic sign of a cargo transfer, but anchorages, bunkering and repairs have the same look in AIS data. Each row is a lead to check against satellite imagery and ownership records, not a finding about either ship.</p>
+  <p class="muted">The listener logs a possible transfer when a sanctioned or watchlist ship stays within 400 metres of a tanker or gas carrier in repeated reports over at least 20 minutes, more than 8 km from a major port, with both ships moving slower than 5 knots. (Faster pairs are usually passing each other in a channel.) Positions that GPS spoofing places on land, or that would require an impossible speed, are dropped first. Each ship's broadcast draft (how deep it sits in the water) is recorded during the approach and for two days after. If the listed ship rises while the other ship sinks, that is the strongest evidence free data can give that cargo moved, though crews do not always update the figure. Ships at anchor, refuelling or under repair can look like a transfer in AIS data, so each row is a lead to check against satellite imagery and ownership records. It makes no claim about either ship.</p>
   <div class="scroll"><table>
     <thead><tr><th>Listed ship</th><th>Other ship</th><th>Other ship status</th><th>Seen</th><th>Reports</th><th>Closest</th><th>Nearest major port</th><th>Check</th></tr></thead>
     <tbody id="enc"></tbody>
@@ -158,7 +158,7 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
 
 <section aria-labelledby="pc-h">
   <h2 id="pc-h">On shadow fleet watchlists, not formally sanctioned</h2>
-  <p class="muted">Vessels that OpenSanctions records on unofficial shadow fleet registers (for example Ukraine's military intelligence register) but that no government sanctions list includes. These are other analysts' watchlists, used here as a lead pool; most relate to Russia's fleet rather than Iran's.</p>
+  <p class="muted">Vessels that OpenSanctions records on unofficial shadow fleet registers (for example Ukraine's military intelligence register) but that no government sanctions list includes. These are other analysts' watchlists, which this site uses as a source of leads. Most of the ships on them are part of Russia's fleet.</p>
   <p><input id="q" type="search" placeholder="Filter by name, IMO or flag" aria-label="Filter watchlist candidates"></p>
   <div class="scroll"><table>
     <thead><tr><th>Vessel</th><th>IMO</th><th>Flag</th><th>Watchlist</th><th>First seen unsanctioned</th><th>Record</th></tr></thead>
@@ -187,10 +187,10 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
 
 <section aria-labelledby="co-h">
   <h2 id="co-h">Corrections</h2>
-  <p class="muted">If you represent a company or ship named here, or have evidence that an entry is wrong, please <a href="https://github.com/xavierndavis-creator/shadow-fleet-tracker/issues/new?title=Correction%20request">open a correction request on GitHub</a> with the entry and your evidence. Requests are reviewed against the registry records the entry relies on. An entry that turns out to be wrong is withdrawn with the date and reason in the public record above, never deleted silently, and a corrected detail is noted in the evidence. A flag on this page is a prediction from public records, not an allegation that any person or company broke a law.</p>
+  <p class="muted">If you represent a company or ship named here, or have evidence that an entry is wrong, please <a href="https://github.com/xavierndavis-creator/shadow-fleet-tracker/issues/new?title=Correction%20request">open a correction request on GitHub</a> with the entry and your evidence. Requests are reviewed against the registry records the entry relies on. An entry that turns out to be wrong is withdrawn with the date and reason in the public record above, never deleted silently, and a corrected detail is noted in the evidence. A flag on this page is a prediction based on public records. It does not allege that any person or company broke a law.</p>
   <h3>Correction log</h3>
   <ul class="muted">
-    <li><b>6 December 2026, possible transfers.</b> Between 2 and 6 December this page listed 18 possible ship-to-ship transfers. Sixteen were GPS spoofing: ships in the Gulf of Finland broadcasting the same fake points far inland, near Tver and near Tula, so unrelated tankers appeared to meet there. One was two sanctioned tankers berthed together in the port waters of Ust-Luga, which was missing from the port list, and one was two ships passing in the channel to Primorsk. All 18 were withdrawn, the rules above were tightened to drop spoofed positions and moving traffic, and Ust-Luga, Primorsk and Vysotsk were added to the port list. The other ships in those approaches were never accused of anything and are not named here.</li>
+    <li>6 December 2026, possible transfers: between 2 and 6 December this page listed 18 possible ship-to-ship transfers. Sixteen were GPS spoofing: ships in the Gulf of Finland broadcasting the same fake points far inland, near Tver and near Tula, so unrelated tankers appeared to meet there. One was two sanctioned tankers berthed together in the port waters of Ust-Luga, which was missing from the port list, and one was two ships passing in the channel to Primorsk. All 18 were withdrawn, the rules above were tightened to drop spoofed positions and moving traffic, and Ust-Luga, Primorsk and Vysotsk were added to the port list. The other ships in those approaches were never accused of anything and are not named here.</li>
   </ul>
 </section>
 
