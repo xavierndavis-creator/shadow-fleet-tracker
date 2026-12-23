@@ -40,8 +40,8 @@ DEFAULT_CONFIG = {
     "sanctioned_risk_values": ["sanction"],
     # ...or it appears in any of these official government sanctions datasets.
     "official_sanctions_datasets": [
-        "us_ofac_sdn", "us_ofac_cons", "eu_fsf", "eu_sanctions_map", "gb_hmt_sanctions",
-        "gb_fcdo_sanctions", "ch_seco_sanctions", "un_sc_sanctions", "ca_dfatd_sema_sanctions",
+        "us_ofac_sdn", "us_ofac_cons", "eu_fsf", "eu_sanctions_map", "eu_journal_sanctions",
+        "gb_hmt_sanctions", "gb_fcdo_sanctions", "ch_seco_sanctions", "un_sc_sanctions", "ca_dfatd_sema_sanctions",
         "au_dfat_sanctions", "nz_russia_sanctions", "jp_mof_sanctions", "fr_tresor_gels_avoir",
     ],
     # A vessel that is NOT formally sanctioned becomes a pipeline candidate if it
