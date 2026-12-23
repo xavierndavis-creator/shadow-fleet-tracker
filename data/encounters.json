@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T05:52:43Z",
+ "generated": "2026-12-23T06:52:56Z",
  "rules": {
   "within_km": 0.4,
   "max_skew_min": 10,
@@ -11,17 +11,148 @@
   "spoofed_positions": "dropped"
  },
  "not_published": {
-  "approaches": 1065,
+  "approaches": 1066,
   "reasons": {
-   "near port": 691,
-   "other ship not a tanker": 835,
-   "seen once": 399,
-   "short": 502,
+   "near port": 692,
+   "other ship not a tanker": 836,
+   "seen once": 400,
+   "short": 503,
    "moving in traffic": 61,
    "position on land (GPS spoofing)": 81
   }
  },
  "encounters": [
+  {
+   "id": "9223887-9408695",
+   "target": {
+    "imo": "9223887",
+    "name": "CRYSTAL",
+    "group": "watch",
+    "sanctioned_by": [],
+    "mmsi": 631010189,
+    "iran": true,
+    "name_broadcast": "CRYSTAL"
+   },
+   "other": {
+    "mmsi": 631010156,
+    "imo": "9408695",
+    "name": "TASSOS",
+    "type": 80,
+    "status": "sanctioned"
+   },
+   "first_seen": "2026-12-23T06:05:47Z",
+   "last_seen": "2026-12-23T06:41:34Z",
+   "obs": 4,
+   "min_km": 0.056,
+   "samples": [
+    {
+     "t": "2026-12-23T06:05:47Z",
+     "lat": 31.4177,
+     "lon": 32.4844,
+     "km": 0.073
+    },
+    {
+     "t": "2026-12-23T06:11:32Z",
+     "lat": 31.4179,
+     "lon": 32.4845,
+     "km": 0.091
+    },
+    {
+     "t": "2026-12-23T06:35:48Z",
+     "lat": 31.418,
+     "lon": 32.4844,
+     "km": 0.056
+    },
+    {
+     "t": "2026-12-23T06:41:34Z",
+     "lat": 31.4182,
+     "lon": 32.4844,
+     "km": 0.078
+    }
+   ],
+   "lat": 31.4182,
+   "lon": 32.4844,
+   "port_km": 25.0,
+   "port_name": "Port Said",
+   "draughts": {
+    "target": [
+     {
+      "t": "2026-12-23T06:05:24Z",
+      "m": 11.5
+     }
+    ],
+    "other": [
+     {
+      "t": "2026-12-23T06:05:47Z",
+      "m": 16.7
+     }
+    ]
+   },
+   "span_min": 36,
+   "qualified": true,
+   "not_qualified_because": []
+  },
+  {
+   "id": "9337327-9315757",
+   "target": {
+    "imo": "9337327",
+    "name": "West Horizon",
+    "group": "sanctioned",
+    "sanctioned_by": [
+     "ca_dfatd_sema_sanctions",
+     "gb_fcdo_sanctions"
+    ],
+    "mmsi": 667002062,
+    "iran": false,
+    "name_broadcast": "TEWEST"
+   },
+   "other": {
+    "mmsi": 271049605,
+    "imo": "9315757",
+    "name": "HACI KEMAL KA",
+    "type": 80,
+    "status": "watchlist"
+   },
+   "first_seen": "2026-12-23T05:32:52Z",
+   "last_seen": "2026-12-23T05:57:09Z",
+   "obs": 2,
+   "min_km": 0.063,
+   "samples": [
+    {
+     "t": "2026-12-23T05:32:52Z",
+     "lat": 36.7701,
+     "lon": 34.7335,
+     "km": 0.287
+    },
+    {
+     "t": "2026-12-23T05:57:09Z",
+     "lat": 36.7693,
+     "lon": 34.7311,
+     "km": 0.063
+    }
+   ],
+   "lat": 36.7693,
+   "lon": 34.7311,
+   "port_km": 8.6,
+   "port_name": "Mersin",
+   "draughts": {
+    "target": [
+     {
+      "t": "2026-12-23T05:27:03Z",
+      "m": 7.0
+     }
+    ],
+    "other": [
+     {
+      "t": "2026-12-23T05:02:52Z",
+      "m": 8.4
+     }
+    ]
+   },
+   "span_min": 24,
+   "qualified": true,
+   "not_qualified_because": []
+  },
   {
    "id": "9156981-9645059",
    "target": {
