@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T06:52:56Z",
+ "generated": "2026-12-23T07:53:04Z",
  "rules": {
   "within_km": 0.4,
   "max_skew_min": 10,
@@ -22,6 +22,85 @@
   }
  },
  "encounters": [
+  {
+   "id": "9337327-9315757",
+   "target": {
+    "imo": "9337327",
+    "name": "West Horizon",
+    "group": "sanctioned",
+    "sanctioned_by": [
+     "ca_dfatd_sema_sanctions",
+     "gb_fcdo_sanctions"
+    ],
+    "mmsi": 667002062,
+    "iran": false,
+    "name_broadcast": "TEWEST"
+   },
+   "other": {
+    "mmsi": 271049605,
+    "imo": "9315757",
+    "name": "HACI KEMAL KA",
+    "type": 80,
+    "status": "watchlist"
+   },
+   "first_seen": "2026-12-23T05:32:52Z",
+   "last_seen": "2026-12-23T07:32:52Z",
+   "obs": 5,
+   "min_km": 0.055,
+   "samples": [
+    {
+     "t": "2026-12-23T05:32:52Z",
+     "lat": 36.7701,
+     "lon": 34.7335,
+     "km": 0.287
+    },
+    {
+     "t": "2026-12-23T05:57:09Z",
+     "lat": 36.7693,
+     "lon": 34.7311,
+     "km": 0.063
+    },
+    {
+     "t": "2026-12-23T07:15:07Z",
+     "lat": 36.7692,
+     "lon": 34.7311,
+     "km": 0.071
+    },
+    {
+     "t": "2026-12-23T07:27:05Z",
+     "lat": 36.7693,
+     "lon": 34.7311,
+     "km": 0.055
+    },
+    {
+     "t": "2026-12-23T07:32:52Z",
+     "lat": 36.7693,
+     "lon": 34.7311,
+     "km": 0.063
+    }
+   ],
+   "lat": 36.7693,
+   "lon": 34.7311,
+   "port_km": 8.6,
+   "port_name": "Mersin",
+   "draughts": {
+    "target": [
+     {
+      "t": "2026-12-23T05:27:03Z",
+      "m": 7.0
+     }
+    ],
+    "other": [
+     {
+      "t": "2026-12-23T05:02:52Z",
+      "m": 8.4
+     }
+    ]
+   },
+   "span_min": 120,
+   "qualified": true,
+   "not_qualified_because": []
+  },
   {
    "id": "9223887-9408695",
    "target": {
@@ -89,67 +168,6 @@
     ]
    },
    "span_min": 36,
-   "qualified": true,
-   "not_qualified_because": []
-  },
-  {
-   "id": "9337327-9315757",
-   "target": {
-    "imo": "9337327",
-    "name": "West Horizon",
-    "group": "sanctioned",
-    "sanctioned_by": [
-     "ca_dfatd_sema_sanctions",
-     "gb_fcdo_sanctions"
-    ],
-    "mmsi": 667002062,
-    "iran": false,
-    "name_broadcast": "TEWEST"
-   },
-   "other": {
-    "mmsi": 271049605,
-    "imo": "9315757",
-    "name": "HACI KEMAL KA",
-    "type": 80,
-    "status": "watchlist"
-   },
-   "first_seen": "2026-12-23T05:32:52Z",
-   "last_seen": "2026-12-23T05:57:09Z",
-   "obs": 2,
-   "min_km": 0.063,
-   "samples": [
-    {
-     "t": "2026-12-23T05:32:52Z",
-     "lat": 36.7701,
-     "lon": 34.7335,
-     "km": 0.287
-    },
-    {
-     "t": "2026-12-23T05:57:09Z",
-     "lat": 36.7693,
-     "lon": 34.7311,
-     "km": 0.063
-    }
-   ],
-   "lat": 36.7693,
-   "lon": 34.7311,
-   "port_km": 8.6,
-   "port_name": "Mersin",
-   "draughts": {
-    "target": [
-     {
-      "t": "2026-12-23T05:27:03Z",
-      "m": 7.0
-     }
-    ],
-    "other": [
-     {
-      "t": "2026-12-23T05:02:52Z",
-      "m": 8.4
-     }
-    ]
-   },
-   "span_min": 24,
    "qualified": true,
    "not_qualified_because": []
   },
