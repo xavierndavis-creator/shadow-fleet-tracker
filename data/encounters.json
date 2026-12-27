@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T23:07:17Z",
+ "generated": "2026-12-27T00:07:26Z",
  "rules": {
   "within_km": 0.4,
   "max_skew_min": 10,
@@ -11,17 +11,85 @@
   "spoofed_positions": "dropped"
  },
  "not_published": {
-  "approaches": 1139,
+  "approaches": 1138,
   "reasons": {
-   "seen once": 426,
-   "short": 545,
    "near port": 740,
    "other ship not a tanker": 883,
+   "seen once": 425,
+   "short": 544,
    "moving in traffic": 71,
    "position on land (GPS spoofing)": 81
   }
  },
  "encounters": [
+  {
+   "id": "9333785-9337004",
+   "target": {
+    "imo": "9333785",
+    "name": "Seadar",
+    "group": "sanctioned",
+    "sanctioned_by": [
+     "ca_dfatd_sema_sanctions",
+     "eu_sanctions_map",
+     "gb_fcdo_sanctions"
+    ],
+    "mmsi": 273122040,
+    "iran": false,
+    "name_broadcast": "RODOLIT"
+   },
+   "other": {
+    "mmsi": 636025892,
+    "imo": "9337004",
+    "name": "SPETSA",
+    "type": 80,
+    "status": "none"
+   },
+   "first_seen": "2026-12-26T23:03:30Z",
+   "last_seen": "2026-12-26T23:56:44Z",
+   "obs": 3,
+   "min_km": 0.134,
+   "samples": [
+    {
+     "t": "2026-12-26T23:03:30Z",
+     "lat": 59.8565,
+     "lon": 28.4371,
+     "km": 0.134
+    },
+    {
+     "t": "2026-12-26T23:14:45Z",
+     "lat": 59.8565,
+     "lon": 28.4371,
+     "km": 0.222
+    },
+    {
+     "t": "2026-12-26T23:56:44Z",
+     "lat": 59.8565,
+     "lon": 28.4371,
+     "km": 0.222
+    }
+   ],
+   "lat": 59.8565,
+   "lon": 28.4371,
+   "port_km": 9.1,
+   "port_name": "Luga Bay anchorages, Ust-Luga port waters, including the port's designated fuel transfer anchorage",
+   "draughts": {
+    "target": [
+     {
+      "t": "2026-12-26T23:02:30Z",
+      "m": 8.0
+     }
+    ],
+    "other": [
+     {
+      "t": "2026-12-26T23:02:43Z",
+      "m": 8.0
+     }
+    ]
+   },
+   "span_min": 53,
+   "qualified": true,
+   "not_qualified_because": []
+  },
   {
    "id": "9337327-9315757",
    "target": {
