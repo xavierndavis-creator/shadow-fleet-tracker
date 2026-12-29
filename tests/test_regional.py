@@ -16,6 +16,9 @@ class FakeDetector:
     def update(self, mmsi, t, lat, lon, imo=None, name=None, ship_type=None):
         self.calls.append((mmsi, imo, name, ship_type))
 
+    def static(self, mmsi, t, draught):
+        pass
+
 
 def make_sink(targets):
     state = {"vessels": {}, "runs": []}

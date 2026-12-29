@@ -126,4 +126,8 @@ The listener runs continuously on a free Google Cloud e2-micro machine (see `dep
   - Radar detections from [Global Fishing Watch](https://globalfishingwatch.org/), non-commercial use with attribution.
   - U.S. Treasury SDN data is a U.S. government work in the public domain.
   - Hand-researched flags and evidence (`candidates.csv`, `company_leads.csv`) are the author's own work, published under CC BY 4.0. Registry details in them come from public registry pages read one at a time by hand.
-- **Bundled libraries and fonts in `vendor/`**: Leaflet (BSD-2-Clause), MapLibre GL JS and maplibre-gl-leaflet (BSD-3-Clause), IBM Plex and Oswald (SIL Open Font License 1.1). Their licence files are in the same folders.
+- **Bundled libraries and fonts in `vendor/`**: Leaflet (BSD-2-Clause), MapLibre GL JS and maplibre-gl-leaflet (BSD-3-Clause), Bricolage Grotesque, Source Sans 3 and IBM Plex Mono (SIL Open Font License 1.1). Their licence files are in the same folders.
+
+## Recent notes
+
+The "Recent notes" list on the homepage comes from `data/notes.json`, which is edited by hand. Add new notes at the top, keep each to one or two plain sentences, and never describe a ship that isn't sanctioned as having done anything wrong.
