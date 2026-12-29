@@ -251,8 +251,11 @@ input[type=search]:focus{outline:2px solid var(--link);outline-offset:1px;border
       ' A weekly check fails if a flag disappears from the files without a withdrawal record. '));
     if (snaps.length) {
       const last = snaps[snaps.length - 1];
-      p.append(document.createTextNode('Independent timestamps: the flag files are saved to the Internet Archive each week, pinned to the exact commit; latest copy '));
-      p.append(link(day(last.date), last.archive_url));
+      // Date the Archive itself recorded for the capture (from its URL), not the day the job ran.
+      const cap = (last.archive_url.match(/\/web\/(\d{4})(\d{2})(\d{2})/) || []);
+      const capDay = cap.length ? cap[1] + '-' + cap[2] + '-' + cap[3] : last.date;
+      p.append(document.createTextNode('Independent timestamps: each weekly check saves any changed flag file to the Internet Archive, pinned to the exact commit; latest copy '));
+      p.append(link(day(capDay), last.archive_url));
       p.append(document.createTextNode('.'));
     } else {
       p.append(document.createTextNode('Independent timestamps from the Internet Archive start with the next weekly check.'));

@@ -293,8 +293,12 @@ footer{color:var(--muted);font:12px/1.7 var(--mono);border-top:1px solid var(--l
       return tr;
     });
     $('ov-rows').replaceChildren(...rows);
-    const ua = overlap.filter((w) => (w.watchlists || []).includes('ua_war_sanctions')).length;
-    $('ov-take').textContent = ua + ' of the ' + (disc.watchlist_check || []).length + ' watchlist tankers are also on Ukraine\'s register of vessels carrying Russian oil, so some of the same ships work in both trades.';
+    const onUa = overlap.filter((w) => (w.watchlists || []).includes('ua_war_sanctions'));
+    const uaLive = onUa.filter((w) => w.status === 'Designated').length;
+    const uaOther = onUa.length - uaLive;
+    $('ov-take').textContent = uaLive + ' of the ' + live.length + ' watchlist tankers are also on Ukraine\'s register of vessels carrying Russian oil' +
+      (uaOther ? ', as are ' + uaOther + ' other ship' + (uaOther === 1 ? '' : 's') + ' this site follows (delisted or not on the U.S. list)' : '') +
+      ', so some of the same ships work in both trades.';
   } catch (e) { $('ov-take').textContent = 'Overlap data not available yet.'; }
   // Wider Iran fleet from Treasury's SDN list: which of those ships the listener has heard.
   try {
