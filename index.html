@@ -389,6 +389,9 @@
     mm.on('style.load', () => {
       let template = null;
       for (const layer of mm.getStyle().layers) {
+        // Match the page: warm paper for land, a pale blue-grey for water.
+        if (layer.type === 'background') mm.setPaintProperty(layer.id, 'background-color', '#f8f5ee');
+        if (layer.type === 'fill' && layer['source-layer'] === 'water') mm.setPaintProperty(layer.id, 'fill-color', '#dde6e6');
         if (layer.type !== 'symbol') continue;
         if (layer.layout && layer.layout['text-field']) mm.setLayoutProperty(layer.id, 'text-field', english);
         const id = layer.id.toLowerCase();
